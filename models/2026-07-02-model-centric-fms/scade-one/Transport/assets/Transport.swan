@@ -1,0 +1,173 @@
+-- version swan: 2027.0 graph: 2.1
+use IP;
+
+use Channel;
+
+type socket;
+
+type session;
+
+type bind_result = Bound { socket } | BindFailed { Channel::error };
+
+function #pragma cg keep #end send_to (s_in : socket;
+                                       dest: IP::address;
+                                       buffer: uint8^Channel::BUFFER_SZ;
+                                       sz : uint32;)
+  returns (s_out : socket;
+           sz_sent: uint32;);
+
+function #pragma cg keep #end mk_socket (sess : session;)
+  returns (s: socket;);
+
+function #pragma cg keep #end close (s: socket;)
+  returns ();
+
+function #pragma cg keep #end bind (s_in: socket;
+                                    local_address: IP::address;)
+  returns (r: bind_result;);
+
+function #pragma cg keep #end recv_from (s_in: socket;)
+  returns (s_out : socket;
+           buffer: uint8^Channel::BUFFER_SZ;
+           sz : uint32;
+           from : IP::address;);
+
+function #pragma cg keep #end startup ()
+  returns (wsa: session;);
+
+function #pragma cg keep #end cleanup (sess: session;)
+  returns ();
+
+node channel (c: Channel::tx;)
+  returns (s: Channel::rx;)
+{
+  diagram
+    (automaton #0 $automaton0
+       state #36 Connected
+       #pragma diagram {"xy":"h8138;v14883","wh":"162450;205312"} #end :
+         diagram
+           (let
+                session = startup() pre session;
+                -- Mirror the original `bind(...) -> pre socket`: the socket (and
+                -- the bind outcome) are taken from the first cycle's bind and
+                -- held afterwards via `-> pre`. `bind` is still evaluated every
+                -- cycle but only cycle 1's result is used, exactly as before.
+                raw = mk_socket(session);
+                br = bind(raw, eps.local);
+                
+                -- hold the first cycle's bind result
+                socket = socket_now -> pre socket;
+                bind_failed = bind_failed_now -> pre bind_failed;
+                bind_error = bind_error_now -> pre bind_error;
+           #pragma diagram {"xy":"h31075;v37106","wh":"70000;26533"} #end)
+           
+           (var
+               session;
+               raw;
+               br;
+               socket_now;
+               bind_failed_now;
+               bind_error_now;
+               socket;
+               bind_error;
+               bind_failed;
+               eps last = {local: IP::sentinel, remote: IP::sentinel}: Channel::endpoints;)
+           (activate #50 when br match
+              | Bound {sk} :
+                {
+                  diagram
+                    (let socket_now = sk;
+                     bind_failed_now = false;
+                     bind_error_now = Channel::BindError {};
+                    #pragma diagram {"xy":"h0;v0","wh":"50000;9797"} #end)
+                #pragma diagram {"xy":"h0;v-5389","wh":"54000;13797"} #end
+                }
+              | BindFailed {e} :
+                {
+                  diagram
+                    (let socket_now = raw;
+                     bind_failed_now = true;
+                     bind_error_now = e;
+                    #pragma diagram {"xy":"h0;v0","wh":"50000;9797"} #end)
+                #pragma diagram {"xy":"h0;v12108","wh":"54000;13797"} #end
+                }
+            #pragma diagram {"xy":"h-6800;v77625","wh":"54000;38013"} #end)
+           (activate #32 when c match
+              | Channel::Open {ep} :
+                {
+                  diagram
+                    (let eps = ep;
+                     s = if bind_failed
+                           then Channel::Failed { bind_error }
+                           else Channel::Listening {};
+                    #pragma diagram {"xy":"h-27000;v0","wh":"44000;9797"} #end)
+                #pragma diagram {"xy":"h0;v-45240","wh":"102000;13797"} #end
+                }
+              | Channel::Close {} :
+                {
+                  diagram
+                    (#7 expr forward
+                      <<2>>
+                      diagram
+                        (let () = close(socket) -> cleanup(session);
+                        #pragma diagram {"xy":"h0;v0","wh":"54000;3200"} #end)
+                      returns ()
+                    #pragma diagram {"xy":"h-17700;v-3245","wh":"62600;19200"} #end)
+                    (let s = Channel::Closed {};
+                    #pragma diagram {"xy":"h-38000;v11245","wh":"22000;3200"} #end)
+                #pragma diagram {"xy":"h0;v-19796","wh":"102000;29690"} #end
+                }
+              | Channel::Transmit {t} :
+                {
+                  diagram
+                    (activate #40 $Read when t.read match
+                       | Channel::Listen {} :
+                         {
+                           diagram
+                             (let 
+                                  _, buffer, sz, _ = recv_from(socket);
+                                  s = if sz > 0 then Channel::Received { bytes: buffer, sz: sz } else Channel::Listening {};
+                             #pragma diagram {"xy":"h0;v0","wh":"94000;7938"} #end)
+                             
+                             (var
+                                 buffer;
+                                 sz;)
+                         #pragma diagram {"xy":"h0;v-2600","wh":"98000;11938"} #end
+                         }
+                       | Channel::Pause {} :
+                         {
+                           diagram
+                             (let s = Channel::Listening {};
+                             #pragma diagram {"xy":"h-30000;v0","wh":"34000;4219"} #end)
+                         #pragma diagram {"xy":"h0;v11178","wh":"98000;8219"} #end
+                         }
+                     #pragma diagram {"xy":"h0;v-12766","wh":"98000;30576"} #end)
+                    (activate #41 $Write when t.write match
+                       | Channel::Send {pl} :
+                         {
+                           diagram
+                             (let _, _ = send_to(socket, eps.remote, pl.bytes, pl.sz);
+                             #pragma diagram {"xy":"h0;v0","wh":"62000;3200"} #end)
+                         #pragma diagram {"xy":"h0;v-1691","wh":"66000;7200"} #end
+                         }
+                       | Channel::Idle {} :
+                         {
+                         #pragma diagram {"xy":"h0;v8809","wh":"66000;6400"} #end
+                         }
+                     #pragma diagram {"xy":"h-16000;v16045","wh":"66000;24019"} #end)
+                #pragma diagram {"xy":"h0;v28803","wh":"102000;60108"} #end
+                }
+            #pragma diagram {"xy":"h26225;v-39799","wh":"102000;117714"} #end)
+       initial state #31 Disconnected
+       #pragma diagram {"xy":"h8138;v-111430","wh":"38000;12219"} #end :
+         diagram
+           (let s = Channel::Closed {};
+           #pragma diagram {"xy":"h0;v0","wh":"30000;4219"} #end)
+       :1: #31 unless if ((case c of | Channel::Open {}: true | _: false))
+       restart #36
+       #pragma diagram {"tp":"h9150;v6109|#31 v5849 v5849 h9150;v-102656|#36"} #end;
+       :2: #36 until if ((case c of | Channel::Close {}: true | _: false))
+       restart #31
+       #pragma diagram {"tp":"h-9150;v-102656|#36 v-5849 v-5849 h-9150;v6109|#31"} #end;
+     #pragma diagram {"xy":"H-40925;V30297","wh":"186726;243078"} #end)
+}

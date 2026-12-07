@@ -1,0 +1,5 @@
+-- version swan: 2027.0 graph: 2.1
+use FileIf;
+
+node reader (c: FileIf::command;)
+  returns (s: FileIf::status;);

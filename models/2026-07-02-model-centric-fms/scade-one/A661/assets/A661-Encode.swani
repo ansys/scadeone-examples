@@ -1,0 +1,16 @@
+-- version swan: 2027.0 graph: 2.1
+use Buf;
+
+use A661::RT;
+
+function frame (blk: RT::Block_Structure delay0;
+               buf_in *: Buf::t delay0;)
+  returns (buf_out at buf_in: Buf::t;);
+
+function runtime_command (cmd: RT::Runtime_Command delay0;
+                          buf_in *: Buf::t delay0;)
+  returns (buf_out at buf_in: Buf::t;);
+
+function rt_param (msg: RT::rt_param delay0;
+                   buf_in * : Buf::t delay0;)
+  returns (buf_out at buf_in: Buf::t;);

@@ -1,0 +1,8 @@
+{
+  "Version": "1.0",
+  "Name": "Itfs",
+  "Dependencies": [
+    "../A661Interface/A661Interface.sproj"
+  ],
+  "Resources": []
+}

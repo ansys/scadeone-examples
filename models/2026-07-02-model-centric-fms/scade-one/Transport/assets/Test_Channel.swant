@@ -1,0 +1,158 @@
+-- version swan: 2027.0 graph: 2.1 swant: 1.1
+use Channel;
+
+use Transport;
+
+use IP;
+
+_harness test_channel
+{
+  diagram
+    (#0 block Transport::channel
+    #pragma swt under_test #end
+    #pragma diagram {"xy":"H-185000;V-48000","wh":"20000;14000"} #end)
+    (#1 def chan_out
+    #pragma diagram {"xy":"H-152500;V-48000","wh":"12000;3200"} #end)
+    (#2 expr {address: [127, 0, 0, 1], port: 1241}: IP::address
+    #pragma diagram {"xy":"H-120475;V-73091","wh":"52000;4219"} #end)
+    (#3 def adr
+    #pragma diagram {"xy":"H-73975;V-73091"} #end)
+    (#4 expr (0xAB_ui8 ^ Channel::BUFFER_SZ, 4)
+    #pragma diagram {"xy":"H-111475;V-77900","wh":"34000;3200"} #end)
+    (#5 def bytes, size
+    #pragma diagram {"xy":"H-69975;V-77900","wh":"16000;3200"} #end)
+    (let
+        -- Stop after 10 cycles (give the Close its cycle before stopping).
+        _stop_condition = _current_cycle >= 10;
+        -- Latch: have we seen at least one correct echo so far.
+        echoed = ok or (false pre echoed);
+        -- is the channel reporting Closed this cycle?
+        is_closed = (case chan_out of | Channel::Closed {}: true | _: false);
+        -- Latch: have we seen the channel report Closed after we closed it.
+        closed_seen = is_closed or (false pre closed_seen);
+        -- Round-trip property: once we are stopping, a correct echo must have occurred.
+        -- Close property: once we are stopping, the channel must have reported Closed.
+        check = (not _stop_condition) or (echoed and closed_seen);
+        
+    #pragma diagram {"xy":"H-74900;V-35712","wh":"82000;24673"} #end)
+    (#33 expr cmd
+    #pragma diagram {"xy":"H-215500;V-48000"} #end)
+    (#35 expr check
+    #pragma diagram {"xy":"H-11650;V-29875","wh":"10000;3200"} #end)
+    (assert $RoundTrip: #36 ; 
+      where
+        (#36 group)
+    #pragma diagram {"xy":"H15850;V-29875"} #end)
+    
+    (#11 wire #0 .(s) => #1
+    #pragma diagram {"wp":"v0|#0 #1"} #end)
+    (#12 wire #2 => #3)
+    (#13 wire #4 => #5)
+    (#34 wire #33 => #0 .(c))
+    (#37 wire #35 => #36)
+    
+    (var
+        adr;
+        cmd;
+        bytes;
+        size;
+        chan_out;
+        ok;
+        echoed;
+        is_closed;
+        closed_seen;
+        check;)
+    (automaton #16 $driver
+       initial state #17 Opening
+       #pragma diagram {"xy":"h-117000;v0","wh":"74500;12000"} #end :
+         diagram
+           (#18 expr Channel::Open {local:adr, remote:adr }
+           #pragma diagram {"xy":"h-12250;v0","wh":"42000;3200"} #end)
+           (#19 def cmd
+           #pragma diagram {"xy":"h29250;v0"} #end)
+           
+           (#20 wire #18 => #19)
+       state #21 Sending
+       #pragma diagram {"xy":"h-25000;v0","wh":"74500;12000"} #end :
+         diagram
+           (#22 expr Channel::Transmit { read: Channel::Listen {}, write: Channel::Send { bytes:bytes, sz: size } }
+           #pragma diagram {"xy":"h-12250;v0","wh":"42000;3200"} #end)
+           (#23 def cmd
+           #pragma diagram {"xy":"h29250;v0"} #end)
+           
+           (#24 wire #22 => #23)
+       state #25 Idling
+       #pragma diagram {"xy":"h56000;v0","wh":"52500;12000"} #end :
+         diagram
+           (#26 expr Channel::Transmit { read: Channel::Listen {}, write: Channel::Idle {} }
+           #pragma diagram {"xy":"h-12250;v0","wh":"20000;3200"} #end)
+           (#27 def cmd
+           #pragma diagram {"xy":"h18250;v0"} #end)
+           
+           (#28 wire #26 => #27)
+       state #29 Closing
+       #pragma diagram {"xy":"h127000;v0","wh":"54500;12000"} #end :
+         diagram
+           (#30 expr Channel::Close {}
+           #pragma diagram {"xy":"h-12250;v0","wh":"22000;3200"} #end)
+           (#31 def cmd
+           #pragma diagram {"xy":"h19250;v0"} #end)
+           
+           (#32 wire #30 => #31)
+       :1: #17 until 
+       restart #21
+       #pragma diagram {"tp":"h37250;v0|#17 h-37250;v0|#21"} #end;
+       :1: #21 until 
+       restart #25
+       #pragma diagram {"tp":"h37250;v0|#21 h-26250;v0|#25"} #end;
+       :1: #25 until if (_current_cycle >= 6)
+       restart #29
+       #pragma diagram {"tp":"h26250;v0|#25 h-27250;v0|#29"} #end;
+     #pragma diagram {"xy":"H4700;V8400","wh":"316500;20000"} #end)
+    (activate #14 $echo_match when chan_out match
+       | Channel::Received {pl} :
+         {
+           diagram
+             (#40 expr (pl.sz = 4_ui32) and (pl.bytes[0] = 0xAB_ui8)
+             #pragma diagram {"xy":"h-12250;v0","wh":"48000;3200"} #end)
+             (#41 def ok
+             #pragma diagram {"xy":"h32250;v0"} #end)
+             
+             (#42 wire #40 => #41)
+         #pragma diagram {"xy":"h0;v-12991","wh":"76500;7200"} #end
+         }
+       | Channel::Listening {} :
+         {
+           diagram
+             (#43 expr false
+             #pragma diagram {"xy":"h-31250;v0","wh":"10000;3200"} #end)
+             (#44 def ok
+             #pragma diagram {"xy":"h-5750;v0"} #end)
+             
+             (#45 wire #43 => #44)
+         #pragma diagram {"xy":"h0;v-2091","wh":"76500;7200"} #end
+         }
+       | Channel::Closed {} :
+         {
+           diagram
+             (#46 expr false
+             #pragma diagram {"xy":"h-31250;v0","wh":"10000;3200"} #end)
+             (#47 def ok
+             #pragma diagram {"xy":"h-5750;v0"} #end)
+             
+             (#48 wire #46 => #47)
+         #pragma diagram {"xy":"h0;v8809","wh":"76500;7200"} #end
+         }
+       | Channel::Failed {e} :
+         {
+           diagram
+             (#49 expr false
+             #pragma diagram {"xy":"h-31250;v0","wh":"10000;3200"} #end)
+             (#50 def ok
+             #pragma diagram {"xy":"h-5750;v0"} #end)
+             
+             (#51 wire #49 => #50)
+         #pragma diagram {"xy":"h0;v19709","wh":"76500;7200"} #end
+         }
+     #pragma diagram {"xy":"H-11650;V-114411","wh":"76500;46619"} #end)
+}

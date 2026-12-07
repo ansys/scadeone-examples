@@ -1,0 +1,12 @@
+{
+  "Version": "1.0",
+  "Name": "UA",
+  "Dependencies": [
+    "../A661/A661.sproj",
+    "../Itfs/Itfs.sproj",
+    "../FMS/FMS.sproj",
+    "../A424/A424.sproj",
+    "../Strings/Strings.sproj"
+  ],
+  "Resources": []
+}

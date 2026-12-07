@@ -1,0 +1,37 @@
+-- version swan: 2027.0 graph: 2.1 swant: 1.1
+use ToString;
+
+use Runway;
+
+use Str32 as Str;
+
+_harness surface_type_labels
+{
+  diagram
+    (#0 def _stop_condition
+    #pragma diagram {"xy":"H-58125;V4175","wh":"20000;3200"} #end)
+    (#1 expr _current_cycle >= 1 
+    #pragma diagram {"xy":"H-88125;V4175","wh":"24000;3200"} #end)
+    (let asph = ToString::surface_type #pragma swt under_test #end (Runway::ASPHALT);
+         conc = ToString::surface_type #pragma swt under_test #end (Runway::CONCRETE);
+         unkn = ToString::surface_type #pragma swt under_test #end (Runway::UNKNOWN);
+         
+    #pragma diagram {"xy":"H-58125;V-24206","wh":"80000;7938"} #end)
+    (#8 expr asph.sz = 7 and 
+             conc.sz = 8 and 
+             unkn.sz = 7 and 
+             Str::cmp(asph, conc) <> Str::Equal
+    #pragma diagram {"xy":"H-80125;V14769","wh":"36000;7938"} #end)
+    (assert $surface_labels: #11 ; 
+      where
+        (#11 group)
+    #pragma diagram {"xy":"H-46000;V14769"} #end)
+    
+    (#2 wire #1 => #0)
+    (#13 wire #8 => #11)
+    
+    (var
+        asph;
+        conc;
+        unkn;)
+}

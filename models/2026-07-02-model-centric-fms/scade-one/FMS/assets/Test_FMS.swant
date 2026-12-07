@@ -1,0 +1,64 @@
+-- version swan: 2027.0 graph: 2.1 swant: 1.1
+use Airports;
+
+use Airport;
+
+_harness airports_empty_and_singleton
+{
+  diagram
+    (#0 def _stop_condition
+    #pragma diagram {"xy":"H-83000;V-19550","wh":"20000;3200"} #end)
+    (#1 expr _current_cycle >= 1 
+    #pragma diagram {"xy":"H-130125;V-19550","wh":"24000;3200"} #end)
+    (let one = Airports::singleton #pragma swt under_test #end 
+                 (['L','F','P','G'], Airport::d);
+                                   
+    #pragma diagram {"xy":"H-110000;V-7961","wh":"60000;6078"} #end)
+    (#8 expr Airports::is_empty(Airports::empty)
+             and not Airports::is_empty(one)
+             and one.sz = 1 
+    #pragma diagram {"xy":"H-121000;V4039","wh":"38000;6078"} #end)
+    (assert $empty_singleton: #11 ; 
+      where
+        (#11 group)
+    #pragma diagram {"xy":"H-87925;V2600"} #end)
+    
+    (#2 wire #1 => #0)
+    (#13 wire #8 => #11
+    #pragma diagram {"wp":"#8 h5538 v-1439 #11"} #end)
+    
+    (var
+        one;)
+}
+
+_harness airports_find_hit_and_miss
+{
+  diagram
+    (#0 def _stop_condition
+    #pragma diagram {"xy":"H40000;V0","wh":"20000;3200"} #end)
+    (#1 expr _current_cycle >= 1
+    #pragma diagram {"xy":"H3500;V0","wh":"20000;3200"} #end)
+    (let 
+     d = Airports::singleton(['L','F','P','G'], Airport::d);
+     hit = (case Airports::find #pragma swt under_test #end (d, ['L','F','P','G']) of
+                | Airports::Value {} : true
+                | _ : false);
+     miss = (case Airports::find(d, ['E','G','L','L']) of
+                 | Airports::None {} : true
+                 | _ : false);
+    #pragma diagram {"xy":"H-112250;V3688","wh":"80000;15376"} #end)
+    (#8 expr hit and miss 
+    #pragma diagram {"xy":"H-73500;V14500","wh":"18000;3200"} #end)
+    (assert $find_ok: #11 ; 
+      where
+        (#11 group)
+    #pragma diagram {"xy":"H-42000;V14500"} #end)
+    
+    (#2 wire #1 => #0)
+    (#13 wire #8 => #11)
+    
+    (var
+        d;
+        hit;
+        miss;)
+}

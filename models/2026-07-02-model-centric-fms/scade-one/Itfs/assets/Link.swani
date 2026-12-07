@@ -1,0 +1,14 @@
+-- version swan: 2027.0 graph: 2.1
+use A661::RT;
+
+use IP;
+
+use Channel;
+
+type from_to = {client: IP::address, server: IP::address};
+
+type cmd = Connect { from_to } | Nothing {} | Send { RT::Block_Structure } | Disconnect {};
+
+-- `Error` carries a transport-level failure (e.g. a failed socket bind) up to
+-- the application, which forwards it to the App status.
+type status = Connected {} | Received { RT::Block_Structure } | Disconnected {} | Error { Channel::error };

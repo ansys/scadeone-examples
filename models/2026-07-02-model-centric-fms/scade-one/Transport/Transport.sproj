@@ -1,0 +1,19 @@
+{
+  "Version": "1.0",
+  "Name": "Transport",
+  "Dependencies": [
+    "../Itfs/Itfs.sproj"
+  ],
+  "Resources": [
+    {
+      "Kind": "HeaderFile",
+      "Path": "resources/transport.h",
+      "Key": ""
+    },
+    {
+      "Kind": "SourceFile",
+      "Path": "resources/transport.c",
+      "Key": ""
+    }
+  ]
+}

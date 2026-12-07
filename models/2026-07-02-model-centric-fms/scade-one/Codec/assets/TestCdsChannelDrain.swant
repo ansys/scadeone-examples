@@ -1,0 +1,275 @@
+-- version swan: 2027.0 graph: 2.1 swant: 1.1
+use CdsChannel;
+
+use Link;
+
+use Channel;
+
+function bytes_a ()
+  returns (a: uint8^24;)
+{
+  diagram
+    (let
+         a = [ 0xB0_ui8, 0x01_ui8, 0x00_ui8, 0x00_ui8,
+               0x00_ui8, 0x00_ui8, 0x00_ui8, 0x18_ui8,
+               0xCC_ui8, 0x01_ui8, 0x00_ui8, 0x0C_ui8,
+               0x00_ui8, 0x04_ui8, 0x00_ui8, 0x00_ui8,
+               0xE0_ui8, 0x60_ui8, 0x00_ui8, 0x00_ui8,
+               0xD0_ui8, 0x00_ui8, 0x00_ui8, 0x00_ui8 ];
+               
+    #pragma diagram {"xy":"H-34000;V-2312","wh":"52000;15376"} #end)
+}
+
+function bytes_b ()
+  returns (b: uint8^24;)
+{
+  diagram
+    (let
+         b = [ 0xB0_ui8, 0x02_ui8, 0x00_ui8, 0x00_ui8,
+               0x00_ui8, 0x00_ui8, 0x00_ui8, 0x18_ui8,
+               0xCC_ui8, 0x01_ui8, 0x00_ui8, 0x0C_ui8,
+               0x00_ui8, 0x05_ui8, 0x00_ui8, 0x00_ui8,
+               0xE0_ui8, 0x60_ui8, 0x00_ui8, 0x00_ui8,
+               0xD0_ui8, 0x00_ui8, 0x00_ui8, 0x00_ui8 ];
+               
+    #pragma diagram {"xy":"H-34000;V-2312","wh":"52000;15376"} #end)
+}
+
+function payload_ab ()
+  returns (pl: Channel::payload;)
+{
+  diagram
+    (let
+         ab = bytes_a() @ bytes_b();
+         bytes = ab @ (0_ui8 ^ (Channel::BUFFER_SZ - 48));
+         pl = {bytes: bytes, sz: 48_ui32}: Channel::payload;
+         
+    #pragma diagram {"xy":"H-42000;V-5101","wh":"56000;9797"} #end)
+    
+    (var
+        ab;
+        bytes;)
+}
+
+function observe (s: Link::status;)
+  returns (s_tag: uint8;
+           blk_layer: uint8;
+           blk_ctx: uint16;
+           blk_nb: uint16;)
+{
+  diagram
+    (activate #0 when s match
+       | Link::Connected {} :
+         {
+           diagram
+             (let
+                  s_tag = 0_ui8;
+                  blk_layer = 0_ui8;
+                  blk_ctx = 0_ui16;
+                  blk_nb = 0_ui16;
+                  
+             #pragma diagram {"xy":"h-17000;v0","wh":"26000;11657"} #end)
+         #pragma diagram {"xy":"h0;v-25915","wh":"64000;15657"} #end
+         }
+       | Link::Received {blk} :
+         {
+           diagram
+             (let
+                  s_tag = 1_ui8;
+                  blk_layer = blk.layer_id;
+                  blk_ctx = blk.context_nb;
+                  blk_nb = blk.nb_cmds;
+                  
+             #pragma diagram {"xy":"h-14000;v0","wh":"32000;11657"} #end)
+         #pragma diagram {"xy":"h0;v-6399","wh":"64000;15657"} #end
+         }
+       | Link::Disconnected {} :
+         {
+           diagram
+             (let
+                  s_tag = 2_ui8;
+                  blk_layer = 0_ui8;
+                  blk_ctx = 0_ui16;
+                  blk_nb = 0_ui16;
+                  
+             #pragma diagram {"xy":"h-17000;v0","wh":"26000;11657"} #end)
+         #pragma diagram {"xy":"h0;v13118","wh":"64000;15657"} #end
+         }
+       | Link::Error {e} :
+         {
+           diagram
+             (let
+                  s_tag = 3_ui8;
+                  blk_layer = 0_ui8;
+                  blk_ctx = 0_ui16;
+                  blk_nb = 0_ui16;
+                  
+             #pragma diagram {"xy":"h-17000;v0","wh":"26000;11657"} #end)
+         #pragma diagram {"xy":"h0;v32634","wh":"64000;15657"} #end
+         }
+     #pragma diagram {"xy":"H0;V7483","wh":"64000;80925"} #end)
+}
+
+function observe_read (to_ch: Channel::tx;)
+  returns (read_tag: uint8;)
+{
+  diagram
+    (activate #0 when to_ch match
+       | Channel::Transmit {t} :
+         {
+           diagram
+             (activate #1 when t.read match
+                | Channel::Listen {} :
+                  {
+                    diagram
+                      (let read_tag = 0_ui8; 
+                      #pragma diagram {"xy":"h0;v0","wh":"26000;3200"} #end)
+                  #pragma diagram {"xy":"h0;v-2090","wh":"30000;7200"} #end
+                  }
+                | Channel::Pause {} :
+                  {
+                    diagram
+                      (let read_tag = 1_ui8; 
+                      #pragma diagram {"xy":"h0;v0","wh":"26000;3200"} #end)
+                  #pragma diagram {"xy":"h0;v8810","wh":"30000;7200"} #end
+                  }
+              #pragma diagram {"xy":"h0;v0","wh":"30000;24819"} #end)
+         #pragma diagram {"xy":"h0;v-7541","wh":"34000;28819"} #end
+         }
+       | Channel::Open {eps} :
+         {
+           diagram
+             (let read_tag = 2_ui8; 
+             #pragma diagram {"xy":"h-2000;v0","wh":"26000;3200"} #end)
+         #pragma diagram {"xy":"h0;v14169","wh":"34000;7200"} #end
+         }
+       | Channel::Close {} :
+         {
+           diagram
+             (let read_tag = 2_ui8; 
+             #pragma diagram {"xy":"h-2000;v0","wh":"26000;3200"} #end)
+         #pragma diagram {"xy":"h0;v25069","wh":"34000;7200"} #end
+         }
+     #pragma diagram {"xy":"H0;V-2075","wh":"34000;57338"} #end)
+}
+
+_harness test_cdschan_drain
+{
+  diagram
+    (#0 block CdsChannel::cds_channel
+    #pragma swt under_test #end
+    #pragma diagram {"xy":"H-200000;V0","wh":"24000;16000"} #end)
+    (#1 expr Link::Nothing {}
+    #pragma diagram {"xy":"H-238500;V4000","wh":"20000;3200"} #end)
+    (#3 block observe
+    #pragma diagram {"xy":"H-159500;V4000","wh":"24000;16000"} #end)
+    (#4 def s_tag, blk_layer, _, _
+    #pragma diagram {"xy":"H-115000;V4000","wh":"32000;3200"} #end)
+    (#60 block observe_read
+    #pragma diagram {"xy":"H-159500;V-14500","wh":"24000;16000"} #end)
+    (#61 def read_tag
+    #pragma diagram {"xy":"H-109000;V-14500","wh":"20000;3200"} #end)
+    (#9 expr from_ch
+    #pragma diagram {"xy":"H-236500;V-4000","wh":"16000;3200"} #end)
+    (let
+         _stop_condition = _current_cycle >= 12;
+         pl48 = payload_ab();
+    #pragma diagram {"xy":"H-270125;V30275","wh":"46000;6078"} #end)
+    (let
+         is_cyc1 = _current_cycle = 1;
+         is_cyc2 = _current_cycle = 2;
+         blockA_c1 = is_cyc1 and (s_tag = 1_ui8) and (blk_layer = 0x01_ui8);
+         paused_c1 = is_cyc1 and (read_tag = 1_ui8);
+         blockB_c2 = is_cyc2 and (s_tag = 1_ui8) and (blk_layer = 0x02_ui8);
+         resumed_c2 = is_cyc2 and (read_tag = 0_ui8);
+         seen_blockA = blockA_c1 or (false pre seen_blockA);
+         seen_paused = paused_c1 or (false pre seen_paused);
+         seen_blockB = blockB_c2 or (false pre seen_blockB);
+         seen_resumed = resumed_c2 or (false pre seen_resumed);
+         chk_blockA = (not _stop_condition) or seen_blockA;
+         chk_paused = (not _stop_condition) or seen_paused;
+         chk_blockB = (not _stop_condition) or seen_blockB;
+         chk_resumed = (not _stop_condition) or seen_resumed;
+         
+    #pragma diagram {"xy":"H-257125;V55850","wh":"72000;30251"} #end)
+    (#40 expr chk_blockA
+    #pragma diagram {"xy":"H-198875;V36575","wh":"14000;3200"} #end)
+    (assert $BlockA_cycle1: #41 ; 
+      where
+        (#41 group)
+    #pragma diagram {"xy":"H-169375;V36575"} #end)
+    (#42 expr chk_paused
+    #pragma diagram {"xy":"H-198875;V46575","wh":"14000;3200"} #end)
+    (assert $Paused_cycle1: #43 ; 
+      where
+        (#43 group)
+    #pragma diagram {"xy":"H-169375;V46575"} #end)
+    (#44 expr chk_blockB
+    #pragma diagram {"xy":"H-198875;V56575","wh":"14000;3200"} #end)
+    (assert $BlockB_cycle2: #45 ; 
+      where
+        (#45 group)
+    #pragma diagram {"xy":"H-169375;V56575"} #end)
+    (#46 expr chk_resumed
+    #pragma diagram {"xy":"H-198875;V66575","wh":"14000;3200"} #end)
+    (assert $Resumed_cycle2: #47 ; 
+      where
+        (#47 group)
+    #pragma diagram {"xy":"H-169375;V66575"} #end)
+    
+    (#5 wire #1 => #0 .(c))
+    (#7 wire #0 .(s) => #3 .(s)
+    #pragma diagram {"wp":"v2000|#0 #3"} #end)
+    (#8 wire #3 => #4
+    #pragma diagram {"wp":"v0|#3 #4"} #end)
+    (#62 wire #0 .(to_ch) => #60 .(to_ch)
+    #pragma diagram {"wp":"v-7000|#0 h8250 v-9667 #60"} #end)
+    (#63 wire #60 => #61
+    #pragma diagram {"wp":"v0|#60 #61"} #end)
+    (#90 wire #9 => #0 .(from_ch))
+    (#48 wire #40 => #41)
+    (#49 wire #42 => #43)
+    (#50 wire #44 => #45)
+    (#51 wire #46 => #47)
+    
+    (var
+        pl48;
+        s_tag;
+        blk_layer;
+        read_tag;
+        from_ch;
+        is_cyc1;
+        is_cyc2;
+        blockA_c1;
+        paused_c1;
+        blockB_c2;
+        resumed_c2;
+        seen_blockA;
+        seen_paused;
+        seen_blockB;
+        seen_resumed;
+        chk_blockA;
+        chk_paused;
+        chk_blockB;
+        chk_resumed;)
+    (automaton #11 $driver
+       initial state #12 Inject
+       #pragma diagram {"xy":"h-42875;v0","wh":"76000;14078"} #end :
+         diagram
+           (let
+                from_ch = Channel::Received { Channel::payload group (pl48) };
+           #pragma diagram {"xy":"h0;v0","wh":"68000;6078"} #end)
+       state #15 Listen
+       #pragma diagram {"xy":"h46625;v0","wh":"68500;12000"} #end :
+         diagram
+           (#70 expr Channel::Listening {}
+           #pragma diagram {"xy":"h-16250;v0","wh":"28000;3200"} #end)
+           (#71 def from_ch
+           #pragma diagram {"xy":"h22250;v0","wh":"16000;3200"} #end)
+           
+           (#72 wire #70 => #71)
+       :1: #12 until 
+       restart #15
+       #pragma diagram {"tp":"h38000;v0|#12 h-34250;v0|#15"} #end;
+     #pragma diagram {"xy":"H-222250;V100750","wh":"169750;22078"} #end)
+}

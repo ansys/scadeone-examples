@@ -1,0 +1,70 @@
+-- version swan: 2027.0 graph: 2.1
+function mk_block <<NB_CMDS>> (layer_id: uint8;
+                               ctx: uint16;
+                               cmds: Runtime_Command^NB_CMDS;)
+  returns (b: Block_Structure;)
+{
+  diagram
+    (#0 def b
+    #pragma diagram {"xy":"H4700;V-9467"} #end)
+    (#1 expr {#2}: Block_Structure
+      where
+        (#2 group)
+    #pragma diagram {"xy":"H-16050;V-9467","wh":"20000;29100"} #end)
+    (#3 expr layer_id
+    #pragma diagram {"xy":"H-49100;V-22850","wh":"12000;3200"} #end)
+    (#4 expr ctx
+    #pragma diagram {"xy":"H-47100;V-15050"} #end)
+    (#5 expr cmds @ (cmds[0]^(MAX_NB_CMDS - NB_CMDS))
+    #pragma diagram {"xy":"H-59250;V550","wh":"44000;3200"} #end)
+    (#6 expr NB_CMDS
+    #pragma diagram {"xy":"H-49100;V-7250","wh":"12000;3200"} #end)
+    
+    (#7 wire #1 => #0)
+    (#8 wire #3 => #2 .(layer_id))
+    (#9 wire #4 => #2 .(context_nb))
+    (#10 wire #6 => #2 .(nb_cmds))
+    (#11 wire #5 => #2 .(cmds))
+}
+
+function mk_sp <<NB_PARAMS>> (wid: uint16;
+                              params: rt_param^NB_PARAMS;)
+  returns (out: Runtime_Command;)
+{
+  diagram
+    (#0 expr wid
+    #pragma diagram {"xy":"H2154;V-11070"} #end)
+    (#1 expr #2 @ #3
+      where
+        (#2 group)
+        (#3 group)
+    #pragma diagram {"xy":"H-7241;V1855"} #end)
+    (#4 expr NB_PARAMS
+    #pragma diagram {"xy":"H2154;V-22095","wh":"14000;3200"} #end)
+    (#5 expr params
+    #pragma diagram {"xy":"H-33241;V-45","wh":"10000;3200"} #end)
+    (#6 expr Visible {false}^(MAX_NB_PARAMS - NB_PARAMS)
+    #pragma diagram {"xy":"H-50241;V3755","wh":"44000;3200"} #end)
+    (#7 def out
+    #pragma diagram {"xy":"H65479;V-11070"} #end)
+    (assume $NotTooManyParameters: #9 ; 
+      where
+        (#9 group)
+    #pragma diagram {"xy":"H-34241;V-35870"} #end)
+    (#10 expr NB_PARAMS <= MAX_NB_PARAMS
+    #pragma diagram {"xy":"H-67241;V-35870","wh":"30000;3200"} #end)
+    (#11 expr SetParameter {#12}
+      where
+        (#12 group)
+    #pragma diagram {"xy":"H38479;V-11070","wh":"22000;10000"} #end)
+    
+    (#13 wire #1 => #12 .(params)
+    #pragma diagram {"wp":"#1 h6698 v-9625 #12"} #end)
+    (#14 wire #6 => #3)
+    (#15 wire #5 => #2)
+    (#16 wire #0 => #12 .(wid))
+    (#17 wire #4 => #12 .(nb_params)
+    #pragma diagram {"wp":"#4 h10663 v7725 #12"} #end)
+    (#18 wire #10 => #9)
+    (#19 wire #11 => #7)
+}

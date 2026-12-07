@@ -1,0 +1,112 @@
+-- version swan: 2027.0 graph: 2.1
+use A661::Const as C;
+
+use A661::Bytes;
+
+use Buf;
+
+use A661::RT;
+
+function pad <<N>> (in: uint8^N;)
+  returns (buf: uint8^(RT::MAX_BLOCK_SZ);
+           sz: uint32;)
+{
+  diagram
+    (let
+        buf = in @ (0x00^(RT::MAX_BLOCK_SZ - N));
+        sz = N;
+    #pragma diagram {"xy":"H-54885;V-22481","wh":"44000;6078"} #end)
+}
+
+function sp_header (wid: uint16;
+                    buf_in *: Buf::t;)
+  returns (buf_out at buf_in: Buf::t;)
+{
+  diagram
+    (#0 expr Bytes::of_uint16(C::CMD_SET_PARAMETER) @ 
+             [0, 0] @ 
+             Bytes::of_uint16(wid) @
+             [0, 0]
+    #pragma diagram {"xy":"H-5375;V-56203","wh":"44000;7938"} #end)
+    (#1 expr buf_in
+    #pragma diagram {"xy":"H-22375;V-45175","wh":"10000;3200"} #end)
+    (#2 block Buf::write <<8>> 
+    #pragma diagram {"xy":"H31944;V-46175","wh":"12000;8249"} #end)
+    (#3 def buf_out
+    #pragma diagram {"xy":"H54655;V-45175","wh":"12000;3200"} #end)
+    
+    (#4 wire #1 => #2 .(buf_in))
+    (#5 wire #0 => #2 .(bytes)
+    #pragma diagram {"wp":"#0 h6159 v8278 #2"} #end)
+    (#6 wire #2 => #3
+    #pragma diagram {"wp":"v1000|#2 #3"} #end)
+}
+
+inline function sp_write_size (buf_before: Buf::t;
+                               buf_after *: Buf::t;)
+  returns (buf_out at buf_after: Buf::t;)
+{
+  diagram
+    (#0 expr Buf::current_pos(buf_before)
+    #pragma diagram {"xy":"H-5848;V12225","wh":"32000;3200"} #end)
+    (#1 expr #2 :> uint16
+      where
+        (#2 group)
+    #pragma diagram {"xy":"H52152;V10325","wh":"16000;7000"} #end)
+    (#3 def buf_out
+    #pragma diagram {"xy":"H161652;V5625","wh":"12000;3200"} #end)
+    (#4 expr Buf::current_pos(buf_before) + 2
+    #pragma diagram {"xy":"H79152;V5625","wh":"36000;3200"} #end)
+    (#5 block Bytes::of_uint16
+    #pragma diagram {"xy":"H91152;V11225","wh":"12000;7000"} #end)
+    (#6 expr #7 - #8
+      where
+        (#7 group)
+        (#8 group)
+    #pragma diagram {"xy":"H27152;V10325"} #end)
+    (#9 block Buf::write_at <<2>> 
+    #pragma diagram {"xy":"H130152;V5625","wh":"20000;14000"} #end)
+    (#10 expr buf_after
+    #pragma diagram {"xy":"H90152;V958","wh":"14000;3200"} #end)
+    (#11 expr Buf::current_pos(buf_after)
+    #pragma diagram {"xy":"H-4848;V8425","wh":"30000;3200"} #end)
+    
+    (#12 wire #4 => #9 .(pos))
+    (#13 wire #0 => #8)
+    (#14 wire #9 => #3
+    #pragma diagram {"wp":"v0|#9 #3"} #end)
+    (#15 wire #5 => #9 .(bytes)
+    #pragma diagram {"wp":"v-1050|#5 #9"} #end)
+    (#16 wire #6 => #2)
+    (#17 wire #1 => #5)
+    (#18 wire #11 => #7)
+    (#19 wire #10 => #9 .(buf_in))
+}
+
+inline node cycles (n: uint32;)
+  returns (over: bool;)
+{
+  diagram
+    (activate #0
+       if (n <= 0) pre over
+       then
+         {
+           diagram
+             (let over = true;
+             #pragma diagram {"xy":"h0;v0","wh":"20000;3200"} #end)
+         #pragma diagram {"xy":"h0;v-4030","wh":"28000;7200"} #end
+         }
+       else
+         {
+           diagram
+             (let
+                 c = n pre c - 1;
+                 over = c <= 0;
+             #pragma diagram {"xy":"h0;v0","wh":"22000;4219"} #end)
+             
+             (var
+                 c;)
+         #pragma diagram {"xy":"h0;v7380","wh":"28000;8219"} #end
+         }
+     #pragma diagram {"xy":"H-39362;V-57062","wh":"28000;22979"} #end)
+}

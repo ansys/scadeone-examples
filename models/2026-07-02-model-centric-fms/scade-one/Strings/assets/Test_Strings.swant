@@ -1,0 +1,72 @@
+-- version swan: 2027.0 graph: 2.1 swant: 1.1
+use Char;
+
+use Str8;
+
+_harness char_conversions_and_digits
+{
+  diagram
+    (#0 def _stop_condition
+    #pragma diagram {"xy":"H-63400;V-23675","wh":"20000;3200"} #end)
+    (#1 expr _current_cycle >= 1 
+    #pragma diagram {"xy":"H-93400;V-23675","wh":"24000;3200"} #end)
+    (let rt_A = Char::to_u8(Char::of_u8(65)) = 65;
+         rt_0 = Char::to_u8(Char::of_u8(48)) = 48; 
+    #pragma diagram {"xy":"H-76000;V-10891","wh":"48000;4219"} #end)
+    (let d7, d7_ok = Char::to_digit #pragma swt under_test #end ('7');
+         digit_7_ok = d7_ok and d7 = 7;
+    #pragma diagram {"xy":"H-67000;V-891","wh":"66000;4219"} #end)
+    (let _, dx_ok = Char::to_digit('X');
+         non_digit_ok = not dx_ok; 
+    #pragma diagram {"xy":"H-81000;V9109","wh":"38000;4219"} #end)
+    (#8 expr rt_A and rt_0 and digit_7_ok and non_digit_ok 
+    #pragma diagram {"xy":"H-76000;V18600","wh":"48000;3200"} #end)
+    (assert $char_ok: #11 ; 
+      where
+        (#11 group)
+    #pragma diagram {"xy":"H-34150;V18600"} #end)
+    
+    (#2 wire #1 => #0)
+    (#13 wire #8 => #11)
+    
+    (var
+        rt_A;
+        rt_0;
+        d7;
+        d7_ok;
+        digit_7_ok;
+        dx_ok;
+        non_digit_ok;)
+}
+
+_harness str8_cmp_orders
+{
+  diagram
+    (#0 def _stop_condition
+    #pragma diagram {"xy":"H-79550;V19722","wh":"20000;3200"} #end)
+    (#1 expr _current_cycle >= 1
+    #pragma diagram {"xy":"H-111550;V19722","wh":"20000;3200"} #end)
+    (let aa = Str8::mk<<2>>(['A','A']);
+         ab = Str8::mk<<2>>(['A','B']); 
+    #pragma diagram {"xy":"H-96000;V-10891","wh":"38000;4219"} #end)
+    (let eq_ok = Str8::cmp #pragma swt under_test #end (aa, aa) = Str8::Equal;
+         sm_ok = Str8::cmp(aa, ab) = Str8::Smaller;
+         bg_ok = Str8::cmp(ab, aa) = Str8::Bigger; 
+    #pragma diagram {"xy":"H-88000;V39","wh":"74000;6078"} #end)
+    (#8 expr eq_ok and sm_ok and bg_ok 
+    #pragma diagram {"xy":"H-100000;V10600","wh":"30000;3200"} #end)
+    (assert $cmp_ok: #11 ; 
+      where
+        (#11 group)
+    #pragma diagram {"xy":"H-67275;V10600"} #end)
+    
+    (#2 wire #1 => #0)
+    (#13 wire #8 => #11)
+    
+    (var
+        aa;
+        ab;
+        eq_ok;
+        sm_ok;
+        bg_ok;)
+}
