@@ -23,8 +23,8 @@ _harness test_app
     #pragma diagram {"xy":"H73750;V11300","wh":"14000;3200"} #end)
     (#2 def _stop_condition
     #pragma diagram {"xy":"H29700;V18000","wh":"20000;3200"} #end)
-    (#3 expr app_failed or _current_cycle >= 30
-    #pragma diagram {"xy":"H-14800;V18000","wh":"36000;3200"} #end)
+    (#3 expr app_failed
+    #pragma diagram {"xy":"H-25800;V18000","wh":"14000;3200"} #end)
     (#30 expr not app_failed
     #pragma diagram {"xy":"H62000;V18000","wh":"18000;3200"} #end)
     (assert $app_running: #31 ; 
