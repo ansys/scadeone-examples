@@ -44,3 +44,15 @@ const EDITBOX_OPEN = 0x01_ui8;
 const EDITBOX_CONFIRMED = 0x03_ui8;
 
 const EDITBOX_ABORTED = 0x04_ui8;
+
+const ANIM_PLAY = 0x01_ui8;
+
+const ANIM_ABORT = 0x02_ui8;
+
+const ANIM_END = 0x03_ui8;
+
+const ANIM_DEACTIVATE = 0x04_ui8;
+
+const ANIM_COMPLETED = 0x01_ui8;
+
+const ANIM_ABORTED = 0x02_ui8;

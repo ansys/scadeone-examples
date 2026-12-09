@@ -4,6 +4,18 @@
 #include <string.h>
 #include "transport.h"
 
+/* Per-operator interfaces generated from the codegen mapping: they are the
+   contract with the generated code, so including them lets the C compiler
+   catch any discrepancy between the Swan signatures and this implementation. */
+#include "startup_Transport.h"
+#include "cleanup_Transport.h"
+#include "mk_socket_Transport.h"
+#include "bind_Transport.h"
+#include "send_to_Transport.h"
+#include "recv_from_Transport.h"
+#include "close_Transport.h"
+
+
 #pragma comment(lib, "ws2_32.lib")
 
 void socket_init_Transport(socket_Transport * restrict swan_c1){}

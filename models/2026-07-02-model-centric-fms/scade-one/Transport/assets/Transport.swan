@@ -48,17 +48,17 @@ node channel (c: Channel::tx;)
          diagram
            (let
                 session = startup() pre session;
-                -- Mirror the original `bind(...) -> pre socket`: the socket (and
-                -- the bind outcome) are taken from the first cycle's bind and
-                -- held afterwards via `-> pre`. `bind` is still evaluated every
-                -- cycle but only cycle 1's result is used, exactly as before.
+                -- The socket (and the bind outcome) are taken from the first
+                -- cycle's bind and held afterwards via `pre`, initialised with
+                -- that first value (opaque socket has no literal). `bind` is
+                -- still evaluated every cycle but only cycle 1's result is used.
                 raw = mk_socket(session);
                 br = bind(raw, eps.local);
                 
                 -- hold the first cycle's bind result
-                socket = socket_now -> pre socket;
-                bind_failed = bind_failed_now -> pre bind_failed;
-                bind_error = bind_error_now -> pre bind_error;
+                socket = socket_now pre socket;
+                bind_failed = bind_failed_now pre bind_failed;
+                bind_error = bind_error_now pre bind_error;
            #pragma diagram {"xy":"h31075;v37106","wh":"70000;26533"} #end)
            
            (var

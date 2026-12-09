@@ -27,9 +27,12 @@ use ToString;
 
 use Link;
 
+use DbState;
+
 node UA (link_status: Link::status;
          airports *: Airports::t;
          runways *: AirportRunways::t;
+         db_state: DbState::t;
          client: IP::address;
          server: IP::address;)
   returns (link_command: Link::cmd;)
@@ -53,14 +56,22 @@ node UA (link_status: Link::status;
            (#7 def ctx
            #pragma diagram {"xy":"h-355458;v-211234"} #end)
            (let
-               set_debug_info = Cmds::mk <<3>> ([
-                    RT::mk_sp <<1>> (ID::Cycle_Count_NumericReadout, [RT::Value {(ctx :> float32)}]), 
+               load_failed = (case db_state.status of | DbState::Failed {} : true | _ : false);
+               progress = if load_failed
+                            then RT::mk_sp <<2>> (ID::Progress_Scaling, [RT::EndValue {1.0}, RT::Value {1.0}])
+                            else RT::mk_sp <<2>> (ID::Progress_Scaling, [RT::EndValue {(db_state.total :> float32)}, RT::Value {(db_state.pos :> float32)}]);
+               bar_color = if load_failed then Color::DARKER_RED else Color::DARKEST_CYAN;
+               status_cmds = Cmds::mk <<4>> ([
                     RT::mk_sp <<1>> (ID::AP_Count_NumericReadout, [RT::Value {(airports.sz :> float32)}]), 
-                    RT::mk_sp <<1>> (ID::RW_Count_NumericReadout, [RT::Value {(AirportRunways::total_runways(runways) :> float32)}])
+                    RT::mk_sp <<1>> (ID::RW_Count_NumericReadout, [RT::Value {(AirportRunways::total_runways(runways) :> float32)}]), 
+                    progress, 
+                    RT::mk_sp <<2>> (ID::Progress_Bar, [RT::FillIndex {bar_color}, RT::ColorIndex {bar_color}])
                     ]);
+               enable_icao = RT::mk_sp <<1>> (ID::ICAO_EditBox, [RT::Enable {T::True}]);
+               start_spinner = RT::mk_sp <<1>> (ID::Link_Spinner_Anim, [RT::AnimationState {T::Anim_Play}]);
                init = if true -> false 
-                        then Cmds::write <<1>> (!set_debug_info, [RT::mk_sp <<1>> (ID::ICAO_EditBox, [RT::Enable {T::True}])]) 
-                        else set_debug_info;
+                        then Cmds::write <<2>> (!status_cmds, [enable_icao, start_spinner]) 
+                        else status_cmds;
                 link_command = Link::Send {layer_id: 0x01_ui8, context_nb: ctx, nb_cmds: ua_cmds.sz, cmds: ua_cmds.values};
            #pragma diagram {"xy":"h-353958;v-194475","wh":"112000;19095"} #end)
            
@@ -68,7 +79,12 @@ node UA (link_status: Link::status;
            
            (var
                ctx;
-               set_debug_info;
+               load_failed;
+               progress;
+               bar_color;
+               status_cmds;
+               enable_icao;
+               start_spinner;
                init;
                ua_cmds;)
            (activate #10 when link_status match
@@ -191,13 +207,30 @@ node UA (link_status: Link::status;
                                                        rw;)
                                                #pragma diagram {"xy":"h0;v-3371","wh":"106286;28826"} #end
                                                }
-                                             else
-                                               {
-                                               #pragma diagram {"xy":"h0;v18442","wh":"106286;6400"} #end
-                                               }
-                                           #pragma diagram {"xy":"h0;v0","wh":"106286;43286"} #end)
-                                      #pragma diagram {"xy":"h0;v78833","wh":"118000;47286"} #end
-                                      }
+                                              else
+                                                {
+                                                #pragma diagram {"xy":"h0;v18442","wh":"106286;6400"} #end
+                                                }
+                                            #pragma diagram {"xy":"h0;v0","wh":"106286;43286"} #end)
+                                       #pragma diagram {"xy":"h0;v78833","wh":"118000;47286"} #end
+                                       }
+                                     | RT::AnimationStatusChange {st} :
+                                       {
+                                         diagram
+                                           (activate #42
+                                              if we.wid = ID::Link_Spinner_Anim and st = T::Anim_Completed
+                                              then
+                                                {
+                                                  diagram
+                                                    (let cmd_buf = Cmds::write <<1>> (last 'cmd_buf, [start_spinner]);
+                                                    #pragma diagram {"xy":"h0;v0"} #end)
+                                                }
+                                              else
+                                                {
+                                                }
+                                            #pragma diagram {"xy":"h0;v0"} #end)
+                                       #pragma diagram {"xy":"h0;v130000"} #end
+                                       }
                                   #pragma diagram {"xy":"h0;v0","wh":"118000;204952"} #end)
                              #pragma diagram {"xy":"h0;v-17841","wh":"122000;208952"} #end
                              }

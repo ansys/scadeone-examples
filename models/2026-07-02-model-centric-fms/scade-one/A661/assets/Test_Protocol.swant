@@ -109,6 +109,48 @@ _harness harness_encode_rt_param
     #pragma diagram {"wp":"#27 h15600 v4524 #0"} #end)
 }
 
+-- Encoding of the parameters added for the progress bar and the link spinner.
+-- Expected bytes are the TAF (SCADE A661 test framework) encoding of the same
+-- SetParameter items: EndValue 1550.0 = b5 03 00 00 44 c1 c0 00,
+-- AnimationState PLAY = b7 06 01 00, StartAngle 90 deg (fr180) = b4 80 00 00 40 00 00 00.
+_harness encode_progress_and_animation_params
+{
+  diagram
+    (#0 def _stop_condition
+    #pragma diagram {"xy":"H40000;V0"} #end)
+    (#1 expr _current_cycle >= 3
+    #pragma diagram {"xy":"H8000;V0"} #end)
+    (#6 block Encode::rt_param
+    #pragma swt under_test #end
+    #pragma diagram {"xy":"H-30000;V-12000"} #end)
+    (#7 expr RT::EndValue {1550.0}
+             pre RT::AnimationState {T::Anim_Play}
+             pre RT::StartAngle {0x40000000}
+    #pragma diagram {"xy":"H-80000;V-14000"} #end)
+    (#8 expr !Buf::empty
+    #pragma diagram {"xy":"H-80000;V-8000"} #end)
+    (#9 expr Buf::mk <<8>> ([0xb5, 0x03, 0x00, 0x00, 0x44, 0xc1, 0xc0, 0x00])
+             pre Buf::mk <<4>> ([0xb7, 0x06, 0x01, 0x00])
+             pre Buf::mk <<8>> ([0xb4, 0x80, 0x00, 0x00, 0x40, 0x00, 0x00, 0x00])
+    #pragma diagram {"xy":"H-80000;V4000"} #end)
+    (#2 expr #10 = #11
+      where
+        (#10 group)
+        (#11 group)
+    #pragma diagram {"xy":"H0;V-4000"} #end)
+    (assert $new_params_encoding: #3 ;
+      where
+        (#3 group)
+    #pragma diagram {"xy":"H30000;V-4000"} #end)
+
+    (#4 wire #1 => #0)
+    (#5 wire #2 => #3)
+    (#12 wire #7 => #6 .(msg))
+    (#13 wire #8 => #6 .(buf_in))
+    (#14 wire #6 => #10)
+    (#15 wire #9 => #11)
+}
+
 _harness harness_encode_runtime_command
 {
   diagram
@@ -516,6 +558,103 @@ _harness test_decode
     (#17 wire #10 => #11)
     (#18 wire #15 => #12)
     
+    (var
+        buffer;
+        buf_sz;)
+}
+
+-- AnimationStatusChange(COMPLETED) raised by the spinner AnimationRotation
+-- (widget 43 = 0x002B) at the end of its single turn. Bytes as emitted by the
+-- SCADE A661 server: event 0xE509, 1-byte status (1 = COMPLETED) + 1 pad byte.
+_harness test_decode_animation_completed
+{
+  diagram
+    (#0 expr forward resume
+      <<1036>> with <<ii>> [b] = buffer;
+      unless ii >= buf_sz
+      diagram
+        (#1 block Decode::frame
+        #pragma swt under_test #end
+        #pragma diagram {"xy":"h0;v0"} #end)
+        (#2 expr b
+        #pragma diagram {"xy":"h-20000;v0"} #end)
+        (#3 def br
+        #pragma diagram {"xy":"h20000;v0"} #end)
+
+        (#4 wire #2 => #1)
+        (#5 wire #1 => #3)
+
+        (var
+            br;)
+        (activate #7 when br match
+           | RT::Done {blk} :
+             {
+               diagram
+                 (#6 expr forward
+                   <<RT::MAX_NB_CMDS>> with <<jj>> [cmd] = blk.cmds;
+                   unless jj >= blk.nb_cmds
+                   diagram
+                     (activate #13 when cmd match
+                        | RT::WidgetEvent {we} :
+                          {
+                            diagram
+                              (let found = we.wid = 0x002B
+                                           and we.event = RT::AnimationStatusChange {T::Anim_Completed};
+                              #pragma diagram {"xy":"h0;v0"} #end)
+                          }
+                        | RT::CDSNotification :
+                          {
+                          }
+                        | RT::ErrorNotification :
+                          {
+                          }
+                        | RT::SetParameter :
+                          {
+                          }
+                        | RT::UARequest :
+                          {
+                          }
+                      #pragma diagram {"xy":"h0;v0"} #end)
+                   returns (found: last = false)
+                 #pragma diagram {"xy":"h0;v0"} #end)
+                 (#8 def completed
+                 #pragma diagram {"xy":"h30000;v0"} #end)
+
+                 (#9 wire #6 .(2) => #8)
+             }
+           | RT::Reading :
+             {
+             }
+           | RT::Error :
+             {
+             }
+         #pragma diagram {"xy":"h0;v0"} #end)
+      returns (completed: last = false)
+    #pragma diagram {"xy":"H50000;V0"} #end)
+    (#10 expr [
+                  0xB0, 0x01, 0x00, 0x00,
+                  0x00, 0x00, 0x00, 0x18,
+                  0xCC, 0x01, 0x00, 0x0C,
+                  0x00, 0x2B, 0x00, 0x00,
+                  0xE5, 0x09, 0x01, 0x00,
+                  0xD0, 0x00, 0x00, 0x00
+              ] @ (0^(1036 - 24))
+    #pragma diagram {"xy":"H-60000;V0"} #end)
+    (#11 def buffer
+    #pragma diagram {"xy":"H-10000;V0"} #end)
+    (#12 def buf_sz
+    #pragma diagram {"xy":"H-10000;V10000"} #end)
+    (#15 expr 24
+    #pragma diagram {"xy":"H-60000;V10000"} #end)
+    (assert $AnimationCompletedDecoded: #14 ;
+      where
+        (#14 group)
+    #pragma diagram {"xy":"H120000;V0"} #end)
+
+    (#16 wire #0 .(2) => #14)
+    (#17 wire #10 => #11)
+    (#18 wire #15 => #12)
+
     (var
         buffer;
         buf_sz;)

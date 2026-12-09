@@ -25,4 +25,10 @@ const AP_Count_NumericReadout = 32_ui16;
 
 const RW_Count_NumericReadout = 33_ui16;
 
-const Cycle_Count_NumericReadout = 31_ui16;
+const Progress_Bar = 40_ui16;
+
+const Progress_Scaling = 41_ui16;
+
+const Link_Spinner = 42_ui16;
+
+const Link_Spinner_Anim = 43_ui16;

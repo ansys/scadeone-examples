@@ -1,33 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
-<?dom version="19.0" ?>
-
 <specification>
-    <IDE>
-        <project path="FMS_UA.etp"/>
-        <ratio horizontal="20" vertical="20"/>
-    </IDE>
     <symbology>
-        <dimension height="768" width="768"/>
+        <dimension width="768" height="768"/>
     </symbology>
+    <IDE>
+        <ratio horizontal="20.0" vertical="20.0"/>
+    </IDE>
     <A661 library_version="1" supp_version="9">
         <intprop name="ApplicationId">1</intprop>
     </A661>
     <children>
-        <A661Layer name="a661_layer" oid="2006de20-4cdc-4b54-8d33-8692ae73af49">
-            <IDE>
-                <ratio horizontal="20" vertical="20"/>
-            </IDE>
+        <A661Layer name="a661_layer" oid="2006de20-4cdc-4b54-8d33-8692ae73af49" exclude="false">
             <model>
                 <intprop name="LayerId">1</intprop>
                 <intprop name="ContextNumber">0</intprop>
                 <intprop name="Width">15360</intprop>
                 <intprop name="Height">15360</intprop>
             </model>
-            <runtime/>
-            <events/>
             <children>
-                <widget name="Label" oid="215b9c39-d69f-4c77-8008-deb0ad4b3f69" type="Label">
+                <widget name="Progress_Bar" oid="42384020-593f-48fc-8667-a32eabdf4b0a" exclude="false" type="GpRectangle">
+                    <model>
+                        <intprop name="WidgetIdent">40</intprop>
+                        <enumprop name="Anonymous">A661_FALSE</enumprop>
+                        <enumprop name="Visible">A661_TRUE</enumprop>
+                        <intprop name="PosX">0</intprop>
+                        <intprop name="PosY">0</intprop>
+                        <intprop name="SizeX">0</intprop>
+                        <intprop name="SizeY">840</intprop>
+                        <intprop name="StyleSet">1</intprop>
+                        <intprop name="ColorIndex">67</intprop>
+                        <enumprop name="Filled">A661_TRUE</enumprop>
+                        <intprop name="FillIndex">67</intprop>
+                        <enumprop name="Halo">A661_FALSE</enumprop>
+                    </model>
+                </widget>
+                <widget name="Label" oid="215b9c39-d69f-4c77-8008-deb0ad4b3f69" exclude="false" type="Label">
                     <model>
                         <intprop name="WidgetIdent">1</intprop>
                         <enumprop name="Anonymous">A661_TRUE</enumprop>
@@ -45,10 +52,8 @@
                         <enumprop name="Alignment">A661_LEFT</enumprop>
                         <stringprop name="LabelString">Depart from</stringprop>
                     </model>
-                    <runtime/>
-                    <children/>
                 </widget>
-                <widget name="ICAO_EditBox" oid="2bead8dd-20f6-47d6-9feb-7251ffd54179" type="EditBoxText">
+                <widget name="ICAO_EditBox" oid="2bead8dd-20f6-47d6-9feb-7251ffd54179" exclude="false" type="EditBoxText">
                     <model>
                         <intprop name="WidgetIdent">2</intprop>
                         <enumprop name="Enable">A661_FALSE</enumprop>
@@ -66,11 +71,8 @@
                         <enumprop name="Alignment">A661_CENTER</enumprop>
                         <stringprop name="LabelString">ICAO</stringprop>
                     </model>
-                    <runtime/>
-                    <events/>
-                    <children/>
                 </widget>
-                <widget name="RWY_ComboBox" oid="e4119788-ec50-4999-9169-c51bb27e9f4c" type="ComboBox">
+                <widget name="RWY_ComboBox" oid="e4119788-ec50-4999-9169-c51bb27e9f4c" exclude="false" type="ComboBox">
                     <model>
                         <intprop name="WidgetIdent">3</intprop>
                         <enumprop name="Enable">A661_FALSE</enumprop>
@@ -95,11 +97,8 @@
                             <stringprop name="1">RWY</stringprop>
                         </arrayprop>
                     </model>
-                    <runtime/>
-                    <events/>
-                    <children/>
                 </widget>
-                <widget name="APT_Name_Label" oid="f7c1b4ff-416f-4f64-b0b3-1d212e64b3a6" type="Label">
+                <widget name="APT_Name_Label" oid="f7c1b4ff-416f-4f64-b0b3-1d212e64b3a6" exclude="false" type="Label">
                     <model>
                         <intprop name="WidgetIdent">9</intprop>
                         <enumprop name="Anonymous">A661_FALSE</enumprop>
@@ -117,10 +116,8 @@
                         <enumprop name="Alignment">A661_LEFT</enumprop>
                         <stringprop name="LabelString">Airport name</stringprop>
                     </model>
-                    <runtime/>
-                    <children/>
                 </widget>
-                <widget name="RWY_Info_BasicContainer" oid="2129a281-2c9a-4c3d-b718-5a4859e64caa" type="BasicContainer">
+                <widget name="RWY_Info_BasicContainer" oid="2129a281-2c9a-4c3d-b718-5a4859e64caa" exclude="false" type="BasicContainer">
                     <model>
                         <intprop name="WidgetIdent">14</intprop>
                         <enumprop name="Enable">A661_TRUE</enumprop>
@@ -128,9 +125,8 @@
                         <intprop name="PosX">0</intprop>
                         <intprop name="PosY">0</intprop>
                     </model>
-                    <runtime/>
                     <children>
-                        <widget name="GpLine" oid="5705b288-2660-4162-94fa-dd01c59e4165" type="GpLine">
+                        <widget name="GpLine" oid="5705b288-2660-4162-94fa-dd01c59e4165" exclude="false" type="GpLine">
                             <model>
                                 <intprop name="WidgetIdent">18</intprop>
                                 <enumprop name="Anonymous">A661_FALSE</enumprop>
@@ -143,10 +139,8 @@
                                 <intprop name="ColorIndex">9</intprop>
                                 <enumprop name="Halo">A661_FALSE</enumprop>
                             </model>
-                            <runtime/>
-                            <children/>
                         </widget>
-                        <widget name="RWY_ID_Label" oid="e329ed62-6002-4c56-b02d-edc5efe16eb5" type="Label">
+                        <widget name="RWY_ID_Label" oid="e329ed62-6002-4c56-b02d-edc5efe16eb5" exclude="false" type="Label">
                             <model>
                                 <intprop name="WidgetIdent">12</intprop>
                                 <enumprop name="Anonymous">A661_FALSE</enumprop>
@@ -164,10 +158,8 @@
                                 <enumprop name="Alignment">A661_BOTTOM_RIGHT</enumprop>
                                 <stringprop name="LabelString">33L </stringprop>
                             </model>
-                            <runtime/>
-                            <children/>
                         </widget>
-                        <widget name="RWY_Surface_Label" oid="bf38b2f3-118c-4f81-9707-9be7ce830dcb" type="Label">
+                        <widget name="RWY_Surface_Label" oid="bf38b2f3-118c-4f81-9707-9be7ce830dcb" exclude="false" type="Label">
                             <model>
                                 <intprop name="WidgetIdent">10</intprop>
                                 <enumprop name="Anonymous">A661_FALSE</enumprop>
@@ -185,10 +177,8 @@
                                 <enumprop name="Alignment">A661_BOTTOM_RIGHT</enumprop>
                                 <stringprop name="LabelString">UNKNOWN</stringprop>
                             </model>
-                            <runtime/>
-                            <children/>
                         </widget>
-                        <widget name="RWY_Length_NumericReadout" oid="26d35487-add7-42b3-a829-d1853aed5e1a" type="NumericReadout">
+                        <widget name="RWY_Length_NumericReadout" oid="26d35487-add7-42b3-a829-d1853aed5e1a" exclude="false" type="NumericReadout">
                             <model>
                                 <intprop name="WidgetIdent">11</intprop>
                                 <enumprop name="Visible">A661_TRUE</enumprop>
@@ -208,10 +198,8 @@
                                 <stringprop name="FormatString">_____</stringprop>
                                 <stringprop name="LegendString">ft</stringprop>
                             </model>
-                            <runtime/>
-                            <children/>
                         </widget>
-                        <widget name="RWY_Heading_NumericReadout" oid="145cb12c-f562-4655-a896-b98d75837be1" type="NumericReadout">
+                        <widget name="RWY_Heading_NumericReadout" oid="145cb12c-f562-4655-a896-b98d75837be1" exclude="false" type="NumericReadout">
                             <model>
                                 <intprop name="WidgetIdent">13</intprop>
                                 <enumprop name="Visible">A661_TRUE</enumprop>
@@ -231,10 +219,8 @@
                                 <stringprop name="FormatString">___.#</stringprop>
                                 <stringprop name="LegendString">\x81</stringprop>
                             </model>
-                            <runtime/>
-                            <children/>
                         </widget>
-                        <widget name="RWY_Elev_NumericReadout" oid="220af159-9519-4c32-bf4a-423e6173cae2" type="NumericReadout">
+                        <widget name="RWY_Elev_NumericReadout" oid="220af159-9519-4c32-bf4a-423e6173cae2" exclude="false" type="NumericReadout">
                             <model>
                                 <intprop name="WidgetIdent">15</intprop>
                                 <enumprop name="Visible">A661_TRUE</enumprop>
@@ -254,10 +240,8 @@
                                 <stringprop name="FormatString">+_____</stringprop>
                                 <stringprop name="LegendString">ft</stringprop>
                             </model>
-                            <runtime/>
-                            <children/>
                         </widget>
-                        <widget name="RWY_Width_NumericReadout" oid="ca673ac8-1d77-4e09-b1c4-933e3a3a3344" type="NumericReadout">
+                        <widget name="RWY_Width_NumericReadout" oid="ca673ac8-1d77-4e09-b1c4-933e3a3a3344" exclude="false" type="NumericReadout">
                             <model>
                                 <intprop name="WidgetIdent">17</intprop>
                                 <enumprop name="Visible">A661_TRUE</enumprop>
@@ -277,10 +261,8 @@
                                 <stringprop name="FormatString">___</stringprop>
                                 <stringprop name="LegendString">ft</stringprop>
                             </model>
-                            <runtime/>
-                            <children/>
                         </widget>
-                        <widget name="Label" oid="8f50f06c-cb64-4502-8c40-f14ec7962260" type="Label">
+                        <widget name="Label" oid="8f50f06c-cb64-4502-8c40-f14ec7962260" exclude="false" type="Label">
                             <model>
                                 <intprop name="WidgetIdent">19</intprop>
                                 <enumprop name="Anonymous">A661_TRUE</enumprop>
@@ -298,10 +280,8 @@
                                 <enumprop name="Alignment">A661_BOTTOM_LEFT</enumprop>
                                 <stringprop name="LabelString">RWY</stringprop>
                             </model>
-                            <runtime/>
-                            <children/>
                         </widget>
-                        <widget name="Label" oid="19a40284-5c28-437d-b02a-8fa2ff73c37c" type="Label">
+                        <widget name="Label" oid="19a40284-5c28-437d-b02a-8fa2ff73c37c" exclude="false" type="Label">
                             <model>
                                 <intprop name="WidgetIdent">20</intprop>
                                 <enumprop name="Anonymous">A661_TRUE</enumprop>
@@ -319,10 +299,8 @@
                                 <enumprop name="Alignment">A661_BOTTOM_LEFT</enumprop>
                                 <stringprop name="LabelString">HDG</stringprop>
                             </model>
-                            <runtime/>
-                            <children/>
                         </widget>
-                        <widget name="Label" oid="94e484c9-2e69-4a29-a7ee-4047eaa64842" type="Label">
+                        <widget name="Label" oid="94e484c9-2e69-4a29-a7ee-4047eaa64842" exclude="false" type="Label">
                             <model>
                                 <intprop name="WidgetIdent">21</intprop>
                                 <enumprop name="Anonymous">A661_TRUE</enumprop>
@@ -340,10 +318,8 @@
                                 <enumprop name="Alignment">A661_BOTTOM_LEFT</enumprop>
                                 <stringprop name="LabelString">Lgth</stringprop>
                             </model>
-                            <runtime/>
-                            <children/>
                         </widget>
-                        <widget name="GpLine" oid="a5e77fd7-a388-4657-8eb6-baece1f496d1" type="GpLine">
+                        <widget name="GpLine" oid="a5e77fd7-a388-4657-8eb6-baece1f496d1" exclude="false" type="GpLine">
                             <model>
                                 <intprop name="WidgetIdent">22</intprop>
                                 <enumprop name="Anonymous">A661_FALSE</enumprop>
@@ -356,10 +332,8 @@
                                 <intprop name="ColorIndex">9</intprop>
                                 <enumprop name="Halo">A661_FALSE</enumprop>
                             </model>
-                            <runtime/>
-                            <children/>
                         </widget>
-                        <widget name="GpLine" oid="2c21af00-57d0-4b0b-9e22-2376b7840665" type="GpLine">
+                        <widget name="GpLine" oid="2c21af00-57d0-4b0b-9e22-2376b7840665" exclude="false" type="GpLine">
                             <model>
                                 <intprop name="WidgetIdent">23</intprop>
                                 <enumprop name="Anonymous">A661_FALSE</enumprop>
@@ -372,10 +346,8 @@
                                 <intprop name="ColorIndex">9</intprop>
                                 <enumprop name="Halo">A661_FALSE</enumprop>
                             </model>
-                            <runtime/>
-                            <children/>
                         </widget>
-                        <widget name="Label" oid="1dc1be9a-07c3-4d9d-bebe-db1c69fb9a34" type="Label">
+                        <widget name="Label" oid="1dc1be9a-07c3-4d9d-bebe-db1c69fb9a34" exclude="false" type="Label">
                             <model>
                                 <intprop name="WidgetIdent">24</intprop>
                                 <enumprop name="Anonymous">A661_TRUE</enumprop>
@@ -393,10 +365,8 @@
                                 <enumprop name="Alignment">A661_BOTTOM_CENTER</enumprop>
                                 <stringprop name="LabelString">x</stringprop>
                             </model>
-                            <runtime/>
-                            <children/>
                         </widget>
-                        <widget name="Label" oid="ff943d3f-7366-4d52-aba5-208e04217d0d" type="Label">
+                        <widget name="Label" oid="ff943d3f-7366-4d52-aba5-208e04217d0d" exclude="false" type="Label">
                             <model>
                                 <intprop name="WidgetIdent">26</intprop>
                                 <enumprop name="Anonymous">A661_TRUE</enumprop>
@@ -414,10 +384,8 @@
                                 <enumprop name="Alignment">A661_BOTTOM_LEFT</enumprop>
                                 <stringprop name="LabelString">Surf</stringprop>
                             </model>
-                            <runtime/>
-                            <children/>
                         </widget>
-                        <widget name="GpLine" oid="8d6893e3-fd51-4d0e-be61-2e44a23e881d" type="GpLine">
+                        <widget name="GpLine" oid="8d6893e3-fd51-4d0e-be61-2e44a23e881d" exclude="false" type="GpLine">
                             <model>
                                 <intprop name="WidgetIdent">27</intprop>
                                 <enumprop name="Anonymous">A661_FALSE</enumprop>
@@ -430,10 +398,8 @@
                                 <intprop name="ColorIndex">9</intprop>
                                 <enumprop name="Halo">A661_FALSE</enumprop>
                             </model>
-                            <runtime/>
-                            <children/>
                         </widget>
-                        <widget name="Label" oid="1da83a72-f0af-485a-8ffd-70a8f581a1b6" type="Label">
+                        <widget name="Label" oid="1da83a72-f0af-485a-8ffd-70a8f581a1b6" exclude="false" type="Label">
                             <model>
                                 <intprop name="WidgetIdent">28</intprop>
                                 <enumprop name="Anonymous">A661_TRUE</enumprop>
@@ -451,10 +417,8 @@
                                 <enumprop name="Alignment">A661_BOTTOM_LEFT</enumprop>
                                 <stringprop name="LabelString">Ele</stringprop>
                             </model>
-                            <runtime/>
-                            <children/>
                         </widget>
-                        <widget name="GpLine" oid="fd6d156d-b9e4-4c4e-a7ac-086da26dcf46" type="GpLine">
+                        <widget name="GpLine" oid="fd6d156d-b9e4-4c4e-a7ac-086da26dcf46" exclude="false" type="GpLine">
                             <model>
                                 <intprop name="WidgetIdent">29</intprop>
                                 <enumprop name="Anonymous">A661_FALSE</enumprop>
@@ -467,12 +431,10 @@
                                 <intprop name="ColorIndex">9</intprop>
                                 <enumprop name="Halo">A661_FALSE</enumprop>
                             </model>
-                            <runtime/>
-                            <children/>
                         </widget>
                     </children>
                 </widget>
-                <widget name="SB_InfoBasicContainer" oid="c9742d99-29d4-4b94-b29e-b295522e2674" type="BasicContainer">
+                <widget name="SB_InfoBasicContainer" oid="c9742d99-29d4-4b94-b29e-b295522e2674" exclude="false" type="BasicContainer">
                     <model>
                         <intprop name="WidgetIdent">30</intprop>
                         <enumprop name="Enable">A661_TRUE</enumprop>
@@ -480,9 +442,8 @@
                         <intprop name="PosX">0</intprop>
                         <intprop name="PosY">0</intprop>
                     </model>
-                    <runtime/>
                     <children>
-                        <widget name="AP_Count_NumericReadout" oid="5d5cd190-e4b9-4ce3-8da6-46bda85d530a" type="NumericReadout">
+                        <widget name="AP_Count_NumericReadout" oid="5d5cd190-e4b9-4ce3-8da6-46bda85d530a" exclude="false" type="NumericReadout">
                             <model>
                                 <intprop name="WidgetIdent">32</intprop>
                                 <enumprop name="Visible">A661_TRUE</enumprop>
@@ -502,10 +463,8 @@
                                 <stringprop name="FormatString">___#</stringprop>
                                 <stringprop name="LegendString">APs</stringprop>
                             </model>
-                            <runtime/>
-                            <children/>
                         </widget>
-                        <widget name="RW_Count_NumericReadout" oid="f101d6ba-3858-4211-9953-6d8b2926a9c3" type="NumericReadout">
+                        <widget name="RW_Count_NumericReadout" oid="f101d6ba-3858-4211-9953-6d8b2926a9c3" exclude="false" type="NumericReadout">
                             <model>
                                 <intprop name="WidgetIdent">33</intprop>
                                 <enumprop name="Visible">A661_TRUE</enumprop>
@@ -525,38 +484,59 @@
                                 <stringprop name="FormatString">____#</stringprop>
                                 <stringprop name="LegendString">RWs</stringprop>
                             </model>
-                            <runtime/>
-                            <children/>
                         </widget>
                     </children>
                 </widget>
-                <widget name="Cycle_Count_NumericReadout" oid="6e2635da-651a-4e1e-9b4b-ae538cdcfcbe" type="NumericReadout">
+                <widget name="Progress_Scaling" oid="ac570695-766f-4688-8990-5c2875e060a0" exclude="false" type="DataScalingULong">
                     <model>
-                        <intprop name="WidgetIdent">31</intprop>
-                        <enumprop name="Visible">A661_TRUE</enumprop>
-                        <enumprop name="MotionAllowed">A661_TRUE</enumprop>
-                        <intprop name="PosX">20</intprop>
-                        <intprop name="PosY">20</intprop>
-                        <intprop name="SizeX">3400</intprop>
-                        <intprop name="SizeY">780</intprop>
-                        <intprop name="RotationAngle">0</intprop>
-                        <intprop name="StyleSet">50</intprop>
-                        <enumprop name="Alignment">A661_LEFT</enumprop>
-                        <floatprop name="Value">0.0</floatprop>
-                        <intprop name="LegendAreaSizeX">1500</intprop>
-                        <intprop name="MaxFormatStringLength">16</intprop>
-                        <intprop name="MaxLegendStringLength">16</intprop>
-                        <enumprop name="LegendPosition">A661_LEFT</enumprop>
-                        <stringprop name="FormatString">____#</stringprop>
-                        <stringprop name="LegendString">cycle </stringprop>
+                        <intprop name="WidgetIdent">41</intprop>
+                        <intprop name="TargetWidgetID">40</intprop>
+                        <enumprop name="TargetParameterID">A661_SIZE_X</enumprop>
+                        <enumprop name="Clamping">A661_BOTH_CLAMPED</enumprop>
+                        <floatprop name="StartValue">0.0</floatprop>
+                        <floatprop name="EndValue">1.0</floatprop>
+                        <intprop name="StartScaledValue">0</intprop>
+                        <intprop name="EndScaledValue">15360</intprop>
                     </model>
-                    <runtime/>
-                    <children/>
+                </widget>
+                <widget name="Link_Spinner" oid="95f286b1-1ece-4d5c-9dcd-34501b7ace61" exclude="false" type="GpArcCircle">
+                    <model>
+                        <intprop name="WidgetIdent">42</intprop>
+                        <enumprop name="Anonymous">A661_FALSE</enumprop>
+                        <enumprop name="Visible">A661_TRUE</enumprop>
+                        <intprop name="PosX">420</intprop>
+                        <intprop name="PosY">420</intprop>
+                        <intprop name="StartAngle">0</intprop>
+                        <intprop name="EndAngle">-1073741824</intprop>
+                        <intprop name="Radius">300</intprop>
+                        <intprop name="StyleSet">1</intprop>
+                        <intprop name="ColorIndex">61</intprop>
+                        <enumprop name="Filled">A661_FALSE</enumprop>
+                        <intprop name="FillIndex">74</intprop>
+                        <enumprop name="Halo">A661_FALSE</enumprop>
+                    </model>
+                </widget>
+                <widget name="Link_Spinner_Anim" oid="d543179e-6907-4f73-a103-9c1e2997b5ac" exclude="false" type="AnimationRotation">
+                    <model>
+                        <intprop name="WidgetIdent">43</intprop>
+                        <enumprop name="Anonymous">A661_FALSE</enumprop>
+                        <intprop name="TargetWidgetID">42</intprop>
+                        <intprop name="StyleSet">0</intprop>
+                        <intprop name="CenterX">0</intprop>
+                        <intprop name="CenterY">0</intprop>
+                        <intprop name="FromAngle">0</intprop>
+                        <intprop name="ToAngle">0</intprop>
+                        <intprop name="AnimationLawRef">0</intprop>
+                        <intprop name="Duration">1000</intprop>
+                        <intprop name="Delay">0</intprop>
+                        <enumprop name="Direction">A661_CLOCKWISE</enumprop>
+                        <intprop name="NumberOfTurns">1</intprop>
+                        <intprop name="AnimationRepetition">0</intprop>
+                    </model>
                 </widget>
             </children>
         </A661Layer>
     </children>
 </specification>
 
-<!-- crc32 : 721322429 -->
-
+<!-- crc32 : 1851058050 -->

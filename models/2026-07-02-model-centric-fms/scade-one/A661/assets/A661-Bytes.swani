@@ -85,6 +85,9 @@ function of_editbox_inner_state (m: T::editbox_inner_state;)
 function of_alignment_lrtb (a: T::alignment_lrtb;)
   returns (o: uint8;);
 
+function of_animation_state (s: T::animation_state;)
+  returns (o: uint8;);
+
 function of_float32 (in:float32;)
   returns (out:uint8^4;);
 

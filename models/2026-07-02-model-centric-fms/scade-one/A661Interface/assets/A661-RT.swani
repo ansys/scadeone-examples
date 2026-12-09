@@ -20,7 +20,7 @@ type UA_request_Structure = int32;
 
 type Set_Parameter_Structure =  {wid: uint16, nb_params: uint16, params: rt_param^MAX_NB_PARAMS};
 
-type Event_Structure = Selection{} | StringChange{Str::t} | StringConfirmed{Str::t} | StateChange{T::toggle_state} | SelEntryChange{uint16};
+type Event_Structure = Selection{} | StringChange{Str::t} | StringConfirmed{Str::t} | StateChange{T::toggle_state} | SelEntryChange{uint16} | AnimationStatusChange{T::animation_status};
 
 type CDS_Notification_Structure = int32;
 
@@ -88,11 +88,16 @@ type rt_param =
   | RotationAngle {T::fr180_4}
   | Orientation {T::fr180_4}
   | AC_Orientation {T::fr180_4}
+  | StartAngle {T::fr180_4}
+  | EndAngle {T::fr180_4}
 
   | Range {T::fr32768}
   | ScreenRange {uint32}
 
   | Value {float32}
+  | EndValue {float32}
+
+  | AnimationState {T::animation_state}
 
   | Prp_Lat {T::fr180_4}
   | Prp_Long {T::fr180_4}

@@ -1,0 +1,14 @@
+-- version swan: 2027.0 graph: 2.1
+use FileIf;
+
+-- Progress and status of the database load, produced by the application's
+-- load_db and consumed by the UA to drive the CDS (progress bar + a DB error
+-- annunciation).
+--   Loading : a load is in progress; pos/total give the byte progress.
+--   Done    : the DB is fully loaded (pos = total).
+--   Failed  : the load failed; the file error says why.
+type phase = Loading {} | Done {} | Failed { FileIf::error };
+
+-- pos  : bytes read so far (the current cursor position).
+-- total: total file size in bytes, obtained up-front with a Seek to end.
+type t = { pos: uint32, total: uint32, status: phase };

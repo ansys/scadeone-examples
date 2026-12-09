@@ -9,6 +9,8 @@ use A661::Codec;
 
 use Str32 as Str;
 
+use A661::Types as T;
+
 node frame (b: uint8;)
   returns (out: RT::block_reader default = RT::Reading {};)
 {
@@ -52,7 +54,6 @@ node frame (b: uint8;)
                 {
                   diagram
                     (let out = RT::Error {};
-                     
                     #pragma diagram {"xy":"h0;v0","wh":"26000;4219"} #end)
                 #pragma diagram {"xy":"h0;v16388","wh":"52000;8219"} #end
                 }
@@ -188,29 +189,29 @@ node widget_event (b: uint8;)
         event_ident last = 0;)
     (automaton #0
        initial state #1 CommandSize
-       #pragma diagram {"xy":"h2168;v-58190","wh":"96700;16930"} #end :
+       #pragma diagram {"xy":"h-209125;v0","wh":"56000;14078"} #end :
          diagram
            (let
                cmd_size = Bytes::to_uint16(b);
                _ = cmd_size;
-           #pragma diagram {"xy":"h-20350;v1426","wh":"48000;6078"} #end)
+           #pragma diagram {"xy":"h0;v0","wh":"48000;6078"} #end)
        state #7 EventIdent
-       #pragma diagram {"xy":"h5676;v1775","wh":"50000;12000"} #end :
+       #pragma diagram {"xy":"h38025;v0","wh":"50000;12000"} #end :
          diagram
            (let event_ident = Bytes::to_uint16(b);
            #pragma diagram {"xy":"h0;v0","wh":"42000;3200"} #end)
        state #3 WidgetIdent
-       #pragma diagram {"xy":"h4676;v-36417","wh":"48000;12000"} #end :
+       #pragma diagram {"xy":"h-125075;v0","wh":"48000;12000"} #end :
          diagram
            (let widget_id = Bytes::to_uint16(b);
            #pragma diagram {"xy":"h0;v0","wh":"40000;3200"} #end)
        state #5 EventOrigin
-       #pragma diagram {"xy":"h5676;v-15842","wh":"50000;12000"} #end :
+       #pragma diagram {"xy":"h-44025;v0","wh":"50000;12000"} #end :
          diagram
            (let event_origin = Bytes::to_uint16(b);
            #pragma diagram {"xy":"h0;v0","wh":"42000;3200"} #end)
        state #10 Selection
-       #pragma diagram {"xy":"h-94650;v54238","wh":"54000;17797"} #end :
+       #pragma diagram {"xy":"h158125;v54541","wh":"54000;17797"} #end :
          diagram
            (let out = WEReading {} -> 
                         WEDone {
@@ -219,7 +220,7 @@ node widget_event (b: uint8;)
                             event: RT::Selection {}};
            #pragma diagram {"xy":"h0;v0","wh":"46000;9797"} #end)
        state #11 StringChange
-       #pragma diagram {"xy":"h-27224;v55449","wh":"70000;23376"} #end :
+       #pragma diagram {"xy":"h166125;v31455","wh":"70000;23376"} #end :
          diagram
            (let
                s, complete = Bytes::to_str(b);
@@ -229,13 +230,13 @@ node widget_event (b: uint8;)
                             event_origin: event_origin, 
                             event: RT::StringChange {Str::t group (s)}} 
                         else WEReading {};
-           #pragma diagram {"xy":"h0;v-0","wh":"62000;15376"} #end)
+           #pragma diagram {"xy":"h0;v0","wh":"62000;15376"} #end)
            
            (var
                s;
                complete;)
        state #14 StringConfirmed
-       #pragma diagram {"xy":"h49202;v55450","wh":"72000;23376"} #end :
+       #pragma diagram {"xy":"h167125;v5579","wh":"72000;23376"} #end :
          diagram
            (let
                s, complete = Bytes::to_str(b);
@@ -245,13 +246,13 @@ node widget_event (b: uint8;)
                             event_origin: event_origin, 
                             event: RT::StringConfirmed {Str::t group (s)}} 
                         else WEReading {};
-           #pragma diagram {"xy":"h0;v-0","wh":"64000;15376"} #end)
+           #pragma diagram {"xy":"h0;v0","wh":"64000;15376"} #end)
            
            (var
                s;
                complete;)
        state #15 SelEntryChange
-       #pragma diagram {"xy":"h83750;v25768","wh":"58000;27072"} #end :
+       #pragma diagram {"xy":"h160125;v-20297","wh":"58000;23376"} #end :
          diagram
            (let
                idx = Bytes::to_uint16(b);
@@ -261,19 +262,37 @@ node widget_event (b: uint8;)
                             event_origin: event_origin, 
                             event: RT::SelEntryChange {idx}
                         };
-           #pragma diagram {"xy":"h0;v1848","wh":"50000;15376"} #end)
+           #pragma diagram {"xy":"h0;v0","wh":"50000;15376"} #end)
            
            (var
                idx;)
+       state #16 AnimationStatusChange
+       #pragma diagram {"xy":"h184125;v-48962","wh":"106000;28954"} #end :
+         diagram
+           (let
+               -- payload = 1 status byte + 1 padding byte: keep the status byte,
+               -- complete on the padding byte (same 2-byte framing as SelEntryChange).
+               status_byte = b -> pre status_byte;
+               out = WEReading {} ->
+                        WEDone {
+                            wid: widget_id,
+                            event_origin: event_origin,
+                            event: RT::AnimationStatusChange {
+                                if status_byte = C::ANIM_COMPLETED then T::Anim_Completed else T::Anim_Aborted}
+                        };
+           #pragma diagram {"xy":"h0;v0","wh":"98000;20954"} #end)
+           
+           (var
+               status_byte;)
        :1: #3 until if (Codec::cycles(2))
        restart #5
-       #pragma diagram {"tp":"h2000;v6000|#3 v2858 v2858 h1000;v-6000|#5"} #end;
+       #pragma diagram {"tp":"h24000;v0|#3 h-25000;v0|#5"} #end;
        :1: #1 until if (Codec::cycles(2))
        restart #3
-       #pragma diagram {"tp":"h2508;v8465|#1 v2436 v2436 h0;v-6000|#3"} #end;
+       #pragma diagram {"tp":"h28000;v0|#1 h-24000;v0|#3"} #end;
        :1: #5 until if (Codec::cycles(2))
        restart #7
-       #pragma diagram {"tp":"h0;v6000|#5 v1872 v1872 h0;v-6000|#7"} #end;
+       #pragma diagram {"tp":"h25000;v0|#5 h-25000;v0|#7"} #end;
        :1: #7 until if (Codec::cycles(2))
          :1: if (event_ident = EVT::SELECTION)
          restart #10
@@ -282,9 +301,11 @@ node widget_event (b: uint8;)
          :3: if (event_ident = EVT::STRING_CONFIRMED)
          restart #14
          :4: if (event_ident = EVT::SEL_ENTRY_CHANGE)
-         restart #15 end
-       #pragma diagram {"tp":"h0;v6000|#7 v3422 v3422 h0;v-2000|h5676;v20041[h-2000;v0 h-167 h-24109 h-11888 h-17832 h-17831;v12149 v12149 v333 v333 h26500;v-8899|#10, h-150;v2000 v7240 v7240 h32750;v-11688|#11, h2000;v1700 h167 h167 h167 h2763 h2763;v5255 v5255 v3503 v7674 h-35500;v-11688|#14, h2000;v-1300 h15691 h15691 h-29000;v-7027|#15]"} #end;
-     #pragma diagram {"xy":"H10882;V16998","wh":"251300;142275"} #end)
+         restart #15
+         :5: if (event_ident = EVT::ANIMATION_STATUS_CHANGE)
+         restart #16 end
+       #pragma diagram {"tp":"h25000;v0|#7 h-2000;v0|h97075;v0[h2000;v0 h16050 v54541 h-27000;v0|#10, h2000;v0 h16050 v31455 h-35000;v0|#11, h2000;v0 h16050 v5579 h-36000;v0|#14, h2000;v0 h16050 v-20297 h-29000;v0|#15, h2000;v0 h16050 v-48962 h-53000;v0|#16]"} #end;
+     #pragma diagram {"xy":"H-116750;V16000","wh":"482250;134879"} #end)
 }
 
 type runtime_command_reader = RCDone { RT::Runtime_Command } | RCReading {} | RCError {};

@@ -16,3 +16,10 @@ type editbox_inner_state = enum {Editbox_Open, Editbox_Confirmed, Editbox_Aborte
 type alignment_lcr = enum {lcr_left, lcr_right, lcr_center};
 
 type alignment_lrtb = enum {lrtb_left, lrtb_right, lrtb_top, lrtb_bottom};
+
+-- Runtime command of the animation widgets (parameter A661_ANIMATION_STATE).
+type animation_state = enum {Anim_Play, Anim_Abort, Anim_End, Anim_Deactivate};
+
+-- Status reported by an animation widget when it stops
+-- (event A661_EVT_ANIMATION_STATUS_CHANGE).
+type animation_status = enum {Anim_Completed, Anim_Aborted};

@@ -10,3 +10,7 @@ const DARK_GREEN = 55_ui8;
 const DARK_YELLOW = 45_ui8;
 
 const DARKEST_AMBER = 37_ui8;
+
+const DARKEST_CYAN = 67_ui8;
+
+const DARKER_RED = 26_ui8;
