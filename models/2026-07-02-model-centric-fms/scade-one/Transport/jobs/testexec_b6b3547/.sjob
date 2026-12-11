@@ -1,0 +1,16 @@
+{
+  "Version": "2.3",
+  "Kind": "TestExecution",
+  "Properties": {
+    "RootDeclarations": [
+      "Test_Channel::test_channel"
+    ],
+    "Name": "AutoTests-Transport",
+    "CustomArguments": "",
+    "BuildConfiguration": "WinSock2",
+    "TestResultFile": "testResults.json"
+  },
+  "InputPaths": [
+    "assets/Test_Channel.swant"
+  ]
+}

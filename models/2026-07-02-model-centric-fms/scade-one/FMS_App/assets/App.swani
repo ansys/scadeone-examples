@@ -1,0 +1,13 @@
+-- version swan: 2027.0 graph: 2.1
+use FileIf;
+
+use IP;
+
+use Channel;
+
+type app_status = Running {} | FileError { FileIf::error } | LinkError { Channel::error };
+
+node App (file_id: FileIf::file_id;
+          client: IP::address;
+          server: IP::address;)
+  returns (status: app_status;);

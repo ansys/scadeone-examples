@@ -1,0 +1,58 @@
+-- version swan: 2027.0 graph: 2.1
+const #pragma cg C:const #end BUFFER_SZ: uint16 = 32768;
+
+type buffer = uint8^BUFFER_SZ;
+
+type file_id = uint16;
+
+-- Where to move the read cursor. Signed offsets allow moving backwards.
+--   FromStart   : absolute position (C SEEK_SET).
+--   FromCurrent : signed offset relative to the current position (SEEK_CUR).
+--   FromEnd     : signed offset relative to end-of-file (SEEK_END). Seeking
+--                 FromEnd {0} positions at the end and reports the file size in
+--                 the resulting Positioned {pos}, so it is the canonical way to
+--                 obtain the file length.
+type whence =
+    FromStart { pos: uint32 }
+  | FromCurrent { offset: int32 }
+  | FromEnd { offset: int32 };
+
+-- Command driving the file reader (same command/status style as Channel).
+--   Read and Seek both move the cursor; Seek is only valid once a file is open.
+type command = Open { file_id } | Read {} | Seek { whence } | Close {} | Idle {};
+
+-- Reason why a file operation failed. Produced by the imported C code and
+-- carried up to the model (and ultimately the display).
+--   NoDataDir : the FMS_DATA_DIR environment variable is not set.
+--   NotFound  : the data file does not exist / cannot be opened.
+--   ReadError : a read failed after the file was opened (file stays open).
+--   SeekError : a seek failed, e.g. an out-of-range or non-seekable position.
+--               The file is left OPEN and the cursor stays where it was.
+--   NotOpen   : a Read or Seek was issued while no file is open.
+type error =
+    NoDataDir {}
+  | NotFound {}
+  | ReadError {}
+  | SeekError {}
+  | NotOpen {};
+
+-- Status reported by the file reader. `Failed` carries the reason, so the
+-- application can display a specific message instead of a silently empty DB.
+-- Uniform rule: every status produced by an operation that moves the cursor
+-- (Seek, Read) carries the resulting absolute position `pos`.
+--   Positioned : after a successful Seek; pos is the new cursor position.
+--   Chunk      : a full buffer was read, more data follows (always BUFFER_SZ
+--                bytes); pos is the cursor after this read (bytes read so far).
+--   Eof        : the last read; `data`/`sz` carry the final (possibly short,
+--                possibly empty) bytes, and `pos` is the end-of-file position,
+--                i.e. the total file size. `sz` (last-chunk length) and `pos`
+--                (total size) are distinct. A file that is an exact multiple of
+--                BUFFER_SZ ends with Eof { _, 0, size }. Consumers must load
+--                Eof's payload too, so no data is ever dropped.
+type status =
+    Closed {}
+  | Opened {}
+  | Positioned { pos: uint32 }
+  | Chunk { data: buffer, pos: uint32 }
+  | Eof { data: buffer, sz: uint32, pos: uint32 }
+  | Failed { error };

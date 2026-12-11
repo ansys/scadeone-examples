@@ -1,0 +1,8 @@
+{
+  "Version": "1.0",
+  "Name": "A661Interface",
+  "Dependencies": [
+    "../Strings/Strings.sproj"
+  ],
+  "Resources": []
+}

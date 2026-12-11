@@ -1,0 +1,300 @@
+-- version swan: 2027.0 graph: 2.1 swant: 1.1
+use AirportSearch;
+
+use Airport;
+
+use Airports;
+
+use ICAO;
+
+use Str32;
+
+function db_big ()
+  returns (base: Airports::t;)
+{
+  diagram
+    (let
+         name_paris  = Str32::mk<<5>>(['P','A','R','I','S']);
+         name_zurich = Str32::mk<<6>>(['Z','U','R','I','C','H']);
+         ap_paris  = {icao: ICAO::empty, name: name_paris,  lat: 0.0, lon: 0.0, elev_ft: 0}: Airport::t;
+         ap_zurich = {icao: ICAO::empty, name: name_zurich, lat: 0.0, lon: 0.0, elev_ft: 0}: Airport::t;
+         v0 = ((Airport::d ^ Airports::N)
+                 with [3] = ap_paris;
+                      [50] = ap_zurich;
+                      [700] = ap_paris;
+                      [1400] = ap_paris);
+         base = {sz: 1600_ui32, k: ICAO::empty ^ Airports::N, v: v0}: Airports::t;
+    #pragma diagram {"xy":"H0;V-12085","wh":"160000;40000"} #end)
+    
+    (var
+        name_paris;
+        name_zurich;
+        ap_paris;
+        ap_zurich;
+        v0;)
+}
+
+_harness incremental_scenario_A
+{
+  diagram
+    (#0 def _stop_condition
+    #pragma diagram {"xy":"H120000;V0","wh":"20000;3200"} #end)
+    (#1 expr _current_cycle >= 5
+    #pragma diagram {"xy":"H90000;V0","wh":"20000;3200"} #end)
+    (let base = db_big();
+    #pragma diagram {"xy":"H-360000;V-70000","wh":"50000;3200"} #end)
+    (let pat = Str32::mk<<5>>(['P','A','R','I','S']);
+    #pragma diagram {"xy":"H-360000;V-55000","wh":"60000;3200"} #end)
+    (let patChanged = (_current_cycle = 1);
+    #pragma diagram {"xy":"H-360000;V-45000","wh":"60000;3200"} #end)
+    (#2 block AirportSearch::search_db_incremental
+    #pragma swt under_test #end
+    #pragma diagram {"xy":"H-220000;V-20000","wh":"44000;30000"} #end)
+    (#3 expr base
+    #pragma diagram {"xy":"H-270000;V-28000","wh":"16000;3200"} #end)
+    (#4 expr pat
+    #pragma diagram {"xy":"H-270000;V-20000","wh":"16000;3200"} #end)
+    (#5 expr patChanged
+    #pragma diagram {"xy":"H-270000;V-12000","wh":"16000;3200"} #end)
+    (#6 def res
+    #pragma diagram {"xy":"H-168000;V-28000","wh":"16000;3200"} #end)
+    (#7 def busy
+    #pragma diagram {"xy":"H-168000;V-20000","wh":"16000;3200"} #end)
+    (#8 def done
+    #pragma diagram {"xy":"H-168000;V-12000","wh":"16000;3200"} #end)
+    (#20 block AirportSearch::search_db
+    #pragma diagram {"xy":"H-220000;V40000","wh":"40000;24000"} #end)
+    (#21 expr base
+    #pragma diagram {"xy":"H-270000;V46000","wh":"16000;3200"} #end)
+    (#22 expr pat
+    #pragma diagram {"xy":"H-270000;V34000","wh":"16000;3200"} #end)
+    (#23 def ref
+    #pragma diagram {"xy":"H-168000;V40000","wh":"16000;3200"} #end)
+    (let
+         exp_busy  = _current_cycle <= 4;
+         exp_done  = (_current_cycle = 4);
+         exp_count = if _current_cycle = 1 then 1_ui32
+                     else if _current_cycle = 2 then 2_ui32
+                     else 3_ui32;
+         exp_items = if _current_cycle = 1 then [3_ui32, 0_ui32, 0_ui32, 0_ui32]
+                     else if _current_cycle = 2 then [3_ui32, 700_ui32, 0_ui32, 0_ui32]
+                     else [3_ui32, 700_ui32, 1400_ui32, 0_ui32];
+    #pragma diagram {"xy":"H-360000;V13000","wh":"90000;30000"} #end)
+    (let
+         ok_busy  = busy = exp_busy;
+         ok_done  = done = exp_done;
+         ok_count = res.count = exp_count;
+         ok_items = res.items = exp_items;
+         -- Cross-check: incremental final (on the completing cycle) equals the
+         -- single-cycle reference. Guarded so it only checks on the done cycle.
+         ok_ref = (not done) or (res.count = ref.count and res.items = ref.items);
+    #pragma diagram {"xy":"H-360000;V48000","wh":"90000;30000"} #end)
+    (#30 expr ok_busy
+    #pragma diagram {"xy":"H-150000;V-10000","wh":"16000;3200"} #end)
+    (assert $busy_trace: #31 ; 
+      where
+        (#31 group)
+    #pragma diagram {"xy":"H-120000;V-10000"} #end)
+    (#32 expr ok_done
+    #pragma diagram {"xy":"H-150000;V0","wh":"16000;3200"} #end)
+    (assert $done_on_completion: #33 ; 
+      where
+        (#33 group)
+    #pragma diagram {"xy":"H-120000;V0"} #end)
+    (#34 expr ok_count
+    #pragma diagram {"xy":"H-150000;V10000","wh":"16000;3200"} #end)
+    (assert $count_progressive: #35 ; 
+      where
+        (#35 group)
+    #pragma diagram {"xy":"H-120000;V10000"} #end)
+    (#36 expr ok_items
+    #pragma diagram {"xy":"H-150000;V20000","wh":"16000;3200"} #end)
+    (assert $items_progressive: #37 ; 
+      where
+        (#37 group)
+    #pragma diagram {"xy":"H-120000;V20000"} #end)
+    (#38 expr ok_ref
+    #pragma diagram {"xy":"H-150000;V30000","wh":"16000;3200"} #end)
+    (assert $final_equals_reference: #39 ; 
+      where
+        (#39 group)
+    #pragma diagram {"xy":"H-120000;V30000"} #end)
+    
+    (#40 wire #1 => #0)
+    (#41 wire #3 => #2 .(base))
+    (#42 wire #4 => #2 .(pat))
+    (#43 wire #5 => #2 .(patChanged))
+    (#44 wire #2 .(res) => #6
+    #pragma diagram {"wp":"v0|#2 h23500 #6"} #end)
+    (#45 wire #2 .(busy) => #7
+    #pragma diagram {"wp":"v0|#2 #7"} #end)
+    (#46 wire #2 .(done) => #8
+    #pragma diagram {"wp":"v0|#2 h23500 #8"} #end)
+    (#47 wire #21 => #20 .(base))
+    (#48 wire #22 => #20 .(pat))
+    (#49 wire #20 => #23
+    #pragma diagram {"wp":"v0|#20 #23"} #end)
+    (#50 wire #30 => #31)
+    (#51 wire #32 => #33)
+    (#52 wire #34 => #35)
+    (#53 wire #36 => #37)
+    (#54 wire #38 => #39)
+    
+    (var
+        base;
+        pat;
+        patChanged;
+        res;
+        busy;
+        done;
+        ref;
+        exp_busy;
+        exp_done;
+        exp_count;
+        exp_items;
+        ok_busy;
+        ok_done;
+        ok_count;
+        ok_items;
+        ok_ref;)
+}
+
+_harness incremental_scenario_B
+{
+  diagram
+    (#0 def _stop_condition
+    #pragma diagram {"xy":"H120000;V0","wh":"20000;3200"} #end)
+    (#1 expr _current_cycle >= 6
+    #pragma diagram {"xy":"H90000;V0","wh":"20000;3200"} #end)
+    (let base = db_big();
+    #pragma diagram {"xy":"H-360000;V-70000","wh":"50000;3200"} #end)
+    (let
+         pat_paris  = Str32::mk<<5>>(['P','A','R','I','S']);
+         pat_zurich = Str32::mk<<6>>(['Z','U','R','I','C','H']);
+    #pragma diagram {"xy":"H-360000;V-58000","wh":"60000;12000"} #end)
+    (let pat = if _current_cycle = 1 then pat_paris else pat_zurich;
+    #pragma diagram {"xy":"H-360000;V-44000","wh":"70000;3200"} #end)
+    (let patChanged = (_current_cycle = 1) or (_current_cycle = 2);
+    #pragma diagram {"xy":"H-360000;V-36000","wh":"70000;3200"} #end)
+    (#2 block AirportSearch::search_db_incremental
+    #pragma swt under_test #end
+    #pragma diagram {"xy":"H-220000;V-20000","wh":"44000;30000"} #end)
+    (#3 expr base
+    #pragma diagram {"xy":"H-270000;V-28000","wh":"16000;3200"} #end)
+    (#4 expr pat
+    #pragma diagram {"xy":"H-270000;V-20000","wh":"16000;3200"} #end)
+    (#5 expr patChanged
+    #pragma diagram {"xy":"H-270000;V-12000","wh":"16000;3200"} #end)
+    (#6 def res
+    #pragma diagram {"xy":"H-168000;V-28000","wh":"16000;3200"} #end)
+    (#7 def busy
+    #pragma diagram {"xy":"H-168000;V-20000","wh":"16000;3200"} #end)
+    (#8 def done
+    #pragma diagram {"xy":"H-168000;V-12000","wh":"16000;3200"} #end)
+    (#20 block AirportSearch::search_db
+    #pragma diagram {"xy":"H-220000;V40000","wh":"40000;24000"} #end)
+    (#21 expr base
+    #pragma diagram {"xy":"H-270000;V46000","wh":"16000;3200"} #end)
+    (#22 expr pat_zurich
+    #pragma diagram {"xy":"H-270000;V34000","wh":"16000;3200"} #end)
+    (#23 def ref
+    #pragma diagram {"xy":"H-168000;V40000","wh":"16000;3200"} #end)
+    (let
+         exp_busy  = _current_cycle <= 5;
+         exp_done  = (_current_cycle = 5);
+         -- count: 1 on every active cycle (cyc1 PARIS idx3, cyc2.. ZURICH idx50).
+         exp_count = 1_ui32;
+         -- items: cyc1 PARIS -> [3,..]; cyc2 onward ZURICH restart -> [50,..].
+         exp_items = if _current_cycle = 1 then [3_ui32, 0_ui32, 0_ui32, 0_ui32]
+                     else [50_ui32, 0_ui32, 0_ui32, 0_ui32];
+    #pragma diagram {"xy":"H-360000;V13000","wh":"90000;30000"} #end)
+    (let
+         ok_busy  = busy = exp_busy;
+         ok_done  = done = exp_done;
+         ok_count = res.count = exp_count;
+         ok_items = res.items = exp_items;
+         -- Restart evidence: on cycle 2 the partial MUST be ZURICH's idx 50,
+         -- which differs from any PARIS continuation (idx 3/700).
+         ok_restart = (_current_cycle <> 2) or (res.items = [50_ui32, 0_ui32, 0_ui32, 0_ui32]);
+         -- Final (on done cycle) must equal the ZURICH reference, NOT PARIS.
+         ok_final = (not done) or (res.count = ref.count and res.items = ref.items);
+    #pragma diagram {"xy":"H-360000;V48000","wh":"90000;30000"} #end)
+    (#30 expr ok_busy
+    #pragma diagram {"xy":"H-150000;V-10000","wh":"16000;3200"} #end)
+    (assert $busy_trace: #31 ; 
+      where
+        (#31 group)
+    #pragma diagram {"xy":"H-120000;V-10000"} #end)
+    (#32 expr ok_done
+    #pragma diagram {"xy":"H-150000;V0","wh":"16000;3200"} #end)
+    (assert $done_on_completion: #33 ; 
+      where
+        (#33 group)
+    #pragma diagram {"xy":"H-120000;V0"} #end)
+    (#34 expr ok_count
+    #pragma diagram {"xy":"H-150000;V10000","wh":"16000;3200"} #end)
+    (assert $count_match: #35 ; 
+      where
+        (#35 group)
+    #pragma diagram {"xy":"H-120000;V10000"} #end)
+    (#36 expr ok_restart
+    #pragma diagram {"xy":"H-150000;V20000","wh":"16000;3200"} #end)
+    (assert $restart_on_patChanged: #37 ; 
+      where
+        (#37 group)
+    #pragma diagram {"xy":"H-120000;V20000"} #end)
+    (#38 expr ok_final
+    #pragma diagram {"xy":"H-150000;V30000","wh":"16000;3200"} #end)
+    (assert $final_equals_zurich_reference: #39 ; 
+      where
+        (#39 group)
+    #pragma diagram {"xy":"H-120000;V30000"} #end)
+    (#56 expr ok_items
+    #pragma diagram {"xy":"H-150000;V40000","wh":"16000;3200"} #end)
+    (assert $items_match: #57 ; 
+      where
+        (#57 group)
+    #pragma diagram {"xy":"H-120000;V40000"} #end)
+    
+    (#40 wire #1 => #0)
+    (#41 wire #3 => #2 .(base))
+    (#42 wire #4 => #2 .(pat))
+    (#43 wire #5 => #2 .(patChanged))
+    (#44 wire #2 .(res) => #6
+    #pragma diagram {"wp":"v0|#2 h23500 #6"} #end)
+    (#45 wire #2 .(busy) => #7
+    #pragma diagram {"wp":"v0|#2 #7"} #end)
+    (#46 wire #2 .(done) => #8
+    #pragma diagram {"wp":"v0|#2 h23500 #8"} #end)
+    (#47 wire #21 => #20 .(base))
+    (#48 wire #22 => #20 .(pat))
+    (#49 wire #20 => #23
+    #pragma diagram {"wp":"v0|#20 #23"} #end)
+    (#50 wire #30 => #31)
+    (#51 wire #32 => #33)
+    (#52 wire #34 => #35)
+    (#53 wire #36 => #37)
+    (#54 wire #38 => #39)
+    (#55 wire #56 => #57)
+    
+    (var
+        base;
+        pat_paris;
+        pat_zurich;
+        pat;
+        patChanged;
+        res;
+        busy;
+        done;
+        ref;
+        exp_busy;
+        exp_done;
+        exp_count;
+        exp_items;
+        ok_busy;
+        ok_done;
+        ok_count;
+        ok_items;
+        ok_restart;
+        ok_final;)
+}

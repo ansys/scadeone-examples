@@ -1,0 +1,16 @@
+{
+  "Version": "2.3",
+  "Kind": "TestExecution",
+  "Properties": {
+    "RootDeclarations": [
+      ""
+    ],
+    "Name": "AutoTests-A424",
+    "CustomArguments": "",
+    "TestHarness": "",
+    "TestResultFile": "out/testResults.json"
+  },
+  "InputPaths": [
+    "assets/Test_A424.swant"
+  ]
+}

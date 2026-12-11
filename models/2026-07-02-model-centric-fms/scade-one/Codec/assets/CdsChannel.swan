@@ -1,0 +1,272 @@
+-- version swan: 2027.0 graph: 2.1
+use A661::RT;
+
+use A661::Encode;
+
+use A661::Decode;
+
+use Buf;
+
+use Channel;
+
+use Link;
+
+node cds_channel (c       : Link::cmd;
+                  from_ch : Channel::rx;)
+  returns (s       : Link::status;
+           to_ch   : Channel::tx;)
+{
+  diagram
+    (#1 expr forward
+      <<Channel::BUFFER_SZ>> with <<ii>> [b] = held.bytes;
+      unless ii >= held.sz
+      diagram
+        (activate #2
+           if ii >= scan_cursor
+           then
+             {
+               diagram
+                 (activate #3 when Decode::frame(b) match
+                    | RT::Done {blk} :
+                      {
+                        diagram
+                          (#4 def res
+                          #pragma diagram {"xy":"h32250;v0"} #end)
+                          (#5 expr Link::Received {RT::Block_Structure group (blk)}
+                          #pragma diagram {"xy":"h-12250;v0","wh":"48000;3200"} #end)
+                          
+                          (#6 wire #5 => #4)
+                      #pragma diagram {"xy":"h0;v-6741","wh":"76500;7200"} #end
+                      }
+                    | RT::Reading :
+                      {
+                      #pragma diagram {"xy":"h0;v3759","wh":"76500;6400"} #end
+                      }
+                    | RT::Error :
+                      {
+                      #pragma diagram {"xy":"h0;v13859","wh":"76500;6400"} #end
+                      }
+                  #pragma diagram {"xy":"h0;v0","wh":"76500;34119"} #end)
+             #pragma diagram {"xy":"h0;v-3120","wh":"80500;38119"} #end
+             }
+           else
+             {
+             #pragma diagram {"xy":"h0;v22839","wh":"80500;6400"} #end
+             }
+         #pragma diagram {"xy":"h0;v0","wh":"80500;52079"} #end)
+      until (case res of | Link::Received {}: true | _: false)
+      returns (res: last = Link::Connected {})
+    #pragma diagram {"xy":"H0;V0","wh":"89100;69779"} #end)
+    (#7 def exit_index,
+             until_fired,
+             res
+    #pragma diagram {"xy":"H73050;V0","wh":"24000;6078"} #end)
+    (let
+          -- `held` is now defined directly by the buffer-selection block #100
+          -- (single source of truth), so no latch is needed here. `drain_read`
+          -- is the read flow-control sub-command: Pause while draining a
+          -- multi-block datagram, Listen otherwise.
+          drain_read = if draining then Channel::Pause {} else Channel::Listen {};
+    #pragma diagram {"xy":"H-1450;V-50211","wh":"78000;13516"} #end)
+    
+    (#8 wire #1 .(1, 2, 3) => #7
+    #pragma diagram {"wp":"v0|#1 #7"} #end)
+    
+    (var
+        -- Drain state (persisted across cycles with `last`):
+        --   held     : the datagram currently being decoded. It is the single
+        --              working buffer for the forward scan #1 and is re-selected
+        --              every cycle by #100 (continue draining, latch a new one,
+        --              or an empty payload when there is nothing to do).
+        --   cursor   : byte offset of the next unconsumed block inside `held`
+        --              (= exit_index + 1 of the block just decoded).
+        --   draining : true while bytes remain in `held` after the current block,
+        --              i.e. a multi-block datagram is being drained across cycles.
+        held last = {bytes: 0^Channel::BUFFER_SZ, sz: 0}: Channel::payload;
+        cursor: uint32 last = 0;
+        draining: bool last = false;
+        -- this-cycle scan parameters selected from the drain state or from_ch
+        scan_cursor: uint32;
+        has_work: bool;
+        -- forward scan outputs (positional .(1,2,3))
+        exit_index: uint32;
+        until_fired: bool;
+        res;
+        -- read flow-control sub-command driven by the drain logic
+        drain_read;
+        -- status fallback when no block completes this cycle
+        from_ch_status;)
+    (activate #9 $status_fallback when from_ch match
+       | Channel::Received {} :
+         {
+           diagram
+             (let from_ch_status = Link::Connected {};
+             #pragma diagram {"xy":"h0;v0","wh":"40000;3200"} #end)
+         #pragma diagram {"xy":"h0;v-12991","wh":"44000;7200"} #end
+         }
+       | Channel::Listening {} :
+         {
+           diagram
+             (let from_ch_status = Link::Connected {};
+             #pragma diagram {"xy":"h0;v0","wh":"40000;3200"} #end)
+         #pragma diagram {"xy":"h0;v-2091","wh":"44000;7200"} #end
+         }
+       | Channel::Closed {} :
+         {
+           diagram
+             (let from_ch_status = Link::Disconnected {};
+             #pragma diagram {"xy":"h0;v0","wh":"40000;3200"} #end)
+         #pragma diagram {"xy":"h0;v8809","wh":"44000;7200"} #end
+         }
+       | Channel::Failed {e} :
+         {
+           diagram
+             (let from_ch_status = Link::Error { e };
+             #pragma diagram {"xy":"h0;v0","wh":"40000;3200"} #end)
+         #pragma diagram {"xy":"h0;v19709","wh":"44000;7200"} #end
+         }
+     #pragma diagram {"xy":"H163937;V17400","wh":"44000;46619"} #end)
+    (activate #100
+       if last 'draining
+       then
+         {
+           diagram
+             (let
+                  -- continue draining the SAME datagram from where we stopped
+                  held = last 'held;
+                  scan_cursor = last 'cursor;
+                  has_work = true;
+             #pragma diagram {"xy":"h-2000;v0","wh":"44000;9797"} #end)
+         #pragma diagram {"xy":"h0;v-38424","wh":"52000;13797"} #end
+         }
+       else
+         {
+           diagram
+             (activate #101 when from_ch match
+                | Channel::Received {pl} :
+                  {
+                    diagram
+                      (let
+                           -- latch the freshly received datagram, scan from 0
+                           held = pl;
+                           scan_cursor = 0;
+                           has_work = true;
+                      #pragma diagram {"xy":"h0;v0","wh":"44000;9797"} #end)
+                  #pragma diagram {"xy":"h0;v-22886","wh":"48000;13797"} #end
+                  }
+                | Channel::Listening {} :
+                  {
+                    diagram
+                      (let
+                           -- nothing received: empty buffer, has_work=false
+                           held = {bytes: 0^Channel::BUFFER_SZ, sz: 0}: Channel::payload;
+                           scan_cursor = 0;
+                           has_work = false;
+                      #pragma diagram {"xy":"h0;v0","wh":"44000;9797"} #end)
+                  #pragma diagram {"xy":"h0;v-5389","wh":"48000;13797"} #end
+                  }
+                | Channel::Closed {} :
+                  {
+                    diagram
+                      (let
+                           -- channel closed: empty buffer, has_work=false
+                           held = {bytes: 0^Channel::BUFFER_SZ, sz: 0}: Channel::payload;
+                           scan_cursor = 0;
+                           has_work = false;
+                      #pragma diagram {"xy":"h0;v0","wh":"44000;9797"} #end)
+                  #pragma diagram {"xy":"h0;v12108","wh":"48000;13797"} #end
+                  }
+                | Channel::Failed {fe} :
+                  {
+                    diagram
+                      (let
+                           -- transport error: nothing to decode this cycle. The
+                           -- error itself is forwarded via from_ch_status (#9)
+                           -- as Link::Error{e}.
+                           held = {bytes: 0^Channel::BUFFER_SZ, sz: 0}: Channel::payload;
+                           scan_cursor = 0;
+                           has_work = false;
+                      #pragma diagram {"xy":"h0;v0","wh":"44000;9797"} #end)
+                  #pragma diagram {"xy":"h0;v29605","wh":"48000;13797"} #end
+                  }
+              #pragma diagram {"xy":"h0;v0","wh":"48000;73007"} #end)
+         #pragma diagram {"xy":"h0;v10678","wh":"52000;77007"} #end
+         }
+     #pragma diagram {"xy":"H81862;V-60969","wh":"52000;98363"} #end)
+    (activate #10 when c match
+       | Link::Disconnect {} :
+         {
+           diagram
+             (let to_ch = Channel::Close {};
+             #pragma diagram {"xy":"h-25000;v0","wh":"30000;3200"} #end)
+         #pragma diagram {"xy":"h0;v-22886","wh":"84000;7200"} #end
+         }
+       | Link::Connect {ft} :
+         {
+           diagram
+             (let
+                  eps = {local: ft.client, remote: ft.server}: Channel::endpoints;
+                  to_ch = Channel::Open { Channel::endpoints group (eps) };
+             #pragma diagram {"xy":"h0;v0","wh":"80000;6078"} #end)
+             
+             (var
+                 eps;)
+         #pragma diagram {"xy":"h0;v-10547","wh":"84000;10078"} #end
+         }
+       | Link::Send {blk} :
+         {
+           diagram
+             (let
+                  buf = Encode::frame(blk, !Buf::empty);
+                  to_ch = Channel::Transmit {
+                       read: drain_read,
+                       write: Channel::Send { bytes: buf.bytes, sz: buf.sz }
+                       };
+             #pragma diagram {"xy":"h-8000;v0","wh":"64000;13516"} #end)
+             
+             (var
+                 buf;)
+         #pragma diagram {"xy":"h0;v6950","wh":"84000;17516"} #end
+         }
+       | Link::Nothing {} :
+         {
+           diagram
+             (let to_ch = Channel::Transmit {
+                  read: drain_read,
+                  write: Channel::Idle {}
+                  };
+             #pragma diagram {"xy":"h-23000;v0","wh":"34000;9797"} #end)
+         #pragma diagram {"xy":"h0;v26307","wh":"84000;13797"} #end
+         }
+     #pragma diagram {"xy":"H17225;V73108","wh":"84000;66410"} #end)
+    (activate #31
+       if until_fired
+       then
+         {
+           diagram
+             (let
+                  -- a complete block was decoded this cycle
+                  s = res;
+                  -- +1 = first byte of the NEXT block after the one just decoded
+                  cursor = exit_index + 1;
+                  -- keep draining while more bytes remain in `held`
+                  draining = cursor < held.sz;
+             #pragma diagram {"xy":"h0;v0","wh":"68000;15376"} #end)
+         #pragma diagram {"xy":"h0;v-7749","wh":"72000;19376"} #end
+         }
+       else
+         {
+           diagram
+             (let
+                  -- no block completed: Connected if we had work, else the
+                  -- status fallback derived from the channel state (#9)
+                  s = if has_work
+                            then Link::Connected {}
+                            else from_ch_status;
+                  cursor = 0;
+                  draining =  false;
+             #pragma diagram {"xy":"h-14000;v0","wh":"40000;11657"} #end)
+         #pragma diagram {"xy":"h0;v13468","wh":"72000;15657"} #end
+         }
+     #pragma diagram {"xy":"H119312;V72329","wh":"72000;42593"} #end)
+}

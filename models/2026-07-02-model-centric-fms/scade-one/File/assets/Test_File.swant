@@ -1,0 +1,162 @@
+-- version swan: 2027.0 graph: 2.1 swant: 1.1
+use File;
+
+use FileIf;
+
+_harness open_missing_file_reports_failure
+{
+  diagram
+    (#0 def _stop_condition
+    #pragma diagram {"xy":"H-142172;V-28657","wh":"20000;3200"} #end)
+    (#1 expr got_failure or _current_cycle >= 4
+    #pragma diagram {"xy":"H-186672;V-28657","wh":"36000;4219"} #end)
+    (#3 block File::reader
+    #pragma swt under_test #end
+    #pragma diagram {"xy":"H-169000;V-16130","wh":"12000;7000"} #end)
+    (#10 expr FileIf::Idle {} pre 
+              FileIf::Open {0} pre 
+              FileIf::Idle {}
+    #pragma diagram {"xy":"H-192672;V-16130","wh":"24000;6078"} #end)
+    (#11 def file_reader_status
+    #pragma diagram {"xy":"H-144860;V-16130","wh":"22000;3200"} #end)
+    
+    (#2 wire #1 => #0)
+    (#12 wire #10 => #3)
+    (#13 wire #3 => #11
+    #pragma diagram {"wp":"v0|#3 #11"} #end)
+    
+    (var
+        file_reader_status;
+        got_failure default = false;)
+    (activate #5 when file_reader_status match
+       | FileIf::Failed :
+         {
+           diagram
+             (let got_failure = true;
+             #pragma diagram {"xy":"h0;v0","wh":"26000;3200"} #end)
+         #pragma diagram {"xy":"h0;v-23491","wh":"30000;7200"} #end
+         }
+       | FileIf::Chunk :
+         {
+           diagram
+             (assert $no_chunk: false;
+             #pragma diagram {"xy":"h0;v0","wh":"26000;3200"} #end)
+         #pragma diagram {"xy":"h0;v-12591","wh":"30000;7200"} #end
+         }
+       | FileIf::Eof :
+         {
+           diagram
+             (assert $no_eof: false;
+             #pragma diagram {"xy":"h-1000;v0","wh":"24000;3200"} #end)
+         #pragma diagram {"xy":"h0;v-1691","wh":"30000;7200"} #end
+         }
+       | FileIf::Closed :
+         {
+         #pragma diagram {"xy":"h0;v8809","wh":"30000;6400"} #end
+         }
+       | FileIf::Opened :
+         {
+           diagram
+             (assert $no_open: false;
+             #pragma diagram {"xy":"h0;v0","wh":"26000;3200"} #end)
+         #pragma diagram {"xy":"h0;v19309","wh":"30000;7200"} #end
+         }
+       | FileIf::Positioned{} :
+         {
+           diagram
+             (assert $no_seek: false;
+             #pragma diagram {"xy":"h0;v0","wh":"26000;3200"} #end)
+         #pragma diagram {"xy":"h0;v30209","wh":"30000;7200"} #end
+         }
+     #pragma diagram {"xy":"H-176000;V23379","wh":"30000;67619"} #end)
+}
+
+_harness read_before_open_reports_not_open
+{
+  diagram
+    (#0 def _stop_condition
+    #pragma diagram {"xy":"H-76800;V-3900","wh":"20000;3200"} #end)
+    (#1 expr _current_cycle >= 2
+    #pragma diagram {"xy":"H-108800;V-3900","wh":"24000;3200"} #end)
+    (let rx = File::reader #pragma swt under_test #end (FileIf::Read {});
+    #pragma diagram {"xy":"H-84000;V-10400","wh":"68000;3200"} #end)
+    (#8 expr rx = FileIf::Failed { FileIf::NotOpen {} }
+    #pragma diagram {"xy":"H-103000;V2600","wh":"44000;3200"} #end)
+    (assert $not_open: #11 ; 
+      where
+        (#11 group)
+    #pragma diagram {"xy":"H-69000;V2600"} #end)
+    
+    (#2 wire #1 => #0)
+    (#13 wire #8 => #11)
+    
+    (var
+        rx;)
+}
+
+_harness seek_from_end_reports_file_size
+{
+  diagram
+    (#0 def _stop_condition
+    #pragma diagram {"xy":"H-112788;V-40500","wh":"20000;3200"} #end)
+    (#1 expr got_size or _current_cycle >= 6
+    #pragma diagram {"xy":"H-157288;V-40500","wh":"36000;3200"} #end)
+    (#3 block File::reader
+    #pragma swt under_test #end
+    #pragma diagram {"xy":"H-140000;V-22500","wh":"20000;14000"} #end)
+    (#10 expr FileIf::Idle {}
+              pre FileIf::Open {212}
+              pre FileIf::Seek { FileIf::FromEnd {0} }
+    #pragma diagram {"xy":"H-187500;V-22500","wh":"42000;6078"} #end)
+    (#11 def file_reader_status
+    #pragma diagram {"xy":"H-102500;V-22500","wh":"22000;3200"} #end)
+    
+    (#2 wire #1 => #0)
+    (#12 wire #10 => #3)
+    (#13 wire #3 => #11
+    #pragma diagram {"wp":"v0|#3 #11"} #end)
+    
+    (var
+        file_reader_status;
+        got_size default = false;)
+    (activate #5 when file_reader_status match
+       | FileIf::Positioned {p} :
+         {
+           diagram
+             (let got_size = true;
+             #pragma diagram {"xy":"h-1000;v-2250","wh":"30000;3200"} #end)
+             (assert $correct_size: p.pos = 1550;
+             #pragma diagram {"xy":"h1000;v3000","wh":"30000;3200"} #end)
+         #pragma diagram {"xy":"h0;v-23489","wh":"36000;13200"} #end
+         }
+       | FileIf::Failed :
+         {
+           diagram
+             (assert $no_failure: false;
+             #pragma diagram {"xy":"h-1000;v0","wh":"26000;3200"} #end)
+         #pragma diagram {"xy":"h0;v-9430","wh":"36000;7200"} #end
+         }
+       | FileIf::Chunk :
+         {
+           diagram
+             (assert $no_chunk: false;
+             #pragma diagram {"xy":"h-1000;v0","wh":"26000;3200"} #end)
+         #pragma diagram {"xy":"h0;v1630","wh":"36000;7200"} #end
+         }
+       | FileIf::Eof :
+         {
+           diagram
+             (assert $no_eof: false;
+             #pragma diagram {"xy":"h-1000;v0","wh":"26000;3200"} #end)
+         #pragma diagram {"xy":"h0;v12689","wh":"36000;7200"} #end
+         }
+       | FileIf::Opened :
+         {
+         #pragma diagram {"xy":"h0;v23349","wh":"36000;6400"} #end
+         }
+       | FileIf::Closed :
+         {
+         #pragma diagram {"xy":"h0;v33608","wh":"36000;6400"} #end
+         }
+     #pragma diagram {"xy":"H-139000;V25989","wh":"36000;73616"} #end)
+}

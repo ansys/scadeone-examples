@@ -1,0 +1,128 @@
+-- version swan: 2027.0 graph: 2.1
+use Str32 as Str;
+
+use A661::Types as T;
+
+use Buf;
+
+use Str32Array as StrArray;
+
+use Str64;
+
+use Str64Array;
+
+function of_uint16 (in:uint16;)
+  returns (out:uint8^2;);
+
+function of_uint32 (in:uint32;)
+  returns (out:uint8^4;);
+
+function of_uint64 (in:uint64;)
+  returns (out:uint8^8;);
+
+function of_int64 (in:int64;)
+  returns (out:uint8^8;);
+
+function of_str (in: Str::t;)
+  returns (o: uint8^(Str::M););
+
+function nb_bytes_to_word (sz : uint16;)
+  returns (missing:uint16;);
+
+function of_bool (b:bool;)
+  returns (o: uint8;);
+
+function of_enable (b:T::enable;)
+  returns (o: uint8;);
+
+function of_halo (b:T::halo;)
+  returns (o: uint8;);
+
+function ps_1Byte (buf_in *: Buf::t delay0;
+                   ident: uint16 delay0;
+                   value: uint8 delay0;)
+  returns (buf_out at buf_in: Buf::t;);
+
+function ps_2Bytes (buf_in *: Buf::t delay0;
+                    ident: uint16 delay0;
+                    value: uint16 delay0;)
+  returns (buf_out at buf_in: Buf::t;);
+
+function ps_4Bytes (buf_in *: Buf::t delay0;
+                    ident: uint16 delay0;
+                    value: uint32 delay0;)
+  returns (buf_out at buf_in: Buf::t;);
+
+function ps_String (buf_in *: Buf::t delay0;
+                    ident: uint16 delay0;
+                    s: Str::t delay0;)
+  returns (buf_out at buf_in: Buf::t;);
+
+function ps_8Bytes (buf_in *: Buf::t delay0;
+                    ident: uint16 delay0;
+                    v1: uint32 delay0;
+                    v2 : uint32 delay0;)
+  returns (buf_out at buf_in: Buf::t;);
+
+function write_to_buffer <<N, BUF_MAX_SZ>> (to_write: uint8^N;
+                                            sz_to_write : 'SZ;
+                                            buf_in : uint8^BUF_MAX_SZ;
+                                            buf_sz_in : 'SZ;)
+  returns (buf_out: uint8^BUF_MAX_SZ;
+           buf_sz_out : 'SZ;)
+  where 'SZ unsigned;
+
+function of_alignment_lcr (a: T::alignment_lcr;)
+  returns (o: uint8;);
+
+function of_opening_mode (m: T::opening_mode;)
+  returns (o: uint8;);
+
+function ps_StringArray (buf_in *: Buf::t delay0;
+                         ident: uint16 delay0;
+                         sa: StrArray::t delay0;)
+  returns (buf_out at buf_in: Buf::t;);
+
+function of_str64 (in: Str64::t;)
+  returns (o: uint8^(Str64::M););
+
+-- Same wire format as ps_String / ps_StringArray, for strings of up to 64
+-- characters (rich-text entries carrying escape sequences).
+function ps_String64 (buf_in *: Buf::t delay0;
+                      ident: uint16 delay0;
+                      s: Str64::t delay0;)
+  returns (buf_out at buf_in: Buf::t;);
+
+function ps_StringArray64 (buf_in *: Buf::t delay0;
+                           ident: uint16 delay0;
+                           sa: Str64Array::t delay0;)
+  returns (buf_out at buf_in: Buf::t;);
+
+-- A661_ParameterStructure_1ByteArray with entries 1..n all A661_TRUE
+-- (n <= StrArray::M), e.g. ENABLE_ENTRY_ARRAY: every list entry selectable.
+function ps_TrueArray (buf_in *: Buf::t delay0;
+                       ident: uint16 delay0;
+                       n: uint16 delay0;)
+  returns (buf_out at buf_in: Buf::t;);
+
+function of_editbox_inner_state (m: T::editbox_inner_state;)
+  returns (o: uint8;);
+
+function of_alignment_lrtb (a: T::alignment_lrtb;)
+  returns (o: uint8;);
+
+function of_animation_state (s: T::animation_state;)
+  returns (o: uint8;);
+
+function of_float32 (in:float32;)
+  returns (out:uint8^4;);
+
+node to_uint32 (b: uint8;)
+  returns (u: uint32;);
+
+node to_uint16 (b: uint8;)
+  returns (u: uint16;);
+
+node to_str (b: uint8;)
+  returns (s: Str::t;
+           complete: bool;);

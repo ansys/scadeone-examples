@@ -1,0 +1,13 @@
+{
+  "Version": "1.0",
+  "Name": "FMS_App",
+  "Dependencies": [
+    "../Transport/Transport.sproj",
+    "../FMS/FMS.sproj",
+    "../File/File.sproj",
+    "../Itfs/Itfs.sproj",
+    "../Codec/Codec.sproj",
+    "../UA/UA.sproj"
+  ],
+  "Resources": []
+}

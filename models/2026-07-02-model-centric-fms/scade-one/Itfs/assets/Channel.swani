@@ -1,0 +1,28 @@
+-- version swan: 2027.0 graph: 2.1
+use IP;
+
+const #pragma cg C:const #end BUFFER_SZ: uint16 = 1036;
+
+type buffer = uint8^BUFFER_SZ;
+
+type payload = { bytes: buffer, sz: uint32 };
+
+type endpoints = { local: IP::address, remote: IP::address };
+
+type tx = Open { endpoints } | Close {} | Transmit { read: read_cmd, write: write_cmd };
+
+type read_cmd  = Listen {} | Pause {};
+
+type write_cmd = Send { payload } | Idle {};
+
+-- Reason why a socket operation failed. Produced by the imported C code and
+-- carried up to the model (and ultimately the display), mirroring FileIf::error.
+--   BindError : the local address could not be bound (e.g. port already in use).
+--   SendError : a datagram could not be sent.
+--   RecvError : a receive failed on an otherwise-open socket.
+type error = BindError {} | SendError {} | RecvError {};
+
+-- Status reported by the transport channel. `Failed` carries the reason, so the
+-- application can report a specific transport error instead of silently never
+-- receiving anything.
+type rx = Listening {} | Received { payload } | Closed {} | Failed { error };

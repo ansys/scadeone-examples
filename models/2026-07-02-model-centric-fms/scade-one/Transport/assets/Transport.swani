@@ -1,0 +1,5 @@
+-- version swan: 2027.0 graph: 2.1
+use Channel;
+
+node channel (c: Channel::tx;)
+  returns (s: Channel::rx;);

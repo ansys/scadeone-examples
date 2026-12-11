@@ -1,0 +1,185 @@
+-- version swan: 2027.0 graph: 2.1 swant: 1.1
+use Char;
+
+use Str8;
+
+use Str32;
+
+use Str64;
+
+_harness char_conversions_and_digits
+{
+  diagram
+    (#0 def _stop_condition
+    #pragma diagram {"xy":"H-63400;V-23675","wh":"20000;3200"} #end)
+    (#1 expr _current_cycle >= 1 
+    #pragma diagram {"xy":"H-93400;V-23675","wh":"24000;3200"} #end)
+    (let rt_A = Char::to_u8(Char::of_u8(65)) = 65;
+         rt_0 = Char::to_u8(Char::of_u8(48)) = 48; 
+    #pragma diagram {"xy":"H-76000;V-10891","wh":"48000;4219"} #end)
+    (let d7, d7_ok = Char::to_digit #pragma swt under_test #end ('7');
+         digit_7_ok = d7_ok and d7 = 7;
+    #pragma diagram {"xy":"H-67000;V-891","wh":"66000;4219"} #end)
+    (let _, dx_ok = Char::to_digit('X');
+         non_digit_ok = not dx_ok; 
+    #pragma diagram {"xy":"H-81000;V9109","wh":"38000;4219"} #end)
+    (#8 expr rt_A and rt_0 and digit_7_ok and non_digit_ok 
+    #pragma diagram {"xy":"H-76000;V18600","wh":"48000;3200"} #end)
+    (assert $char_ok: #11 ; 
+      where
+        (#11 group)
+    #pragma diagram {"xy":"H-34150;V18600"} #end)
+    
+    (#2 wire #1 => #0)
+    (#13 wire #8 => #11)
+    
+    (var
+        rt_A;
+        rt_0;
+        d7;
+        d7_ok;
+        digit_7_ok;
+        dx_ok;
+        non_digit_ok;)
+}
+
+_harness str8_cmp_orders
+{
+  diagram
+    (#0 def _stop_condition
+    #pragma diagram {"xy":"H-79550;V19722","wh":"20000;3200"} #end)
+    (#1 expr _current_cycle >= 1
+    #pragma diagram {"xy":"H-111550;V19722","wh":"20000;3200"} #end)
+    (let aa = Str8::mk<<2>>(['A','A']);
+         ab = Str8::mk<<2>>(['A','B']); 
+    #pragma diagram {"xy":"H-96000;V-10891","wh":"38000;4219"} #end)
+    (let eq_ok = Str8::cmp #pragma swt under_test #end (aa, aa) = Str8::Equal;
+         sm_ok = Str8::cmp(aa, ab) = Str8::Smaller;
+         bg_ok = Str8::cmp(ab, aa) = Str8::Bigger; 
+    #pragma diagram {"xy":"H-88000;V39","wh":"74000;6078"} #end)
+    (#8 expr eq_ok and sm_ok and bg_ok 
+    #pragma diagram {"xy":"H-100000;V10600","wh":"30000;3200"} #end)
+    (assert $cmp_ok: #11 ; 
+      where
+        (#11 group)
+    #pragma diagram {"xy":"H-67275;V10600"} #end)
+    
+    (#2 wire #1 => #0)
+    (#13 wire #8 => #11)
+    
+    (var
+        aa;
+        ab;
+        eq_ok;
+        sm_ok;
+        bg_ok;)
+}
+
+-- ASCII upper-casing. Char::to_upper on the class boundaries: just before 'a'
+-- ('`', 0x60), 'a', 'z', just after 'z' ('{', 0x7B), a digit and an already
+-- upper-case letter (everything but 'a'..'z' unchanged). Str32::to_upper on a
+-- mixed string keeps its length.
+_harness to_upper_ascii
+{
+  diagram
+    (#0 def _stop_condition
+    #pragma diagram {"xy":"H40000;V0"} #end)
+    (#1 expr _current_cycle >= 1
+    #pragma diagram {"xy":"H8000;V0"} #end)
+    (let
+        chars_ok = Char::to_upper #pragma swt under_test #end ('a') = 'A'
+                   and Char::to_upper('z') = 'Z'
+                   and Char::to_upper('`') = '`'
+                   and Char::to_upper('{') = '{'
+                   and Char::to_upper('7') = '7'
+                   and Char::to_upper('Q') = 'Q';
+        str_ok = Str32::to_upper(Str32::mk <<8>> (['t', 'o', 'u', 'L', 'o', 'u', '5', 'e']))
+                 = Str32::mk <<8>> (['T', 'O', 'U', 'L', 'O', 'U', '5', 'E']);
+    #pragma diagram {"xy":"H-80000;V-10000"} #end)
+    (#8 expr chars_ok and str_ok
+    #pragma diagram {"xy":"H-60000;V10000"} #end)
+    (assert $upper_ok: #11 ;
+      where
+        (#11 group)
+    #pragma diagram {"xy":"H0;V10000"} #end)
+
+    (#2 wire #1 => #0)
+    (#13 wire #8 => #11)
+
+    (var
+        chars_ok;
+        str_ok;)
+}
+
+-- Str64 building blocks for long texts. of_str32 widens without changing the
+-- length; append concatenates (nominal); appending past M = 64 is cut at 64
+-- (boundary: two full 32-char strings fill it exactly, a third adds nothing).
+_harness str64_widen_and_append
+{
+  diagram
+    (#0 def _stop_condition
+    #pragma diagram {"xy":"H40000;V0"} #end)
+    (#1 expr _current_cycle >= 1
+    #pragma diagram {"xy":"H8000;V0"} #end)
+    (let
+        ab = Str32::mk <<2>> (['A', 'B']);
+        full = {sz: Str32::M, cd: 'X'^Str32::M} : Str32::t;
+        widen_ok = Str64::of_str32 #pragma swt under_test #end (ab) = Str64::mk <<2>> (['A', 'B']);
+        append_ok = Str64::append(Str64::of_str32(ab), Str32::mk <<2>> (['C', 'D']))
+                    = Str64::mk <<4>> (['A', 'B', 'C', 'D']);
+        two = Str64::append(Str64::of_str32(full), full);
+        cap_ok = two.sz = 64 and Str64::append(two, ab) = two;
+    #pragma diagram {"xy":"H-80000;V-10000"} #end)
+    (#8 expr widen_ok and append_ok and cap_ok
+    #pragma diagram {"xy":"H-60000;V10000"} #end)
+    (assert $str64_ok: #11 ;
+      where
+        (#11 group)
+    #pragma diagram {"xy":"H0;V10000"} #end)
+
+    (#2 wire #1 => #0)
+    (#13 wire #8 => #11)
+
+    (var
+        ab;
+        full;
+        widen_ok;
+        append_ok;
+        two;
+        cap_ok;)
+}
+
+-- Str32::until_nul: a string received from the CDS may carry its terminating
+-- NUL (and padding) inside its length; the string stops at the first NUL.
+-- Classes: NUL at the end, NUL in the middle, no NUL (unchanged), empty string.
+_harness until_nul_classes
+{
+  diagram
+    (#0 def _stop_condition
+    #pragma diagram {"xy":"H40000;V0"} #end)
+    (#1 expr _current_cycle >= 1
+    #pragma diagram {"xy":"H8000;V0"} #end)
+    (let
+        toul = Str32::mk <<4>> (['T', 'O', 'U', 'L']);
+        end_ok = Str32::until_nul #pragma swt under_test #end (Str32::mk <<5>> (['T', 'O', 'U', 'L', '\x00'])) = toul;
+        mid_ok = Str32::until_nul(Str32::mk <<7>> (['T', 'O', 'U', 'L', '\x00', 'X', 'Y'])) = toul;
+        none_ok = Str32::until_nul(toul) = toul;
+        empty_ok = Str32::until_nul(Str32::empty) = Str32::empty;
+    #pragma diagram {"xy":"H-80000;V-10000"} #end)
+    (#8 expr end_ok and mid_ok and none_ok and empty_ok
+    #pragma diagram {"xy":"H-60000;V10000"} #end)
+    (assert $until_nul_ok: #11 ;
+      where
+        (#11 group)
+    #pragma diagram {"xy":"H0;V10000"} #end)
+
+    (#2 wire #1 => #0)
+    (#13 wire #8 => #11)
+
+    (var
+        toul;
+        end_ok;
+        mid_ok;
+        none_ok;
+        empty_ok;)
+}

@@ -1,0 +1,178 @@
+-- version swan: 2027.0 graph: 2.1
+use FileIf;
+
+type t;
+
+type access = enum {Read, Write, Append};
+
+type open_result = Ok { t } | Failed { FileIf::error };
+
+type seek_result = Moved { handle: t, pos: uint32 } | SeekFailed { FileIf::error };
+
+function #pragma cg keep #end null_file ()
+  returns (f : t;);
+
+function #pragma cg keep #end fopen (fname : FileIf::file_id;
+                                     mode : access;)
+  returns (r : open_result;);
+
+function #pragma cg keep #end fclose (f: t;)
+  returns ();
+
+function #pragma cg keep #end fread (f_in: t;)
+  returns (f_out : t;
+           data: FileIf::buffer;
+           sz : uint32;
+           pos : uint32;);
+
+function #pragma cg keep #end fseek (f_in: t;
+                                     to: FileIf::whence;)
+  returns (r : seek_result;);
+
+node reader (c: FileIf::command;)
+  returns (s: FileIf::status;)
+{
+  diagram
+    (var
+        f last = null_file();
+        open_ok default = false;)
+    (automaton #0
+       initial state #1 Closed
+       #pragma diagram {"xy":"h-45500;v8218","wh":"60000;92895"} #end :
+         diagram
+           (activate #2 when c match
+              | FileIf::Open {id} :
+                {
+                  diagram
+                    (activate #3 when fopen(id, Read) match
+                       | Ok {h} :
+                         {
+                           diagram
+                             (let f = h;
+                              open_ok = true;
+                              s = FileIf::Opened {};
+                             #pragma diagram {"xy":"h0;v0","wh":"26000;6078"} #end)
+                         #pragma diagram {"xy":"h0;v-3530","wh":"30000;10078"} #end
+                         }
+                       | Failed {e} :
+                         {
+                           diagram
+                             (let f = null_file();
+                              open_ok = false;
+                              s = FileIf::Failed {e};
+                             #pragma diagram {"xy":"h0;v0","wh":"26000;6078"} #end)
+                         #pragma diagram {"xy":"h0;v10249","wh":"30000;10078"} #end
+                         }
+                     #pragma diagram {"xy":"h-9000;v0","wh":"30000;30576"} #end)
+                #pragma diagram {"xy":"h0;v-18441","wh":"52000;34576"} #end
+                }
+              | FileIf::Read {} :
+                {
+                  diagram
+                    (let s = FileIf::Failed { FileIf::NotOpen {} };
+                    #pragma diagram {"xy":"h0;v0","wh":"48000;3200"} #end)
+                #pragma diagram {"xy":"h0;v6147","wh":"52000;7200"} #end
+                }
+              | FileIf::Seek {} :
+                {
+                  diagram
+                    (let s = FileIf::Failed { FileIf::NotOpen {} };
+                    #pragma diagram {"xy":"h0;v0","wh":"48000;3200"} #end)
+                #pragma diagram {"xy":"h0;v17047","wh":"52000;7200"} #end
+                }
+              | FileIf::Close {} :
+                {
+                  diagram
+                    (let s = FileIf::Closed {};
+                    #pragma diagram {"xy":"h-9000;v0","wh":"30000;3200"} #end)
+                #pragma diagram {"xy":"h0;v27947","wh":"52000;7200"} #end
+                }
+              | FileIf::Idle {} :
+                {
+                  diagram
+                    (let s = FileIf::Closed {};
+                    #pragma diagram {"xy":"h-9000;v0","wh":"30000;3200"} #end)
+                #pragma diagram {"xy":"h0;v38847","wh":"52000;7200"} #end
+                }
+            #pragma diagram {"xy":"h0;v0","wh":"52000;84895"} #end)
+       state #10 Open
+       #pragma diagram {"xy":"h38500;v8218","wh":"74000;108127"} #end :
+         diagram
+           (activate #11 when c match
+              | FileIf::Read {} :
+                {
+                  diagram
+                    (let
+                        f, data, sz, pos = fread(last 'f);
+                        -- A full buffer means more may follow: Chunk. A short
+                        -- read is necessarily the last one: Eof carries the
+                        -- final bytes (sz may be 0 when the file is an exact
+                        -- multiple of BUFFER_SZ) and pos is the total file size.
+                        s = if sz < (FileIf::BUFFER_SZ :> uint32)
+                            then FileIf::Eof { data: data, sz: sz, pos: pos }
+                            else FileIf::Chunk { data: data, pos: pos };
+                    #pragma diagram {"xy":"h0;v0","wh":"62000;17235"} #end)
+                    
+                    (var
+                        data;
+                        sz;
+                        pos;)
+                #pragma diagram {"xy":"h0;v-32727","wh":"66000;21235"} #end
+                }
+              | FileIf::Seek {to} :
+                {
+                  diagram
+                    (activate #13 when fseek(last 'f, to) match
+                       | Moved {h2} :
+                         {
+                           diagram
+                             (let f = h2.handle;
+                              s = FileIf::Positioned { pos: h2.pos };
+                             #pragma diagram {"xy":"h0;v0","wh":"42000;4219"} #end)
+                         #pragma diagram {"xy":"h0;v-2600","wh":"46000;8219"} #end
+                         }
+                       | SeekFailed {e} :
+                         {
+                           diagram
+                             (let f = last 'f;
+                              s = FileIf::Failed {e};
+                             #pragma diagram {"xy":"h-8000;v0","wh":"26000;4219"} #end)
+                         #pragma diagram {"xy":"h0;v9319","wh":"46000;8219"} #end
+                         }
+                     #pragma diagram {"xy":"h-8000;v0","wh":"46000;26857"} #end)
+                #pragma diagram {"xy":"h0;v-2981","wh":"66000;30857"} #end
+                }
+              | FileIf::Open {} :
+                {
+                  diagram
+                    (let f = last 'f;
+                     s = FileIf::Opened {};
+                    #pragma diagram {"xy":"h-18000;v0","wh":"26000;4219"} #end)
+                #pragma diagram {"xy":"h0;v20257","wh":"66000;8219"} #end
+                }
+              | FileIf::Idle {} :
+                {
+                  diagram
+                    (let f = last 'f;
+                     s = FileIf::Opened {};
+                    #pragma diagram {"xy":"h-18000;v0","wh":"26000;4219"} #end)
+                #pragma diagram {"xy":"h0;v32176","wh":"66000;8219"} #end
+                }
+              | FileIf::Close {} :
+                {
+                  diagram
+                    (let () = fclose(last 'f);
+                     f = last 'f;
+                     s = FileIf::Closed {};
+                    #pragma diagram {"xy":"h-17000;v0","wh":"28000;6078"} #end)
+                #pragma diagram {"xy":"h0;v45024","wh":"66000;10078"} #end
+                }
+            #pragma diagram {"xy":"h0;v0","wh":"66000;100127"} #end)
+       :1: #1 until if (open_ok)
+       restart #10
+       #pragma diagram {"tp":"h30000;v0|#1 h-37000;v0|#10"} #end;
+       :2: #10 until if ((case c of | FileIf::Close {}: true | _: false))
+       restart #1
+       #pragma diagram {"tp":"h0;v-54064|#10 v-16436 h-84000 h0;v-46447|#1"} #end;
+     #pragma diagram {"xy":"H-85000;V-60462","wh":"159000;132564"} #end)
+}

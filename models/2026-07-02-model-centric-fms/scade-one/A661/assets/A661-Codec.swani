@@ -1,0 +1,13 @@
+-- version swan: 2027.0 graph: 2.1
+use Buf;
+
+function sp_header (wid: uint16 delay0;
+                    buf_in *:Buf::t delay0;)
+  returns (buf_out at buf_in :Buf::t delay0;);
+
+inline function sp_write_size (buf_before:Buf::t delay0;
+                               buf_after *:Buf::t delay0;)
+  returns (buf_out at buf_after:Buf::t;);
+
+inline node cycles (n: uint32;)
+  returns (over: bool;);

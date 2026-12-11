@@ -1,0 +1,45 @@
+-- version swan: 2027.0 graph: 2.1
+use Cmd;
+
+use Airports;
+
+use Airport;
+
+use ICAO;
+
+use Str32;
+
+use Str64;
+
+use AirportSearch as Search;
+
+-- Display of the airport name search (pure logic, no I/O): from the search
+-- result, build the commands that refresh the match count and the result list.
+-- An entry reads "<ICAO>  <NAME>", the ICAO code in cyan and the name in white
+-- (ARINC 661 escape sequences, see docs/arinc661/tooling/rich-text.md).
+--   searched : false before any search ran (count and list stay hidden)
+-- Also returns the ICAO codes behind the list lines (entry index order), so a
+-- list selection can be turned into an ICAO entry.
+function search_display (base: Airports::t;
+                         res: Search::result;
+                         searched: bool;)
+  returns (cmds: Cmd::t^2;
+           icaos: ICAO::t^Search::MAX_RESULTS;);
+
+-- One rich-text list line "<ICAO>  <NAME>" (ICAO in cyan, name in white).
+function result_line (apt: Airport::t;)
+  returns (line: Str64::t;);
+
+-- Incremental airport name search driven by the search edit box.
+--   pattern / changed : the text of the edit box and whether it changed this
+--                       cycle (StringChange event)
+-- Case-insensitive: the database names are upper case, the pattern is
+-- upper-cased. The search is spread over several cycles (AirportSearch); the
+-- display commands are emitted on the cycle the search completes.
+--   refresh : the display commands must be sent this cycle
+node search_panel (base: Airports::t;
+                   pattern: Str32::t;
+                   changed: bool;)
+  returns (cmds: Cmd::t^2;
+           refresh: bool;
+           icaos: ICAO::t^Search::MAX_RESULTS;);

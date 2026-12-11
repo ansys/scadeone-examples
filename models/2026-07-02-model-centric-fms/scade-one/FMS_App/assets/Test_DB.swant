@@ -1,0 +1,269 @@
+-- version swan: 2027.0 graph: 2.1 swant: 1.1
+use File;
+
+use FileIf;
+
+use Airports;
+
+use AirportRunways;
+
+use DB;
+
+use Transport;
+
+use Channel;
+
+_harness load_f212_fills_db_with_6_airports
+{
+  diagram
+    (#0 def _stop_condition
+    #pragma diagram {"xy":"H-108400;V-18016","wh":"20000;3200"} #end)
+    (#1 expr db_loaded or _current_cycle >= 10
+    #pragma diagram {"xy":"H-151900;V-18016","wh":"34000;3200"} #end)
+    (#8 expr not db_loaded or (airports.sz = 6 and runways.sz = 6
+                               and AirportRunways::total_runways(runways) = 20)
+    #pragma diagram {"xy":"H-125914;V117842","wh":"56000;3200"} #end)
+    (assert $loaded: #11 ; 
+      where
+        (#11 group)
+    #pragma diagram {"xy":"H-75414;V117842"} #end)
+    (let rx = File::reader #pragma swt under_test #end (FileIf::Idle {} -> pre cmd)  ;
+    #pragma diagram {"xy":"H-103400;V-10200","wh":"80000;3200"} #end)
+    
+    (#2 wire #1 => #0)
+    (#13 wire #8 => #11)
+    
+    (var
+        airports last = Airports::empty;
+        db_loaded;
+        runways last = AirportRunways::empty;
+        cmd;
+        rx;)
+    (automaton #3
+       initial state #20 Opening
+       #pragma diagram {"xy":"h-83775;v0","wh":"48000;14000"} #end :
+         diagram
+           (let cmd = FileIf::Open {212};
+            db_loaded = false;
+           #pragma diagram {"xy":"h0;v0","wh":"40000;6000"} #end)
+       state #12 Reading
+       #pragma diagram {"xy":"h3225;v0","wh":"92000;110927"} #end :
+         diagram
+           (let cmd = FileIf::Read {};
+            db_loaded = false;
+           #pragma diagram {"xy":"h-4829;v-48463","wh":"40000;6000"} #end)
+           
+           (activate #30 when rx match
+              | FileIf::Chunk {ck} :
+                {
+                  diagram
+                    (let airports, runways = DB::load <<FileIf::BUFFER_SZ>> (ck.data, FileIf::BUFFER_SZ :> uint32);
+                    #pragma diagram {"xy":"h0;v0","wh":"80000;6000"} #end)
+                #pragma diagram {"xy":"h0;v-30891","wh":"84000;10000"} #end
+                }
+              | FileIf::Opened :
+                {
+                  diagram
+                    (let airports = last 'airports;
+                     runways = last 'runways;
+                    #pragma diagram {"xy":"h-20000;v0","wh":"40000;6000"} #end)
+                #pragma diagram {"xy":"h0;v-17191","wh":"84000;10000"} #end
+                }
+              | FileIf::Eof {eo} :
+                {
+                  diagram
+                    (let airports, runways = DB::load <<FileIf::BUFFER_SZ>> (eo.data, eo.sz);
+                    #pragma diagram {"xy":"h0;v0","wh":"80000;6000"} #end)
+                #pragma diagram {"xy":"h0;v-3491","wh":"84000;10000"} #end
+                }
+              | FileIf::Closed :
+                {
+                  diagram
+                    (let airports = last 'airports;
+                     runways = last 'runways;
+                    #pragma diagram {"xy":"h-20000;v0","wh":"40000;6000"} #end)
+                #pragma diagram {"xy":"h0;v10209","wh":"84000;10000"} #end
+                }
+              | FileIf::Positioned :
+                {
+                  diagram
+                    (let airports = last 'airports;
+                     runways = last 'runways;
+                    #pragma diagram {"xy":"h-20000;v0","wh":"40000;6000"} #end)
+                #pragma diagram {"xy":"h0;v23909","wh":"84000;10000"} #end
+                }
+              | FileIf::Failed {e} :
+                {
+                  diagram
+                    (let airports = last 'airports;
+                     runways = last 'runways;
+                    #pragma diagram {"xy":"h-20000;v0","wh":"40000;6000"} #end)
+                #pragma diagram {"xy":"h0;v37609","wh":"84000;10000"} #end
+                }
+            #pragma diagram {"xy":"h0;v8854","wh":"84000;85219"} #end)
+       state #14 DBLoaded
+       #pragma diagram {"xy":"h88775;v0","wh":"38000;14078"} #end :
+         diagram
+           (let cmd = FileIf::Close {};
+            db_loaded = true;
+           #pragma diagram {"xy":"h0;v0","wh":"30000;6078"} #end)
+       :1: #20 until if (true)
+       restart #12
+       #pragma diagram {"tp":"h24000;v0|#20 h-46000;v0|#12"} #end;
+       :2: #12 until if ((case rx of 
+                         | FileIf::Eof {}: true 
+                         | _: false))
+       restart #14
+       #pragma diagram {"tp":"h46000;v0|#12 h6850 h6850 h-19000;v0|#14"} #end;
+     #pragma diagram {"xy":"H-118739;V55117","wh":"223550;118927"} #end)
+}
+
+_harness load_f424_tail_with_seek_accumulates_chunks
+{
+  diagram
+    (#0 def _stop_condition
+    #pragma diagram {"xy":"H-108400;V-18016","wh":"20000;3200"} #end)
+    (#1 expr db_loaded or _current_cycle >= 20
+    #pragma diagram {"xy":"H-151900;V-18016","wh":"34000;3200"} #end)
+    (#8 expr not db_loaded or (airports.sz = 0
+                               and runways.sz = 352
+                               and AirportRunways::total_runways(runways) = 1129)
+    #pragma diagram {"xy":"H-125914;V117842","wh":"56000;3200"} #end)
+    (assert $loaded_tail: #11 ; 
+      where
+        (#11 group)
+    #pragma diagram {"xy":"H-75414;V117842"} #end)
+    (let rx = File::reader #pragma swt under_test #end (FileIf::Idle {} -> pre cmd)  ;
+    #pragma diagram {"xy":"H-103400;V-10200","wh":"80000;3200"} #end)
+    
+    (#2 wire #1 => #0)
+    (#13 wire #8 => #11)
+    
+    (var
+        airports last = Airports::empty;
+        db_loaded;
+        runways last = AirportRunways::empty;
+        cmd;
+        rx;)
+    (automaton #3
+       initial state #20 Opening
+       #pragma diagram {"xy":"h-118500;v0","wh":"48000;14000"} #end :
+         diagram
+           (let cmd = FileIf::Open {424};
+            db_loaded = false;
+           #pragma diagram {"xy":"h0;v0","wh":"40000;6000"} #end)
+       state #40 Seeking
+       #pragma diagram {"xy":"h-47500;v0","wh":"60000;14000"} #end :
+         diagram
+           (let cmd = FileIf::Seek {FileIf::FromEnd {(-2 * (FileIf::BUFFER_SZ :> int32))}};
+            db_loaded = false;
+           #pragma diagram {"xy":"h0;v0","wh":"52000;6000"} #end)
+       state #12 Reading
+       #pragma diagram {"xy":"h43500;v0","wh":"88000;110926"} #end :
+         diagram
+           (let cmd = FileIf::Read {};
+            db_loaded = false;
+           #pragma diagram {"xy":"h-4829;v-48463","wh":"40000;6000"} #end)
+           (let airports, runways = DB::load <<FileIf::BUFFER_SZ>> (load_buf, load_len);
+           #pragma diagram {"xy":"h0;v-40000","wh":"80000;6000"} #end)
+           
+           (var
+               load_buf last = FileIf::buffer group (0_ui8^FileIf::BUFFER_SZ);
+               load_len;)
+           (activate #30 when rx match
+              | FileIf::Chunk {ck} :
+                {
+                  diagram
+                    (let load_buf = ck.data;
+                     load_len = (FileIf::BUFFER_SZ :> uint32);
+                    #pragma diagram {"xy":"h0;v0","wh":"52000;6000"} #end)
+                #pragma diagram {"xy":"h0;v-30891","wh":"56000;10000"} #end
+                }
+              | FileIf::Eof {eo} :
+                {
+                  diagram
+                    (let load_buf = eo.data;
+                     load_len = eo.sz;
+                    #pragma diagram {"xy":"h0;v0","wh":"52000;6000"} #end)
+                #pragma diagram {"xy":"h0;v-17191","wh":"56000;10000"} #end
+                }
+              | FileIf::Opened :
+                {
+                  diagram
+                    (let load_buf = last 'load_buf;
+                     load_len = 0;
+                    #pragma diagram {"xy":"h-6000;v0","wh":"40000;6000"} #end)
+                #pragma diagram {"xy":"h0;v-3491","wh":"56000;10000"} #end
+                }
+              | FileIf::Closed :
+                {
+                  diagram
+                    (let load_buf = last 'load_buf;
+                     load_len = 0;
+                    #pragma diagram {"xy":"h-6000;v0","wh":"40000;6000"} #end)
+                #pragma diagram {"xy":"h0;v10209","wh":"56000;10000"} #end
+                }
+              | FileIf::Positioned :
+                {
+                  diagram
+                    (let load_buf = last 'load_buf;
+                     load_len = 0;
+                    #pragma diagram {"xy":"h-6000;v0","wh":"40000;6000"} #end)
+                #pragma diagram {"xy":"h0;v23909","wh":"56000;10000"} #end
+                }
+              | FileIf::Failed {e} :
+                {
+                  diagram
+                    (let load_buf = last 'load_buf;
+                     load_len = 0;
+                    #pragma diagram {"xy":"h-6000;v0","wh":"40000;6000"} #end)
+                #pragma diagram {"xy":"h0;v37609","wh":"56000;10000"} #end
+                }
+            #pragma diagram {"xy":"h0;v8854","wh":"56000;85219"} #end)
+       state #14 DBLoaded
+       #pragma diagram {"xy":"h123500;v0","wh":"38000;14078"} #end :
+         diagram
+           (let cmd = FileIf::Close {};
+            db_loaded = true;
+           #pragma diagram {"xy":"h0;v0","wh":"30000;6078"} #end)
+       :1: #20 until if (true)
+       restart #40
+       #pragma diagram {"tp":"h24000;v0|#20 h-30000;v0|#40"} #end;
+       :1: #40 until if ((case rx of 
+                         | FileIf::Positioned {}: true 
+                         | _: false))
+       restart #12
+       #pragma diagram {"tp":"h30000;v0|#40 h-44000;v0|#12"} #end;
+       :2: #12 until if ((case rx of 
+                         | FileIf::Eof {}: true 
+                         | _: false))
+       restart #14
+       #pragma diagram {"tp":"h44000;v0|#12 h-19000;v0|#14"} #end;
+     #pragma diagram {"xy":"H-120514;V55117","wh":"293000;118926"} #end)
+}
+
+_harness build_reaches_transport_imported_types
+{
+  diagram
+    (#0 def _stop_condition
+    #pragma diagram {"xy":"H-33000;V10638","wh":"20000;3200"} #end)
+    (#1 expr _current_cycle >= 2
+    #pragma diagram {"xy":"H-64000;V10638","wh":"22000;3200"} #end)
+    (let s = Transport::channel #pragma swt under_test #end (Channel::Close {}); 
+    #pragma diagram {"xy":"H-37000;V-400","wh":"76000;3200"} #end)
+    (#8 expr (case s of
+              | Channel::Closed {} : true
+              | _ : false)
+    #pragma diagram {"xy":"H-59000;V23244","wh":"32000;7938"} #end)
+    (assert $no_io: #11 ; 
+      where
+        (#11 group)
+    #pragma diagram {"xy":"H-30462;V23244"} #end)
+    
+    (#2 wire #1 => #0)
+    (#13 wire #8 => #11)
+    
+    (var
+        s;)
+}
+

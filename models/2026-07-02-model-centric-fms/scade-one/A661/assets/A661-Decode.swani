@@ -1,0 +1,5 @@
+-- version swan: 2027.0 graph: 2.1
+use A661::RT;
+
+node frame (b: uint8;)
+  returns (out: RT::block_reader;);

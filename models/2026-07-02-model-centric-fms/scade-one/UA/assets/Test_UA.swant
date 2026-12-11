@@ -1,0 +1,98 @@
+-- version swan: 2027.0 graph: 2.1 swant: 1.1
+use ToString;
+
+use Runway;
+
+use Str32 as Str;
+
+use Search;
+
+use Airport;
+
+use Airports;
+
+use ICAO;
+
+use A661::RT;
+
+use ID;
+
+_harness surface_type_labels
+{
+  diagram
+    (#0 def _stop_condition
+    #pragma diagram {"xy":"H-58125;V4175","wh":"20000;3200"} #end)
+    (#1 expr _current_cycle >= 1 
+    #pragma diagram {"xy":"H-88125;V4175","wh":"24000;3200"} #end)
+    (let asph = ToString::surface_type #pragma swt under_test #end (Runway::ASPHALT);
+         conc = ToString::surface_type #pragma swt under_test #end (Runway::CONCRETE);
+         unkn = ToString::surface_type #pragma swt under_test #end (Runway::UNKNOWN);
+         
+    #pragma diagram {"xy":"H-58125;V-24206","wh":"80000;7938"} #end)
+    (#8 expr asph.sz = 7 and 
+             conc.sz = 8 and 
+             unkn.sz = 7 and 
+             Str::cmp(asph, conc) <> Str::Equal
+    #pragma diagram {"xy":"H-80125;V14769","wh":"36000;7938"} #end)
+    (assert $surface_labels: #11 ; 
+      where
+        (#11 group)
+    #pragma diagram {"xy":"H-46000;V14769"} #end)
+    
+    (#2 wire #1 => #0)
+    (#13 wire #8 => #11)
+    
+    (var
+        asph;
+        conc;
+        unkn;)
+}
+
+-- Airport name search panel (Search::search_panel) on a small in-memory
+-- database: 3 airports, two of them match "TOUL".
+--  * the pattern is typed in lower case and carries its NUL terminator, as
+--    received from the CDS: the search is case-insensitive and stops at the NUL;
+--  * the scan completes within a couple of cycles (CHUNK = 512 > 3 airports),
+--    and the display is refreshed once, with the count and both matches;
+--  * the ICAOs behind the list lines are the matches, in database order.
+_harness search_panel_case_insensitive
+{
+  diagram
+    (#0 def _stop_condition
+    #pragma diagram {"xy":"H40000;V0"} #end)
+    (#1 expr _current_cycle >= 4
+    #pragma diagram {"xy":"H8000;V0"} #end)
+    (let
+        apt_lfbo = {icao: ['L', 'F', 'B', 'O'], name: Str::mk <<16>> (['T', 'O', 'U', 'L', 'O', 'U', 'S', 'E', '-', 'B', 'L', 'A', 'G', 'N', 'A', 'C']), lat: 0.0, lon: 0.0, elev_ft: 0} : Airport::t;
+        apt_lfml = {icao: ['L', 'F', 'M', 'L'], name: Str::mk <<9>> (['M', 'A', 'R', 'S', 'E', 'I', 'L', 'L', 'E']), lat: 0.0, lon: 0.0, elev_ft: 0} : Airport::t;
+        apt_lfth = {icao: ['L', 'F', 'T', 'H'], name: Str::mk <<13>> (['T', 'O', 'U', 'L', 'O', 'N', '-', 'H', 'Y', 'E', 'R', 'E', 'S']), lat: 0.0, lon: 0.0, elev_ft: 0} : Airport::t;
+        base = {sz: 3, k: ICAO::empty ^ Airports::N, v: (Airport::d ^ Airports::N) with [0] = apt_lfbo; [1] = apt_lfml; [2] = apt_lfth} : Airports::t;
+        pattern = Str::mk <<5>> (['t', 'o', 'u', 'l', '\x00']);
+        cmds, refresh, icaos = Search::search_panel #pragma swt under_test #end (base, pattern, true -> false);
+        refreshed = refresh or (false -> pre refreshed);
+        icaos_ok = icaos[0] = ['L', 'F', 'B', 'O'] and icaos[1] = ['L', 'F', 'T', 'H'];
+        count_ok = cmds[0] = RT::mk_sp <<2>> (ID::Search_Count_Label, [RT::Visible {true}, RT::Value {2.0}]);
+    #pragma diagram {"xy":"H-120000;V-20000"} #end)
+    (#8 expr (not _stop_condition) or (refreshed and icaos_ok and count_ok)
+    #pragma diagram {"xy":"H-60000;V10000"} #end)
+    (assert $search_ok: #11 ;
+      where
+        (#11 group)
+    #pragma diagram {"xy":"H0;V10000"} #end)
+
+    (#2 wire #1 => #0)
+    (#13 wire #8 => #11)
+
+    (var
+        apt_lfbo;
+        apt_lfml;
+        apt_lfth;
+        base;
+        pattern;
+        cmds;
+        refresh;
+        icaos;
+        refreshed;
+        icaos_ok;
+        count_ok;)
+}

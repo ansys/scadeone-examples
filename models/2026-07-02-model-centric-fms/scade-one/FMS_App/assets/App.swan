@@ -1,0 +1,409 @@
+-- version swan: 2027.0 graph: 2.1
+use UA;
+
+use CdsChannel;
+
+use Transport;
+
+use Channel;
+
+use Link;
+
+use FileIf;
+
+use IP;
+
+use Airports;
+
+use AirportRunways;
+
+use DB;
+
+use File;
+
+use DbState;
+
+node load_db (file_id: FileIf::file_id;)
+  returns (airports: Airports::t last = Airports::empty;
+           runways: AirportRunways::t last = AirportRunways::empty;
+           rx: FileIf::status;
+           db_state: DbState::t;)
+{
+  diagram
+    (let db_state = { pos: pos, total: total, status: status } : DbState::t;
+    #pragma diagram {"xy":"H-53400;V60000","wh":"70000;4219"} #end)
+    (#1 block File::reader
+    #pragma diagram {"xy":"H-37236;V21685","wh":"20000;14000"} #end)
+    (#2 expr cmd
+    #pragma diagram {"xy":"H-67736;V21685"} #end)
+    (#3 def rx
+    #pragma diagram {"xy":"H-6736;V21685"} #end)
+    
+    (#4 wire #2 => #1)
+    (#5 wire #1 => #3
+    #pragma diagram {"wp":"v-0|#1 #3"} #end)
+    
+    (var
+        cmd;
+        total: uint32 last = 0;
+        pos: uint32 last = 0;
+        phase: DbState::phase;
+        status: DbState::phase;)
+    (automaton #45
+       initial state #60 Opening
+       #pragma diagram {"xy":"h-170000;v0","wh":"44000;14078"} #end :
+         diagram
+           (let cmd = FileIf::Open {file_id};
+            airports = last 'airports;
+            runways = last 'runways;
+            total = last 'total;
+            pos = last 'pos;
+            phase = DbState::Loading {};
+           #pragma diagram {"xy":"h0;v0","wh":"36000;6078"} #end)
+       state #62 SeekEnd
+       #pragma diagram {"xy":"h-82500;v0","wh":"96050;82533"} #end :
+         diagram
+           (let cmd = FileIf::Seek { FileIf::FromEnd {0} };
+            airports = last 'airports;
+            runways = last 'runways;
+            pos = last 'pos;
+            phase = DbState::Loading {};
+            
+           #pragma diagram {"xy":"h19025;v27272","wh":"50000;11657"} #end)
+           
+           (activate #64 when rx match
+              | FileIf::Positioned {p} :
+                {
+                  diagram
+                    (let total = p.pos;
+                    #pragma diagram {"xy":"h0;v0","wh":"30000;4219"} #end)
+                #pragma diagram {"xy":"h0;v-26438","wh":"34000;8219"} #end
+                }
+              | FileIf::Closed :
+                {
+                  diagram
+                    (let total = last 'total;
+                    #pragma diagram {"xy":"h0;v0","wh":"30000;4219"} #end)
+                #pragma diagram {"xy":"h0;v-14519","wh":"34000;8219"} #end
+                }
+              | FileIf::Opened :
+                {
+                  diagram
+                    (let total = last 'total;
+                    #pragma diagram {"xy":"h0;v0","wh":"30000;4219"} #end)
+                #pragma diagram {"xy":"h0;v-2600","wh":"34000;8219"} #end
+                }
+              | FileIf::Chunk :
+                {
+                  diagram
+                    (let total = last 'total;
+                    #pragma diagram {"xy":"h0;v0","wh":"30000;4219"} #end)
+                #pragma diagram {"xy":"h0;v9319","wh":"34000;8219"} #end
+                }
+              | FileIf::Eof :
+                {
+                  diagram
+                    (let total = last 'total;
+                    #pragma diagram {"xy":"h0;v0","wh":"30000;4219"} #end)
+                #pragma diagram {"xy":"h0;v21238","wh":"34000;8219"} #end
+                }
+              | FileIf::Failed :
+                {
+                  diagram
+                    (let total = last 'total;
+                    #pragma diagram {"xy":"h0;v0","wh":"30000;4219"} #end)
+                #pragma diagram {"xy":"h0;v33157","wh":"34000;8219"} #end
+                }
+            #pragma diagram {"xy":"h-27025;v0","wh":"34000;74533"} #end)
+       state #63 SeekStart
+       #pragma diagram {"xy":"h9000;v0","wh":"52000;14078"} #end :
+         diagram
+           (let cmd = FileIf::Seek { FileIf::FromStart {0} };
+            airports = last 'airports;
+            runways = last 'runways;
+            total = last 'total;
+            pos = last 'pos;
+            phase = DbState::Loading {};
+           #pragma diagram {"xy":"h0;v0","wh":"44000;6078"} #end)
+       state #46 LoadDB
+       #pragma diagram {"xy":"h94500;v0","wh":"85000;98557"} #end :
+         diagram
+           (let 
+                cmd = FileIf::Read {};
+                airports, runways = DB::load <<FileIf::BUFFER_SZ>> (load_buf, load_len);
+                total = last 'total;
+                phase = DbState::Loading {};
+           #pragma diagram {"xy":"h-500;v-42240","wh":"76000;6078"} #end)
+           
+           (var
+               load_buf last = FileIf::buffer group (0_ui8^FileIf::BUFFER_SZ);
+               load_len default = 0;)
+           (activate #70 when rx match
+              | FileIf::Chunk {ck} :
+                {
+                  diagram
+                    (let load_buf = ck.data;
+                     load_len = (FileIf::BUFFER_SZ :> uint32);
+                     pos = ck.pos;
+                    #pragma diagram {"xy":"h-8000;v0","wh":"44000;4219"} #end)
+                #pragma diagram {"xy":"h0;v-27329","wh":"64000;8219"} #end
+                }
+              | FileIf::Eof {eo} :
+                {
+                  diagram
+                    (let load_buf = eo.data;
+                     load_len = eo.sz;
+                     pos = eo.pos;
+                    #pragma diagram {"xy":"h0;v0","wh":"60000;6000"} #end)
+                #pragma diagram {"xy":"h0;v-14519","wh":"64000;10000"} #end
+                }
+              | FileIf::Opened :
+                {
+                  diagram
+                    (let pos = last 'pos;
+                    #pragma diagram {"xy":"h-15000;v0","wh":"30000;4219"} #end)
+                #pragma diagram {"xy":"h0;v-1710","wh":"64000;8219"} #end
+                }
+              | FileIf::Closed :
+                {
+                  diagram
+                    (let pos = last 'pos;
+                    #pragma diagram {"xy":"h-15000;v0","wh":"30000;4219"} #end)
+                #pragma diagram {"xy":"h0;v10209","wh":"64000;8219"} #end
+                }
+              | FileIf::Positioned :
+                {
+                  diagram
+                    (let pos = last 'pos;
+                    #pragma diagram {"xy":"h-15000;v0","wh":"30000;4219"} #end)
+                #pragma diagram {"xy":"h0;v22128","wh":"64000;8219"} #end
+                }
+              | FileIf::Failed {e} :
+                {
+                  diagram
+                    (let pos = last 'pos;
+                    #pragma diagram {"xy":"h-15000;v0","wh":"30000;4219"} #end)
+                #pragma diagram {"xy":"h0;v34047","wh":"64000;8219"} #end
+                }
+            #pragma diagram {"xy":"h6500;v7122","wh":"64000;76314"} #end)
+       state #52 DBLoaded
+       #pragma diagram {"xy":"h173000;v0","wh":"38000;14078"} #end :
+         diagram
+           (let cmd = FileIf::Close {};
+            airports = last 'airports;
+            runways = last 'runways;
+            total = last 'total;
+            pos = last 'pos;
+            phase = DbState::Done {};
+           #pragma diagram {"xy":"h0;v0","wh":"30000;6078"} #end)
+       :0: #60 until if (true)
+       restart #62
+       #pragma diagram {"tp":"h22000;v0|#60 h-48025;v0|#62"} #end;
+       :0: #62 until if ((case rx of 
+                         | FileIf::Positioned {}: true 
+                         | _: false))
+       restart #63
+       #pragma diagram {"tp":"h48025;v0|#62 h-26000;v0|#63"} #end;
+       :0: #63 until if ((case rx of 
+                         | FileIf::Positioned {}: true 
+                         | _: false))
+       restart #46
+       #pragma diagram {"tp":"h26000;v0|#63 h-42500;v0|#46"} #end;
+       :1: #46 until if ((case rx of 
+                         | FileIf::Eof {}: true 
+                         | _: false))
+       restart #52
+       #pragma diagram {"tp":"h42500;v0|#46 h-19000;v0|#52"} #end;
+     #pragma diagram {"xy":"H-60450;V-51978","wh":"392000;106557"} #end)
+    (activate #80 when rx match
+       | FileIf::Failed {fe} :
+         {
+           diagram
+             (let status = DbState::Failed { fe };
+             #pragma diagram {"xy":"h0;v0","wh":"44000;4219"} #end)
+         #pragma diagram {"xy":"h0;v-26438","wh":"48000;8219"} #end
+         }
+       | FileIf::Closed :
+         {
+           diagram
+             (let status = phase;
+             #pragma diagram {"xy":"h-7000;v0","wh":"30000;4219"} #end)
+         #pragma diagram {"xy":"h0;v-14519","wh":"48000;8219"} #end
+         }
+       | FileIf::Opened :
+         {
+           diagram
+             (let status = phase;
+             #pragma diagram {"xy":"h-7000;v0","wh":"30000;4219"} #end)
+         #pragma diagram {"xy":"h0;v-2600","wh":"48000;8219"} #end
+         }
+       | FileIf::Positioned :
+         {
+           diagram
+             (let status = phase;
+             #pragma diagram {"xy":"h-7000;v0","wh":"30000;4219"} #end)
+         #pragma diagram {"xy":"h0;v9319","wh":"48000;8219"} #end
+         }
+       | FileIf::Chunk :
+         {
+           diagram
+             (let status = phase;
+             #pragma diagram {"xy":"h-7000;v0","wh":"30000;4219"} #end)
+         #pragma diagram {"xy":"h0;v21238","wh":"48000;8219"} #end
+         }
+       | FileIf::Eof :
+         {
+           diagram
+             (let status = phase;
+             #pragma diagram {"xy":"h-7000;v0","wh":"30000;4219"} #end)
+         #pragma diagram {"xy":"h0;v33157","wh":"48000;8219"} #end
+         }
+     #pragma diagram {"xy":"H-160500;V43339","wh":"48000;74533"} #end)
+}
+
+function classify (rx: FileIf::status;
+                   link: Link::status;)
+  returns (status: app_status;)
+{
+  diagram
+    (var
+        link_derived;)
+    (activate #0 $link_status when link match
+       | Link::Error {le} :
+         {
+           diagram
+             (let link_derived = LinkError { le };
+             #pragma diagram {"xy":"h0;v0","wh":"38000;3200"} #end)
+         #pragma diagram {"xy":"h0;v-12991","wh":"48000;7200"} #end
+         }
+       | Link::Connected {} :
+         {
+           diagram
+             (let link_derived = Running {};
+             #pragma diagram {"xy":"h0;v0","wh":"34000;3200"} #end)
+         #pragma diagram {"xy":"h0;v-2091","wh":"48000;7200"} #end
+         }
+       | Link::Disconnected {} :
+         {
+           diagram
+             (let link_derived = Running {};
+             #pragma diagram {"xy":"h0;v0","wh":"34000;3200"} #end)
+         #pragma diagram {"xy":"h0;v8809","wh":"48000;7200"} #end
+         }
+       | Link::Received {blk} :
+         {
+           diagram
+             (let link_derived = Running {};
+             #pragma diagram {"xy":"h0;v0","wh":"34000;3200"} #end)
+         #pragma diagram {"xy":"h0;v19709","wh":"48000;7200"} #end
+         }
+     #pragma diagram {"xy":"H-59550;V4125","wh":"48000;46619"} #end)
+    (activate #1 $app_status when rx match
+       | FileIf::Failed {fe} :
+         {
+           diagram
+             (let status = FileError { fe };
+             #pragma diagram {"xy":"h0;v0","wh":"34000;3200"} #end)
+         #pragma diagram {"xy":"h0;v-23891","wh":"48000;7200"} #end
+         }
+       | FileIf::Chunk {ck} :
+         {
+           diagram
+             (let status = link_derived;
+             #pragma diagram {"xy":"h0;v0","wh":"30000;3200"} #end)
+         #pragma diagram {"xy":"h0;v-12991","wh":"48000;7200"} #end
+         }
+       | FileIf::Eof {eo} :
+         {
+           diagram
+             (let status = link_derived;
+             #pragma diagram {"xy":"h0;v0","wh":"30000;3200"} #end)
+         #pragma diagram {"xy":"h0;v-2091","wh":"48000;7200"} #end
+         }
+       | FileIf::Opened {} :
+         {
+           diagram
+             (let status = link_derived;
+             #pragma diagram {"xy":"h0;v0","wh":"30000;3200"} #end)
+         #pragma diagram {"xy":"h0;v8809","wh":"48000;7200"} #end
+         }
+       | FileIf::Positioned {} :
+         {
+           diagram
+             (let status = link_derived;
+             #pragma diagram {"xy":"h0;v0","wh":"30000;3200"} #end)
+         #pragma diagram {"xy":"h0;v19709","wh":"48000;7200"} #end
+         }
+       | FileIf::Closed {} :
+         {
+           diagram
+             (let status = link_derived;
+             #pragma diagram {"xy":"h0;v0","wh":"30000;3200"} #end)
+         #pragma diagram {"xy":"h0;v30609","wh":"48000;7200"} #end
+         }
+     #pragma diagram {"xy":"H0;V0","wh":"48000;68419"} #end)
+}
+
+node App (file_id: FileIf::file_id;
+          client: IP::address;
+          server: IP::address;)
+  returns (status: app_status;)
+{
+  diagram
+    (#0 block UA::UA
+    #pragma diagram {"xy":"H-154150;V-179442","wh":"20000;21700"} #end)
+    (#1 block CdsChannel::cds_channel
+    #pragma diagram {"xy":"H-115650;V-172092","wh":"20000;14000"} #end)
+    (#2 block Transport::channel
+    #pragma diagram {"xy":"H-79150;V-172092","wh":"20000;14000"} #end)
+    (#50 block load_db
+    #pragma diagram {"xy":"H-195350;V-138367","wh":"20000;14000"} #end)
+    (#51 block classify
+    #pragma diagram {"xy":"H-79150;V-138367","wh":"20000;14000"} #end)
+    (#52 def status
+    #pragma diagram {"xy":"H-50675;V-138367","wh":"18000;3200"} #end)
+    (#53 expr file_id
+    #pragma diagram {"xy":"H-232775;V-138367","wh":"12000;3200"} #end)
+    (#54 expr (client, server)
+    #pragma diagram {"xy":"H-196650;V-183592","wh":"20000;3200"} #end)
+    (#11 expr #12 pre #13
+      where
+        (#12 group)
+        (#13 group)
+    #pragma diagram {"xy":"H-75150;V-186792"} #end)
+    (#14 expr Link::Disconnected
+    #pragma diagram {"xy":"H-116650;V-188692","wh":"22000;3200"} #end)
+    (#15 expr #16 pre #17
+      where
+        (#16 group)
+        (#17 group)
+    #pragma diagram {"xy":"H-46650;V-173992"} #end)
+    (#18 expr Channel::Closed
+    #pragma diagram {"xy":"H-79150;V-181192","wh":"20000;3200"} #end)
+    
+    (#56 wire #53 => #50 .(file_id))
+    (#58 wire #50 .(airports, runways, db_state) => #0 .(airports, runways, db_state)
+    #pragma diagram {"wp":"v-3940|#50 h4200 v-33285 #0"} #end)
+    (#59 wire #50 .(rx) => #51 .(rx)
+    #pragma diagram {"wp":"v4300|#50 #51"} #end)
+    (#60 wire #51 .(status) => #52
+    #pragma diagram {"wp":"v0|#51 #52"} #end)
+    (#62 wire #54 => #0 .(client, server))
+    (#42 wire #18 => #16
+    #pragma diagram {"wp":"#18 h9750 v5300 #16"} #end)
+    (#7 wire #15 => #1 .(from_ch)
+    #pragma diagram {"wp":"#15 h3500 v15600 h-89000 v-10700 #1"} #end)
+    (#8 wire #1 .(to_ch) => #2
+    #pragma diagram {"wp":"v0|#1 #2"} #end)
+    (#10 wire #2 .(s) => #17
+    #pragma diagram {"wp":"v0|#2 #17"} #end)
+    (#3 wire #11 => #0 .(link_status)
+    #pragma diagram {"wp":"#11 h2500 v-4500 h-97000 v3900 #0"} #end)
+    (#6 wire #0 .(link_command) => #1 .(c)
+    #pragma diagram {"wp":"v4350|#0 #1"} #end)
+    (#9 wire #14 => #12)
+    (#20 wire #1 .(s) => #13
+    #pragma diagram {"wp":"v-4000|#1 h5125 v-8800 #13"} #end)
+    (#4 wire #1 .(s) => #51 .(link)
+    #pragma diagram {"wp":"v4000|#1 h12042 v27158 #51"} #end)
+}
