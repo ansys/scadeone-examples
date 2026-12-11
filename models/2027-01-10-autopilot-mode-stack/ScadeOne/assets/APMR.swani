@@ -1,0 +1,98 @@
+-- version swan: 2027.0 graph: 2.2
+-- Autopilot Mode Reversion interface (Airbus-style lateral modes)
+-- Uses STACK::ModeStack library for stack operations (8 levels)
+
+use APMR::ModeValue;
+use STACK::ModeStack as Stack;
+
+-- Re-export the mode type for convenience
+type LateralMode = ModeValue::t;
+
+-- Commands from the FCU (already decoded by the caller)
+-- CMD_ENGAGE_HDG / CMD_ENGAGE_TRK : HDG/TRK knob pulled, or AP1 pressed while AP off
+-- CMD_ENGAGE_NAV                  : HDG/TRK knob pushed (managed)
+-- CMD_ENGAGE_LOC                  : LOC pushbutton
+-- CMD_ENGAGE_APP_NAV              : APPR pushbutton (non-ILS approach)
+-- CMD_AP_OFF                      : AP1 pressed while AP engaged -> stack cleared
+type ModeCommand = enum {
+    CMD_NONE,
+    CMD_ENGAGE_HDG,
+    CMD_ENGAGE_TRK,
+    CMD_ENGAGE_NAV,
+    CMD_ENGAGE_LOC,
+    CMD_ENGAGE_APP_NAV,
+    CMD_AP_OFF
+};
+
+-- Sensor / system validity (simplified Airbus sources)
+type SensorStatus = {
+    ir_att_valid: bool,   -- IRS attitude: required for any AP mode
+    ir_hdg_valid: bool,   -- IRS heading/track: required for HDG and TRK
+    fms_valid: bool,      -- FMS flight plan / position: required for NAV, APP NAV
+    gps_valid: bool,      -- GPS: required for APP NAV (RNP accuracy)
+    ils_valid: bool       -- ILS localizer receiver: required for LOC
+};
+
+-- Mode availability (mode could be engaged with the current sensors)
+type ModeAvailability = {
+    hdg: bool,
+    trk: bool,
+    nav: bool,
+    loc: bool,
+    app_nav: bool
+};
+
+-- Output status for display and test
+type ModeStatus = {
+    active_mode: LateralMode,
+    stack: Stack::t,
+    mode_failed: bool,     -- one-cycle pulse: a reversion happened
+    available: ModeAvailability
+};
+
+-- Initial stack with MANUAL mode (AP off)
+const INIT_STACK: Stack::t = {sz: 1, v: ModeValue::MANUAL^Stack::N} : Stack::t;
+
+-- All sensors valid constant
+const ALL_SENSORS_VALID: SensorStatus = {
+    ir_att_valid: true,
+    ir_hdg_valid: true,
+    fms_valid: true,
+    gps_valid: true,
+    ils_valid: true
+}: SensorStatus;
+
+-- Initial status (AP off, everything available)
+const INIT_STATUS: ModeStatus = {
+    active_mode: ModeValue::MANUAL,
+    stack: INIT_STACK,
+    mode_failed: false,
+    available: {hdg: true, trk: true, nav: true, loc: true, app_nav: true}: ModeAvailability
+}: ModeStatus;
+
+-- Helper to get current mode from stack (top, MANUAL if empty)
+function get_current_mode (stack: Stack::t;)
+  returns (mode: LateralMode;);
+
+-- Mode availability for the given sensors
+function availability (sensors: SensorStatus;)
+  returns (avail: ModeAvailability;);
+
+-- Is `mode` still valid with the given availability (MANUAL always valid)
+function is_mode_valid (mode: LateralMode;
+                        avail: ModeAvailability;)
+  returns (valid: bool;);
+
+-- Helper to get mode at stack index (for display), MANUAL if beyond depth
+function get_stack_mode (stack: Stack::t;
+                         index: uint8;)
+  returns (mode: LateralMode;);
+
+-- Main autopilot mode manager node
+-- Engage pushes the mode on the stack, HDG <-> TRK replaces the top,
+-- an invalid active mode is popped (reversion, one level per cycle),
+-- CMD_AP_OFF / reset clears the stack to MANUAL.
+node AutopilotModeManager (command: ModeCommand;
+                           sensors: SensorStatus;
+                           reset: bool;)
+  returns (status: ModeStatus;);

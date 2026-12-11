@@ -1,0 +1,14 @@
+-- version swan: 2027.0 graph: 2.2
+-- Stack value type for Autopilot Mode Reversion
+-- Instantiates the generic stack library for LateralMode values
+
+use APMR::ModeValue;
+
+-- The value type stored in the stack
+type t = ModeValue::t;
+
+-- Default value (MANUAL - lowest automation, always safe)
+const d: t = ModeValue::MANUAL;
+
+-- M is not used for enum types (no array dimension needed)
+const M: uint16 = 1;

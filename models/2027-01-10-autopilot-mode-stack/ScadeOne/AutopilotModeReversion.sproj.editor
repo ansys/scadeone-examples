@@ -1,0 +1,12 @@
+{
+  "JobsOrder": [
+    "jobs\\codegen_test\\.sjob"
+  ],
+  "ModulesOrder": [
+    "assets\\APMR-ModeValue.swani",
+    "assets\\APMR.swani",
+    "assets\\APMR.swan",
+    "assets\\TestHarness.swan",
+    "assets\\TestHarness.swani"
+  ]
+}

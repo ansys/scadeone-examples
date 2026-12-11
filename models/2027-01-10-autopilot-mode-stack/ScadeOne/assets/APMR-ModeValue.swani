@@ -1,0 +1,17 @@
+-- version swan: 2027.0 graph: 2.2
+-- ModeValue interface for stack instantiation
+-- Lateral autopilot modes, Airbus A320-family style (simplified)
+
+-- Lateral modes in automation order (lowest to highest):
+-- MANUAL  : AP off, no lateral AP mode (FMA lateral column empty)
+-- HDG     : selected heading (basic mode, FCU HDG/TRK knob pulled)
+-- TRK     : selected track   (basic mode, TRK-FPA reference)
+-- NAV     : managed lateral navigation along the FMS flight plan
+-- LOC     : ILS localizer tracking (FCU LOC pushbutton)
+-- APP_NAV : managed non-precision (RNAV/GPS) approach (FCU APPR pushbutton)
+type t = enum { MANUAL, HDG, TRK, NAV, LOC, APP_NAV }
+;
+
+-- Default mode is MANUAL (AP off, always safe)
+const d: t = MANUAL
+;

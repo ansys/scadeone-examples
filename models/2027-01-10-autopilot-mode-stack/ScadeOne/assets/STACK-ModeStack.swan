@@ -1,0 +1,247 @@
+-- version swan: 2027.0 graph: 2.2
+function is_empty (s: t;)
+  returns (e: bool;)
+{
+  diagram
+    (#0 def e
+    #pragma diagram {"xy":"H-12050;V-39925"} #end)
+    (#1 expr s.sz
+    #pragma diagram {"xy":"H-54050;V-41825"} #end)
+    (#2 expr #3 = #4
+      where
+        (#3 group)
+        (#4 group)
+    #pragma diagram {"xy":"H-33050;V-39925"} #end)
+    (#5 expr 0
+    #pragma diagram {"xy":"H-54050;V-38025"} #end)
+    
+    (#6 wire #1 => #3)
+    (#7 wire #5 => #4)
+    (#8 wire #2 => #0)
+}
+
+function clear (s_in * : t;)
+  returns (s_out at s_in: t;)
+{
+  diagram
+    (#0 def s_out
+    #pragma diagram {"xy":"H250;V-25650","wh":"10000;3200"} #end)
+    (#1 expr s_in
+    #pragma diagram {"xy":"H-41550;V-27550"} #end)
+    (#2 expr
+      #3 with
+        .sz = #4;
+          where
+            (#3 group)
+            (#4 group)
+      #pragma diagram {"xy":"H-22550;V-25650","wh":"16000;7000"} #end)
+    (#5 expr 0
+    #pragma diagram {"xy":"H-41550;V-23750"} #end)
+    
+    (#6 wire #1 => #3)
+    (#7 wire #2 => #0)
+    (#8 wire #5 => #4)
+}
+
+function push (s_in * : t;
+               v: value;)
+  returns (s_out at s_in: t;
+           status: push_status;)
+{
+  diagram
+    (#2 def sz_tmp
+    #pragma diagram {"xy":"H52130;V-11288","wh":"10000;3200"} #end)
+    (#3 expr s_in.sz
+    #pragma diagram {"xy":"H29130;V-11288","wh":"12000;3200"} #end)
+    
+    (#4 wire #3 => #2)
+    
+    (var
+        sz_tmp;)
+    (activate #1
+       if sz_tmp < N
+       then
+         {
+           diagram
+             (#5 expr s_in
+             #pragma diagram {"xy":"h-40000;v-7662"} #end)
+             (#6 expr
+               #7 with
+                 .v[sz_tmp] = #8;
+                   where
+                     (#7 group)
+                     (#8 group)
+               #pragma diagram {"xy":"h-16000;v-5762","wh":"16000;7000"} #end)
+             (#9 expr v
+             #pragma diagram {"xy":"h-40000;v-3862"} #end)
+             (#10 expr
+               #11 with
+                 .sz = #12;
+                   where
+                     (#11 group)
+                     (#12 group)
+               #pragma diagram {"xy":"h12000;v-2062","wh":"16000;7000"} #end)
+             (#13 expr sz_tmp + 1
+             #pragma diagram {"xy":"h-15000;v-162","wh":"14000;3200"} #end)
+             (#14 def s_out
+             #pragma diagram {"xy":"h37000;v-2062","wh":"10000;3200"} #end)
+             (#15 def status
+             #pragma diagram {"xy":"h23469;v7662","wh":"10000;3200"} #end)
+             (#16 expr Pushed
+             #pragma diagram {"xy":"h1469;v7662","wh":"10000;3200"} #end)
+             
+             (#17 wire #5 => #7)
+             (#18 wire #9 => #8)
+             (#19 wire #6 => #11
+             #pragma diagram {"wp":"#6 h8234 v1800 #11"} #end)
+             (#20 wire #13 => #12)
+             (#21 wire #10 => #14)
+             (#22 wire #16 => #15)
+         #pragma diagram {"xy":"h0;v-3770","wh":"92000;22524"} #end
+         }
+       else
+         {
+           diagram
+             (#23 def status
+             #pragma diagram {"xy":"h-8680;v0","wh":"10000;3200"} #end)
+             (#24 expr StackFull
+             #pragma diagram {"xy":"h-32680;v0","wh":"14000;3200"} #end)
+             (#25 def s_out
+             #pragma diagram {"xy":"h32680;v0","wh":"10000;3200"} #end)
+             (#26 expr s_in
+             #pragma diagram {"xy":"h11680;v0"} #end)
+             
+             (#27 wire #24 => #23)
+             (#28 wire #26 => #25)
+         #pragma diagram {"xy":"h0;v15292","wh":"92000;7200"} #end
+         }
+     #pragma diagram {"xy":"H46000;V20762","wh":"92000;37784"} #end)
+}
+
+function pop (s_in * : t;)
+  returns (s_out at s_in: t;
+           status: poppeek_status;)
+{
+  diagram
+    (#1 def sz_tmp
+    #pragma diagram {"xy":"H52130;V-11288","wh":"10000;3200"} #end)
+    (#2 expr s_in.sz
+    #pragma diagram {"xy":"H29130;V-11288","wh":"12000;3200"} #end)
+    
+    (#3 wire #2 => #1)
+    
+    (var
+        sz_tmp;)
+    (activate #4
+       if sz_tmp > 0
+       then
+         {
+           diagram
+             (#5 expr s_in
+             #pragma diagram {"xy":"h-41750;v2600"} #end)
+             (#6 expr s_in.v
+             #pragma diagram {"xy":"h-42750;v-4900","wh":"10000;3200"} #end)
+             (#7 expr #8 .[#9] default V::d
+               where
+                 (#8 group)
+                 (#9 group)
+             #pragma diagram {"xy":"h-13750;v-3000","wh":"24000;7000"} #end)
+             (#10 expr
+               #11 with
+                 .sz = #12;
+                   where
+                     (#11 group)
+                     (#12 group)
+               #pragma diagram {"xy":"h-9750;v4500","wh":"16000;7000"} #end)
+             (#13 expr sz_tmp - 1
+             #pragma diagram {"xy":"h-44750;v-1100","wh":"14000;3200"} #end)
+             (#14 def s_out
+             #pragma diagram {"xy":"h22750;v4500","wh":"10000;3200"} #end)
+             (#15 def status
+             #pragma diagram {"xy":"h46750;v-3000","wh":"10000;3200"} #end)
+             (#16 expr Value {#17}
+               where
+                 (#17 group)
+             #pragma diagram {"xy":"h21750;v-3000","wh":"16000;10000"} #end)
+             
+             (#19 wire #6 => #8)
+             (#21 wire #5 => #11)
+             (#22 wire #13 => #12, #9
+             #pragma diagram {"wp":"#13 h7500[v7500 #12, #9]"} #end)
+             (#23 wire #10 => #14)
+             (#24 wire #16 => #15)
+             (#25 wire #7 => #17)
+         #pragma diagram {"xy":"h0;v-3770","wh":"107500;20000"} #end
+         }
+       else
+         {
+           diagram
+             (#26 def status
+             #pragma diagram {"xy":"h-8680;v0","wh":"10000;3200"} #end)
+             (#27 expr StackEmpty
+             #pragma diagram {"xy":"h-32680;v0","wh":"14000;3200"} #end)
+             (#28 def s_out
+             #pragma diagram {"xy":"h32680;v0","wh":"10000;3200"} #end)
+             (#29 expr s_in
+             #pragma diagram {"xy":"h11680;v0"} #end)
+             
+             (#30 wire #27 => #26)
+             (#31 wire #29 => #28)
+         #pragma diagram {"xy":"h0;v14030","wh":"107500;7200"} #end
+         }
+     #pragma diagram {"xy":"H52000;V16720","wh":"107500;35259"} #end)
+}
+
+function peek (s_in: t;)
+  returns (status: poppeek_status;)
+{
+  diagram
+    (#0 def sz_tmp
+    #pragma diagram {"xy":"H52130;V-11288","wh":"10000;3200"} #end)
+    (#1 expr s_in.sz
+    #pragma diagram {"xy":"H29130;V-11288","wh":"12000;3200"} #end)
+    
+    (#2 wire #1 => #0)
+    
+    (var
+        sz_tmp;)
+    (activate #3
+       if sz_tmp > 0
+       then
+         {
+           diagram
+             (#4 expr s_in.v
+             #pragma diagram {"xy":"h-42750;v-1900","wh":"10000;3200"} #end)
+             (#5 expr #6 .[#7] default V::d
+               where
+                 (#6 group)
+                 (#7 group)
+             #pragma diagram {"xy":"h-13750;v0","wh":"24000;7000"} #end)
+             (#8 expr sz_tmp - 1
+             #pragma diagram {"xy":"h-44750;v1900","wh":"14000;3200"} #end)
+             (#9 def status
+             #pragma diagram {"xy":"h46750;v0","wh":"10000;3200"} #end)
+             (#10 expr Value {#11}
+               where
+                 (#11 group)
+             #pragma diagram {"xy":"h21750;v0","wh":"16000;10000"} #end)
+             
+             (#12 wire #4 => #6)
+             (#13 wire #8 => #7)
+             (#14 wire #10 => #9)
+             (#15 wire #5 => #11)
+         #pragma diagram {"xy":"h0;v-3600","wh":"107500;14000"} #end
+         }
+       else
+         {
+           diagram
+             (#16 def status
+             #pragma diagram {"xy":"h-8680;v0","wh":"10000;3200"} #end)
+             (#17 expr StackEmpty
+             #pragma diagram {"xy":"h-32680;v0","wh":"14000;3200"} #end)
+             
+             (#18 wire #17 => #16)
+         #pragma diagram {"xy":"h0;v10859","wh":"107500;7200"} #end
+         }
+     #pragma diagram {"xy":"H52000;V13550","wh":"107500;28919"} #end)
+}

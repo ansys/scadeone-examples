@@ -1,0 +1,1003 @@
+-- version swan: 2027.0 graph: 2.2
+use APMR;
+
+use APMR::ModeValue;
+
+use STACK::ModeStack;
+
+use AutopilotPanel;
+
+function mode_to_text (mode: APMR::LateralMode;)
+  returns (text: TextArray;)
+{
+  diagram
+    (#1 def text
+    #pragma diagram {"xy":"H0;V0","wh":"10000;3200"} #end)
+    (#2 expr mode
+    #pragma diagram {"xy":"H-120000;V-24000","wh":"14000;3200"} #end)
+    (#3 expr TEXT_HDG
+    #pragma diagram {"xy":"H-120000;V-16000","wh":"14000;3200"} #end)
+    (#4 expr TEXT_TRK
+    #pragma diagram {"xy":"H-120000;V-8000","wh":"14000;3200"} #end)
+    (#5 expr TEXT_NAV
+    #pragma diagram {"xy":"H-120000;V0","wh":"14000;3200"} #end)
+    (#6 expr TEXT_LOC
+    #pragma diagram {"xy":"H-120000;V8000","wh":"14000;3200"} #end)
+    (#7 expr TEXT_APP_NAV
+    #pragma diagram {"xy":"H-120000;V16000","wh":"14000;3200"} #end)
+    (#8 expr TEXT_MANUAL
+    #pragma diagram {"xy":"H-120000;V24000","wh":"14000;3200"} #end)
+    (#9 expr
+      case #10 of
+        | ModeValue::HDG : #11
+        | ModeValue::TRK : #13
+        | ModeValue::NAV : #15
+        | ModeValue::LOC : #17
+        | ModeValue::APP_NAV : #19
+        | default : #21
+      where
+        (#10 group)
+        (#11 group)
+        (#13 group)
+        (#15 group)
+        (#17 group)
+        (#19 group)
+        (#21 group)
+    #pragma diagram {"xy":"H-57000;V-3000","wh":"22000;26000"} #end)
+    
+    (#12 wire #3 => #11)
+    (#14 wire #4 => #13)
+    (#16 wire #5 => #15)
+    (#18 wire #6 => #17)
+    (#20 wire #7 => #19)
+    (#22 wire #8 => #21)
+    (#23 wire #2 => #10)
+    (#24 wire #9 => #1)
+}
+
+function depth_to_text (depth: uint8;)
+  returns (text: TextArray;)
+{
+  diagram
+    (#1 def text
+    #pragma diagram {"xy":"H0;V0","wh":"10000;3200"} #end)
+    (#2 expr depth
+    #pragma diagram {"xy":"H-120000;V-40000","wh":"14000;3200"} #end)
+    (#3 expr TEXT_0
+    #pragma diagram {"xy":"H-120000;V-32000","wh":"14000;3200"} #end)
+    (#4 expr TEXT_1
+    #pragma diagram {"xy":"H-120000;V-24000","wh":"14000;3200"} #end)
+    (#5 expr TEXT_2
+    #pragma diagram {"xy":"H-120000;V-16000","wh":"14000;3200"} #end)
+    (#6 expr TEXT_3
+    #pragma diagram {"xy":"H-120000;V-8000","wh":"14000;3200"} #end)
+    (#7 expr TEXT_4
+    #pragma diagram {"xy":"H-120000;V0","wh":"14000;3200"} #end)
+    (#8 expr TEXT_5
+    #pragma diagram {"xy":"H-120000;V8000","wh":"14000;3200"} #end)
+    (#9 expr TEXT_6
+    #pragma diagram {"xy":"H-120000;V16000","wh":"14000;3200"} #end)
+    (#10 expr TEXT_7
+    #pragma diagram {"xy":"H-120000;V24000","wh":"14000;3200"} #end)
+    (#11 expr TEXT_8
+    #pragma diagram {"xy":"H-120000;V32000","wh":"14000;3200"} #end)
+    (#12 expr
+      case #13 of
+        | 0_ui8 : #14
+        | 1_ui8 : #16
+        | 2_ui8 : #18
+        | 3_ui8 : #20
+        | 4_ui8 : #22
+        | 5_ui8 : #24
+        | 6_ui8 : #26
+        | 7_ui8 : #28
+        | default : #30
+      where
+        (#13 group)
+        (#14 group)
+        (#16 group)
+        (#18 group)
+        (#20 group)
+        (#22 group)
+        (#24 group)
+        (#26 group)
+        (#28 group)
+        (#30 group)
+    #pragma diagram {"xy":"H-60000;V-3300","wh":"16000;37400"} #end)
+    
+    (#15 wire #3 => #14)
+    (#17 wire #4 => #16)
+    (#19 wire #5 => #18)
+    (#21 wire #6 => #20)
+    (#23 wire #7 => #22)
+    (#25 wire #8 => #24)
+    (#27 wire #9 => #26)
+    (#29 wire #10 => #28)
+    (#31 wire #11 => #30)
+    (#32 wire #2 => #13)
+    (#33 wire #12 => #1)
+}
+
+function level_to_text (stack: ModeStack::t;
+                        index: uint8;)
+  returns (text: TextArray;)
+{
+  diagram
+    (#1 def text
+    #pragma diagram {"xy":"H0;V0","wh":"10000;3200"} #end)
+    (#2 block APMR::get_stack_mode
+    #pragma diagram {"xy":"H-90000;V0","wh":"26000;8000"} #end)
+    (#3 expr stack
+    #pragma diagram {"xy":"H-125000;V-2000","wh":"10000;3200"} #end)
+    (#4 expr index
+    #pragma diagram {"xy":"H-125000;V2000","wh":"10000;3200"} #end)
+    (#5 block mode_to_text
+    #pragma diagram {"xy":"H-50000;V0","wh":"22000;6000"} #end)
+    (#6 expr (index :> uint32) < stack.sz
+    #pragma diagram {"xy":"H-50000;V-10000","wh":"30000;3200"} #end)
+    (#7 expr TEXT_OTHER
+    #pragma diagram {"xy":"H-50000;V8000","wh":"14000;3200"} #end)
+    (#8 expr if #9 then #10 else #11
+      where
+        (#9 group)
+        (#10 group)
+        (#11 group)
+    #pragma diagram {"xy":"H-20000;V0"} #end)
+    
+    (#12 wire #3 => #2 .(stack))
+    (#13 wire #4 => #2 .(index))
+    (#14 wire #2 .(mode) => #5 .(mode)
+    #pragma diagram {"wp":"v0|#2 #5"} #end)
+    (#15 wire #6 => #9)
+    (#16 wire #5 .(text) => #10)
+    (#17 wire #7 => #11)
+    (#18 wire #8 => #1)
+}
+
+node HoldFor (trigger: bool;)
+  returns (hold: bool;)
+{
+  diagram
+    (#1 def hold
+    #pragma diagram {"xy":"H0;V0","wh":"10000;3200"} #end)
+    (#2 expr 0_i32 -> pre count
+    #pragma diagram {"xy":"H-160000;V20000","wh":"20000;3200"} #end)
+    (#3 def count_prev
+    #pragma diagram {"xy":"H-135000;V20000","wh":"10000;3200"} #end)
+    (#5 expr count_prev > 0_i32
+    #pragma diagram {"xy":"H-120000;V4000","wh":"20000;3200"} #end)
+    (#6 expr count_prev - 1_i32
+    #pragma diagram {"xy":"H-120000;V10000","wh":"20000;3200"} #end)
+    (#7 expr 0_i32
+    #pragma diagram {"xy":"H-120000;V16000"} #end)
+    (#8 expr if #9 then #10 else #11
+      where
+        (#9 group)
+        (#10 group)
+        (#11 group)
+    #pragma diagram {"xy":"H-90000;V10000"} #end)
+    (#15 expr trigger
+    #pragma diagram {"xy":"H-90000;V-6000","wh":"10000;3200"} #end)
+    (#16 expr FMA_BOX_CYCLES
+    #pragma diagram {"xy":"H-90000;V0","wh":"18000;3200"} #end)
+    (#17 expr if #18 then #19 else #20
+      where
+        (#18 group)
+        (#19 group)
+        (#20 group)
+    #pragma diagram {"xy":"H-60000;V0"} #end)
+    (#24 def count
+    #pragma diagram {"xy":"H-40000;V0","wh":"10000;3200"} #end)
+    (#26 expr count > 0_i32
+    #pragma diagram {"xy":"H-20000;V0","wh":"16000;3200"} #end)
+    
+    (#4 wire #2 => #3)
+    (#12 wire #5 => #9)
+    (#13 wire #6 => #10)
+    (#14 wire #7 => #11)
+    (#21 wire #15 => #18)
+    (#22 wire #16 => #19)
+    (#23 wire #8 => #20)
+    (#25 wire #17 => #24)
+    (#27 wire #26 => #1)
+    
+    (var
+        count_prev: int32;
+        count: int32;)
+}
+
+node Edge (pressed: bool;)
+  returns (rise: bool;)
+{
+  diagram
+    (#1 def rise
+    #pragma diagram {"xy":"H0;V0","wh":"10000;3200"} #end)
+    (#2 expr pressed and not (false -> pre pressed)
+    #pragma diagram {"xy":"H-50000;V0","wh":"42000;3200"} #end)
+    
+    (#3 wire #2 => #1)
+}
+
+node SelValue (dec10: bool;
+               dec1: bool;
+               inc1: bool;
+               inc10: bool;)
+  returns (value: int32;)
+{
+  diagram
+    (#1 def value
+    #pragma diagram {"xy":"H0;V0","wh":"10000;3200"} #end)
+    (#2 expr dec10
+    #pragma diagram {"xy":"H-225700;V-31700","wh":"10000;3200"} #end)
+    (#3 block Edge
+    #pragma diagram {"xy":"H-203700;V-31700","wh":"16000;6000"} #end)
+    (#5 def dec10_rise
+    #pragma diagram {"xy":"H-181700;V-31700","wh":"10000;3200"} #end)
+    (#7 expr dec10_rise
+    #pragma diagram {"xy":"H-141200;V-35900","wh":"14000;3200"} #end)
+    (#8 expr -10_i32
+    #pragma diagram {"xy":"H-141200;V-31300","wh":"10000;3200"} #end)
+    (#9 expr 0_i32
+    #pragma diagram {"xy":"H-141200;V-27500"} #end)
+    (#10 expr if #11 then #12 else #13
+      where
+        (#11 group)
+        (#12 group)
+        (#13 group)
+    #pragma diagram {"xy":"H-120200;V-29400"} #end)
+    (#17 def step_dec10
+    #pragma diagram {"xy":"H-101200;V-29400","wh":"10000;3200"} #end)
+    (#19 expr dec1
+    #pragma diagram {"xy":"H-225700;V-17700","wh":"10000;3200"} #end)
+    (#20 block Edge
+    #pragma diagram {"xy":"H-203700;V-17700","wh":"16000;6000"} #end)
+    (#22 def dec1_rise
+    #pragma diagram {"xy":"H-181700;V-17700","wh":"10000;3200"} #end)
+    (#24 expr dec1_rise
+    #pragma diagram {"xy":"H-141200;V-19700","wh":"14000;3200"} #end)
+    (#25 expr -1_i32
+    #pragma diagram {"xy":"H-141200;V-15100","wh":"10000;3200"} #end)
+    (#26 expr 0_i32
+    #pragma diagram {"xy":"H-141200;V-11300"} #end)
+    (#27 expr if #28 then #29 else #30
+      where
+        (#28 group)
+        (#29 group)
+        (#30 group)
+    #pragma diagram {"xy":"H-120200;V-13200"} #end)
+    (#34 def step_dec1
+    #pragma diagram {"xy":"H-101200;V-13200","wh":"10000;3200"} #end)
+    (#36 expr inc1
+    #pragma diagram {"xy":"H-225700;V-3700","wh":"10000;3200"} #end)
+    (#37 block Edge
+    #pragma diagram {"xy":"H-203700;V-3700","wh":"16000;6000"} #end)
+    (#39 def inc1_rise
+    #pragma diagram {"xy":"H-181700;V-3700","wh":"10000;3200"} #end)
+    (#41 expr inc1_rise
+    #pragma diagram {"xy":"H-141200;V-5700","wh":"14000;3200"} #end)
+    (#42 expr 1_i32
+    #pragma diagram {"xy":"H-141200;V-1100","wh":"10000;3200"} #end)
+    (#43 expr 0_i32
+    #pragma diagram {"xy":"H-141200;V2700"} #end)
+    (#44 expr if #45 then #46 else #47
+      where
+        (#45 group)
+        (#46 group)
+        (#47 group)
+    #pragma diagram {"xy":"H-120200;V800"} #end)
+    (#51 def step_inc1
+    #pragma diagram {"xy":"H-101200;V800","wh":"10000;3200"} #end)
+    (#53 expr inc10
+    #pragma diagram {"xy":"H-225700;V10300","wh":"10000;3200"} #end)
+    (#54 block Edge
+    #pragma diagram {"xy":"H-203700;V10300","wh":"16000;6000"} #end)
+    (#56 def inc10_rise
+    #pragma diagram {"xy":"H-181700;V10300","wh":"10000;3200"} #end)
+    (#58 expr inc10_rise
+    #pragma diagram {"xy":"H-141200;V8300","wh":"14000;3200"} #end)
+    (#59 expr 10_i32
+    #pragma diagram {"xy":"H-141200;V12900","wh":"10000;3200"} #end)
+    (#60 expr 0_i32
+    #pragma diagram {"xy":"H-141200;V16700"} #end)
+    (#61 expr if #62 then #63 else #64
+      where
+        (#62 group)
+        (#63 group)
+        (#64 group)
+    #pragma diagram {"xy":"H-120200;V14800"} #end)
+    (#68 def step_inc10
+    #pragma diagram {"xy":"H-101200;V14800","wh":"10000;3200"} #end)
+    (#70 expr SEL_INIT -> pre value
+    #pragma diagram {"xy":"H-108200;V38300","wh":"30000;3200"} #end)
+    (#71 def value_prev
+    #pragma diagram {"xy":"H-79200;V38300","wh":"10000;3200"} #end)
+    (#73 expr (value_prev + step_dec10 + step_dec1 + step_inc1 + step_inc10 + 360_i32) mod 360_i32
+    #pragma diagram {"xy":"H-54000;V0","wh":"80000;3200"} #end)
+    
+    (#4 wire #2 => #3 .(pressed))
+    (#6 wire #3 .(rise) => #5)
+    (#14 wire #7 => #11)
+    (#15 wire #8 => #12)
+    (#16 wire #9 => #13)
+    (#18 wire #10 => #17)
+    (#21 wire #19 => #20 .(pressed))
+    (#23 wire #20 .(rise) => #22)
+    (#31 wire #24 => #28)
+    (#32 wire #25 => #29)
+    (#33 wire #26 => #30)
+    (#35 wire #27 => #34)
+    (#38 wire #36 => #37 .(pressed))
+    (#40 wire #37 .(rise) => #39)
+    (#48 wire #41 => #45)
+    (#49 wire #42 => #46)
+    (#50 wire #43 => #47)
+    (#52 wire #44 => #51)
+    (#55 wire #53 => #54 .(pressed))
+    (#57 wire #54 .(rise) => #56)
+    (#65 wire #58 => #62)
+    (#66 wire #59 => #63)
+    (#67 wire #60 => #64)
+    (#69 wire #61 => #68)
+    (#72 wire #70 => #71)
+    (#74 wire #73 => #1)
+    
+    (var
+        dec10_rise: bool;
+        step_dec10: int32;
+        dec1_rise: bool;
+        step_dec1: int32;
+        inc1_rise: bool;
+        step_inc1: int32;
+        inc10_rise: bool;
+        step_inc10: int32;
+        value_prev: int32;)
+}
+
+function value_to_text (value: int32;)
+  returns (text: TextArray;)
+{
+  diagram
+    (#1 def text
+    #pragma diagram {"xy":"H0;V0","wh":"10000;3200"} #end)
+    (#2 expr [48_i32 + (value / 100_i32) mod 10_i32, 48_i32 + (value / 10_i32) mod 10_i32, 48_i32 + value mod 10_i32] @ (0_i32 ^ 252)
+    #pragma diagram {"xy":"H-70000;V0","wh":"120000;3200"} #end)
+    
+    (#3 wire #2 => #1)
+}
+
+node Toggle (pressed: bool;
+             init: bool;)
+  returns (on: bool;)
+{
+  diagram
+    (#1 def on
+    #pragma diagram {"xy":"H0;V0","wh":"10000;3200"} #end)
+    (#2 expr init -> pre on
+    #pragma diagram {"xy":"H-90000;V5700","wh":"20000;3200"} #end)
+    (#3 def on_prev
+    #pragma diagram {"xy":"H-66000;V5700","wh":"10000;3200"} #end)
+    (#5 expr pressed and not (false -> pre pressed)
+    #pragma diagram {"xy":"H-90000;V-10300","wh":"42000;3200"} #end)
+    (#6 def rise
+    #pragma diagram {"xy":"H-55000;V-10300","wh":"10000;3200"} #end)
+    (#8 expr rise
+    #pragma diagram {"xy":"H-41000;V-6500","wh":"10000;3200"} #end)
+    (#9 expr not on_prev
+    #pragma diagram {"xy":"H-41000;V-1900","wh":"16000;3200"} #end)
+    (#10 expr on_prev
+    #pragma diagram {"xy":"H-41000;V1900","wh":"12000;3200"} #end)
+    (#11 expr if #12 then #13 else #14
+      where
+        (#12 group)
+        (#13 group)
+        (#14 group)
+    #pragma diagram {"xy":"H-19000;V0"} #end)
+    
+    (#4 wire #2 => #3)
+    (#7 wire #5 => #6)
+    (#15 wire #8 => #12)
+    (#16 wire #9 => #13)
+    (#17 wire #10 => #14)
+    (#18 wire #11 => #1)
+    
+    (var
+        on_prev: bool;
+        rise: bool;)
+}
+
+node FcuToCommand (ap1_btn: bool;
+                   pull_btn: bool;
+                   push_btn: bool;
+                   loc_btn: bool;
+                   appr_btn: bool;
+                   ref_btn: bool;
+                   trk_ref: bool;
+                   active_mode: APMR::LateralMode;)
+  returns (command: APMR::ModeCommand;)
+{
+  diagram
+    (#1 def command
+    #pragma diagram {"xy":"H0;V0","wh":"10000;3200"} #end)
+    (#2 block Edge
+    #pragma diagram {"xy":"H-168200;V-26500","wh":"16000;6000"} #end)
+    (#3 expr ap1_btn
+    #pragma diagram {"xy":"H-192200;V-26500","wh":"14000;3200"} #end)
+    (#4 def ap1_rise
+    #pragma diagram {"xy":"H-146200;V-26500","wh":"10000;3200"} #end)
+    (#7 block Edge
+    #pragma diagram {"xy":"H-168200;V-16500","wh":"16000;6000"} #end)
+    (#8 expr pull_btn
+    #pragma diagram {"xy":"H-192200;V-16500","wh":"14000;3200"} #end)
+    (#9 def pull_rise
+    #pragma diagram {"xy":"H-146200;V-16500","wh":"10000;3200"} #end)
+    (#12 block Edge
+    #pragma diagram {"xy":"H-168200;V-6500","wh":"16000;6000"} #end)
+    (#13 expr push_btn
+    #pragma diagram {"xy":"H-192200;V-6500","wh":"14000;3200"} #end)
+    (#14 def push_rise
+    #pragma diagram {"xy":"H-146200;V-6500","wh":"10000;3200"} #end)
+    (#17 block Edge
+    #pragma diagram {"xy":"H-168200;V3500","wh":"16000;6000"} #end)
+    (#18 expr loc_btn
+    #pragma diagram {"xy":"H-192200;V3500","wh":"14000;3200"} #end)
+    (#19 def loc_rise
+    #pragma diagram {"xy":"H-146200;V3500","wh":"10000;3200"} #end)
+    (#22 block Edge
+    #pragma diagram {"xy":"H-168200;V13500","wh":"16000;6000"} #end)
+    (#23 expr appr_btn
+    #pragma diagram {"xy":"H-192200;V13500","wh":"14000;3200"} #end)
+    (#24 def appr_rise
+    #pragma diagram {"xy":"H-146200;V13500","wh":"10000;3200"} #end)
+    (#27 block Edge
+    #pragma diagram {"xy":"H-168200;V23500","wh":"16000;6000"} #end)
+    (#28 expr ref_btn
+    #pragma diagram {"xy":"H-192200;V23500","wh":"14000;3200"} #end)
+    (#29 def ref_rise
+    #pragma diagram {"xy":"H-146200;V23500","wh":"10000;3200"} #end)
+    (#32 expr active_mode <> ModeValue::MANUAL
+    #pragma diagram {"xy":"H-146200;V33500","wh":"40000;3200"} #end)
+    (#33 def ap_on
+    #pragma diagram {"xy":"H-112200;V33500","wh":"10000;3200"} #end)
+    (#35 expr active_mode = ModeValue::HDG or active_mode = ModeValue::TRK
+    #pragma diagram {"xy":"H-146700;V49500","wh":"70000;3200"} #end)
+    (#36 def basic_active
+    #pragma diagram {"xy":"H-96700;V49500","wh":"12000;3200"} #end)
+    (#38 expr trk_ref
+    #pragma diagram {"xy":"H-201700;V65300","wh":"10000;3200"} #end)
+    (#39 expr APMR::CMD_ENGAGE_TRK
+    #pragma diagram {"xy":"H-201700;V69900","wh":"24000;3200"} #end)
+    (#40 expr APMR::CMD_ENGAGE_HDG
+    #pragma diagram {"xy":"H-201700;V73700","wh":"24000;3200"} #end)
+    (#41 expr if #42 then #43 else #44
+      where
+        (#42 group)
+        (#43 group)
+        (#44 group)
+    #pragma diagram {"xy":"H-175700;V71800"} #end)
+    (#48 def basic
+    #pragma diagram {"xy":"H-156700;V71800","wh":"10000;3200"} #end)
+    (#50 expr ap_on
+    #pragma diagram {"xy":"H-128000;V-8200","wh":"10000;3200"} #end)
+    (#51 expr APMR::CMD_AP_OFF
+    #pragma diagram {"xy":"H-128000;V-3600","wh":"20000;3200"} #end)
+    (#52 expr basic
+    #pragma diagram {"xy":"H-128000;V200","wh":"10000;3200"} #end)
+    (#53 expr if #54 then #55 else #56
+      where
+        (#54 group)
+        (#55 group)
+        (#56 group)
+    #pragma diagram {"xy":"H-74000;V-1700"} #end)
+    (#60 expr basic_active
+    #pragma diagram {"xy":"H-128000;V18200","wh":"16000;3200"} #end)
+    (#61 expr basic
+    #pragma diagram {"xy":"H-128000;V22800","wh":"10000;3200"} #end)
+    (#62 expr APMR::CMD_NONE
+    #pragma diagram {"xy":"H-128000;V26600","wh":"18000;3200"} #end)
+    (#63 expr if #64 then #65 else #66
+      where
+        (#64 group)
+        (#65 group)
+        (#66 group)
+    #pragma diagram {"xy":"H-74000;V24700"} #end)
+    (#70 expr ap1_rise
+    #pragma diagram {"xy":"H-239200;V-120700","wh":"14000;3200"} #end)
+    (#71 expr 1_i32
+    #pragma diagram {"xy":"H-239200;V-116100","wh":"10000;3200"} #end)
+    (#72 expr 0_i32
+    #pragma diagram {"xy":"H-239200;V-112300"} #end)
+    (#73 expr if #74 then #75 else #76
+      where
+        (#74 group)
+        (#75 group)
+        (#76 group)
+    #pragma diagram {"xy":"H-218200;V-114200"} #end)
+    (#80 def bit_ap1
+    #pragma diagram {"xy":"H-199200;V-114200","wh":"10000;3200"} #end)
+    (#82 expr pull_rise
+    #pragma diagram {"xy":"H-239200;V-104500","wh":"14000;3200"} #end)
+    (#83 expr 2_i32
+    #pragma diagram {"xy":"H-239200;V-99900","wh":"10000;3200"} #end)
+    (#84 expr 0_i32
+    #pragma diagram {"xy":"H-239200;V-96100"} #end)
+    (#85 expr if #86 then #87 else #88
+      where
+        (#86 group)
+        (#87 group)
+        (#88 group)
+    #pragma diagram {"xy":"H-218200;V-98000"} #end)
+    (#92 def bit_pull
+    #pragma diagram {"xy":"H-199200;V-98000","wh":"10000;3200"} #end)
+    (#94 expr push_rise
+    #pragma diagram {"xy":"H-239200;V-90500","wh":"14000;3200"} #end)
+    (#95 expr 4_i32
+    #pragma diagram {"xy":"H-239200;V-85900","wh":"10000;3200"} #end)
+    (#96 expr 0_i32
+    #pragma diagram {"xy":"H-239200;V-82100"} #end)
+    (#97 expr if #98 then #99 else #100
+      where
+        (#98 group)
+        (#99 group)
+        (#100 group)
+    #pragma diagram {"xy":"H-218200;V-84000"} #end)
+    (#104 def bit_push
+    #pragma diagram {"xy":"H-199200;V-84000","wh":"10000;3200"} #end)
+    (#106 expr loc_rise
+    #pragma diagram {"xy":"H-239200;V-76500","wh":"14000;3200"} #end)
+    (#107 expr 8_i32
+    #pragma diagram {"xy":"H-239200;V-71900","wh":"10000;3200"} #end)
+    (#108 expr 0_i32
+    #pragma diagram {"xy":"H-239200;V-68100"} #end)
+    (#109 expr if #110 then #111 else #112
+      where
+        (#110 group)
+        (#111 group)
+        (#112 group)
+    #pragma diagram {"xy":"H-218200;V-70000"} #end)
+    (#116 def bit_loc
+    #pragma diagram {"xy":"H-199200;V-70000","wh":"10000;3200"} #end)
+    (#118 expr appr_rise
+    #pragma diagram {"xy":"H-239200;V-62500","wh":"14000;3200"} #end)
+    (#119 expr 16_i32
+    #pragma diagram {"xy":"H-239200;V-57900","wh":"10000;3200"} #end)
+    (#120 expr 0_i32
+    #pragma diagram {"xy":"H-239200;V-54100"} #end)
+    (#121 expr if #122 then #123 else #124
+      where
+        (#122 group)
+        (#123 group)
+        (#124 group)
+    #pragma diagram {"xy":"H-218200;V-56000"} #end)
+    (#128 def bit_appr
+    #pragma diagram {"xy":"H-199200;V-56000","wh":"10000;3200"} #end)
+    (#130 expr ref_rise
+    #pragma diagram {"xy":"H-239200;V-48500","wh":"14000;3200"} #end)
+    (#131 expr 32_i32
+    #pragma diagram {"xy":"H-239200;V-43900","wh":"10000;3200"} #end)
+    (#132 expr 0_i32
+    #pragma diagram {"xy":"H-239200;V-40100"} #end)
+    (#133 expr if #134 then #135 else #136
+      where
+        (#134 group)
+        (#135 group)
+        (#136 group)
+    #pragma diagram {"xy":"H-218200;V-42000"} #end)
+    (#140 def bit_ref
+    #pragma diagram {"xy":"H-199200;V-42000","wh":"10000;3200"} #end)
+    (#142 expr bit_ap1 + bit_pull + bit_push + bit_loc + bit_appr + bit_ref
+    #pragma diagram {"xy":"H-74000;V-11300","wh":"70000;3200"} #end)
+    (#143 expr basic
+    #pragma diagram {"xy":"H-74000;V3900","wh":"10000;3200"} #end)
+    (#144 expr APMR::CMD_ENGAGE_NAV
+    #pragma diagram {"xy":"H-74000;V7600","wh":"24000;3200"} #end)
+    (#145 expr APMR::CMD_ENGAGE_LOC
+    #pragma diagram {"xy":"H-74000;V11400","wh":"24000;3200"} #end)
+    (#146 expr APMR::CMD_ENGAGE_APP_NAV
+    #pragma diagram {"xy":"H-74000;V15100","wh":"28000;3200"} #end)
+    (#147 expr APMR::CMD_NONE
+    #pragma diagram {"xy":"H-74000;V30300","wh":"18000;3200"} #end)
+    (#148 expr
+      case #149 of
+        | 1_i32 : #150
+        | 2_i32 : #152
+        | 4_i32 : #154
+        | 8_i32 : #156
+        | 16_i32 : #158
+        | 32_i32 : #160
+        | default : #162
+      where
+        (#149 group)
+        (#150 group)
+        (#152 group)
+        (#154 group)
+        (#156 group)
+        (#158 group)
+        (#160 group)
+        (#162 group)
+    #pragma diagram {"xy":"H-22000;V9500","wh":"16000;29800"} #end)
+    
+    (#5 wire #3 => #2 .(pressed))
+    (#6 wire #2 .(rise) => #4)
+    (#10 wire #8 => #7 .(pressed))
+    (#11 wire #7 .(rise) => #9)
+    (#15 wire #13 => #12 .(pressed))
+    (#16 wire #12 .(rise) => #14)
+    (#20 wire #18 => #17 .(pressed))
+    (#21 wire #17 .(rise) => #19)
+    (#25 wire #23 => #22 .(pressed))
+    (#26 wire #22 .(rise) => #24)
+    (#30 wire #28 => #27 .(pressed))
+    (#31 wire #27 .(rise) => #29)
+    (#34 wire #32 => #33)
+    (#37 wire #35 => #36)
+    (#45 wire #38 => #42)
+    (#46 wire #39 => #43)
+    (#47 wire #40 => #44)
+    (#49 wire #41 => #48)
+    (#57 wire #50 => #54)
+    (#58 wire #51 => #55)
+    (#59 wire #52 => #56)
+    (#67 wire #60 => #64)
+    (#68 wire #61 => #65)
+    (#69 wire #62 => #66)
+    (#77 wire #70 => #74)
+    (#78 wire #71 => #75)
+    (#79 wire #72 => #76)
+    (#81 wire #73 => #80)
+    (#89 wire #82 => #86)
+    (#90 wire #83 => #87)
+    (#91 wire #84 => #88)
+    (#93 wire #85 => #92)
+    (#101 wire #94 => #98)
+    (#102 wire #95 => #99)
+    (#103 wire #96 => #100)
+    (#105 wire #97 => #104)
+    (#113 wire #106 => #110)
+    (#114 wire #107 => #111)
+    (#115 wire #108 => #112)
+    (#117 wire #109 => #116)
+    (#125 wire #118 => #122)
+    (#126 wire #119 => #123)
+    (#127 wire #120 => #124)
+    (#129 wire #121 => #128)
+    (#137 wire #130 => #134)
+    (#138 wire #131 => #135)
+    (#139 wire #132 => #136)
+    (#141 wire #133 => #140)
+    (#151 wire #53 => #150
+    #pragma diagram {"wp":"#53 h36000 #150"} #end)
+    (#153 wire #143 => #152
+    #pragma diagram {"wp":"#143 h36000 v-100 #152"} #end)
+    (#155 wire #144 => #154)
+    (#157 wire #145 => #156)
+    (#159 wire #146 => #158
+    #pragma diagram {"wp":"#146 h27000 v100 #158"} #end)
+    (#161 wire #63 => #160
+    #pragma diagram {"wp":"#63 h4500 #160"} #end)
+    (#163 wire #147 => #162
+    #pragma diagram {"wp":"#147 h16500 #162"} #end)
+    (#164 wire #142 => #149)
+    (#165 wire #148 => #1)
+    
+    (var
+        ap1_rise: bool;
+        pull_rise: bool;
+        push_rise: bool;
+        loc_rise: bool;
+        appr_rise: bool;
+        ref_rise: bool;
+        ap_on: bool;
+        basic_active: bool;
+        basic: APMR::ModeCommand;
+        bit_ap1: int32;
+        bit_pull: int32;
+        bit_push: int32;
+        bit_loc: int32;
+        bit_appr: int32;
+        bit_ref: int32;)
+}
+
+node TestHarness ()
+  returns (status: APMR::ModeStatus;)
+{
+  diagram
+    (#1 def status
+    #pragma diagram {"xy":"H98650;V-7000","wh":"10000;3200"} #end)
+    (#2 block AutopilotPanel::AutopilotPanel
+    #pragma diagram {"xy":"H4939;V-10712","wh":"22250;133725"} #end)
+    (#3 block FcuToCommand
+    #pragma diagram {"xy":"H87939;V25676","wh":"13348;19550"} #end)
+    (#4 block APMR::AutopilotModeManager
+    #pragma diagram {"xy":"H167362;V40035","wh":"20847;43075"} #end)
+    (#12 block Toggle
+    #pragma diagram {"xy":"H87939;V76172","wh":"18000;8000"} #end)
+    (#13 expr false
+    #pragma diagram {"xy":"H4939;V78172"} #end)
+    (#14 def trk_ref
+    #pragma diagram {"xy":"H167362;V76172","wh":"10000;3200"} #end)
+    (#18 expr trk_ref
+    #pragma diagram {"xy":"H4939;V63951","wh":"12000;3200"} #end)
+    (#20 expr prev_status.active_mode
+    #pragma diagram {"xy":"H4939;V60251","wh":"28000;3200"} #end)
+    (#22 block Toggle
+    #pragma diagram {"xy":"H87939;V65672","wh":"18000;8000"} #end)
+    (#23 expr true
+    #pragma diagram {"xy":"H4939;V67672"} #end)
+    (#24 def ir_att_valid
+    #pragma diagram {"xy":"H167362;V65672","wh":"12000;3200"} #end)
+    (#28 block Toggle
+    #pragma diagram {"xy":"H87939;V-50322","wh":"18000;8000"} #end)
+    (#29 expr true
+    #pragma diagram {"xy":"H4939;V-79674"} #end)
+    (#30 def ir_hdg_valid
+    #pragma diagram {"xy":"H167362;V-50322","wh":"12000;3200"} #end)
+    (#34 block Toggle
+    #pragma diagram {"xy":"H87939;V-81374","wh":"18000;8000"} #end)
+    (#35 expr true
+    #pragma diagram {"xy":"H4939;V-83374"} #end)
+    (#36 def fms_valid
+    #pragma diagram {"xy":"H167362;V-81374","wh":"10000;3200"} #end)
+    (#40 block Toggle
+    #pragma diagram {"xy":"H87939;V-91874","wh":"18000;8000"} #end)
+    (#41 expr true
+    #pragma diagram {"xy":"H4939;V-93874"} #end)
+    (#42 def gps_valid
+    #pragma diagram {"xy":"H167362;V-91874","wh":"10000;3200"} #end)
+    (#46 block Toggle
+    #pragma diagram {"xy":"H87939;V-102374","wh":"18000;8000"} #end)
+    (#47 expr true
+    #pragma diagram {"xy":"H4939;V-104374"} #end)
+    (#48 def ils_valid
+    #pragma diagram {"xy":"H167362;V-102374","wh":"10000;3200"} #end)
+    (#52 expr {ir_att_valid: ir_att_valid, ir_hdg_valid: ir_hdg_valid, fms_valid: fms_valid, gps_valid: gps_valid, ils_valid: ils_valid}: APMR::SensorStatus
+    #pragma diagram {"xy":"H87939;V54393","wh":"120000;3200"} #end)
+    (#54 expr false
+    #pragma diagram {"xy":"H87939;V40035"} #end)
+    (#56 def cur_status
+    #pragma diagram {"xy":"H191786;V40035","wh":"10000;3200"} #end)
+    (#58 expr cur_status
+    #pragma diagram {"xy":"H77650;V-7000","wh":"14000;3200"} #end)
+    (#60 expr APMR::INIT_STATUS -> pre cur_status
+    #pragma diagram {"xy":"H-155250;V-163000","wh":"50000;3200"} #end)
+    (#61 def prev_status
+    #pragma diagram {"xy":"H-115750;V-163000","wh":"11000;3200"} #end)
+    (#63 block mode_to_text
+    #pragma diagram {"xy":"H-38986;V108972","wh":"22000;6000"} #end)
+    (#64 expr prev_status.active_mode
+    #pragma diagram {"xy":"H-102786;V108972","wh":"26000;3200"} #end)
+    (#67 block depth_to_text
+    #pragma diagram {"xy":"H-38986;V100472","wh":"22000;6000"} #end)
+    (#68 expr (prev_status.stack.sz :> uint8)
+    #pragma diagram {"xy":"H-102786;V100472","wh":"30000;3200"} #end)
+    (#71 block level_to_text
+    #pragma diagram {"xy":"H-38986;V90972","wh":"22000;8000"} #end)
+    (#72 expr prev_status.stack
+    #pragma diagram {"xy":"H-102786;V92972","wh":"18000;3200"} #end)
+    (#73 expr 0_ui8
+    #pragma diagram {"xy":"H-102786;V88972"} #end)
+    (#77 block level_to_text
+    #pragma diagram {"xy":"H-38986;V80472","wh":"22000;8000"} #end)
+    (#78 expr prev_status.stack
+    #pragma diagram {"xy":"H-102786;V82472","wh":"18000;3200"} #end)
+    (#79 expr 1_ui8
+    #pragma diagram {"xy":"H-102786;V78472"} #end)
+    (#83 block level_to_text
+    #pragma diagram {"xy":"H-38986;V69972","wh":"22000;8000"} #end)
+    (#84 expr prev_status.stack
+    #pragma diagram {"xy":"H-102786;V71972","wh":"18000;3200"} #end)
+    (#85 expr 2_ui8
+    #pragma diagram {"xy":"H-102786;V67972"} #end)
+    (#89 block level_to_text
+    #pragma diagram {"xy":"H-38986;V59472","wh":"22000;8000"} #end)
+    (#90 expr prev_status.stack
+    #pragma diagram {"xy":"H-102786;V61472","wh":"18000;3200"} #end)
+    (#91 expr 3_ui8
+    #pragma diagram {"xy":"H-102786;V57472"} #end)
+    (#95 block level_to_text
+    #pragma diagram {"xy":"H-38986;V48972","wh":"22000;8000"} #end)
+    (#96 expr prev_status.stack
+    #pragma diagram {"xy":"H-102786;V50972","wh":"18000;3200"} #end)
+    (#97 expr 4_ui8
+    #pragma diagram {"xy":"H-102786;V46972"} #end)
+    (#101 block level_to_text
+    #pragma diagram {"xy":"H-38986;V38472","wh":"22000;8000"} #end)
+    (#102 expr prev_status.stack
+    #pragma diagram {"xy":"H-102786;V40472","wh":"18000;3200"} #end)
+    (#103 expr 5_ui8
+    #pragma diagram {"xy":"H-102786;V36472"} #end)
+    (#107 block level_to_text
+    #pragma diagram {"xy":"H-38986;V27972","wh":"22000;8000"} #end)
+    (#108 expr prev_status.stack
+    #pragma diagram {"xy":"H-102786;V29972","wh":"18000;3200"} #end)
+    (#109 expr 6_ui8
+    #pragma diagram {"xy":"H-102786;V25972"} #end)
+    (#113 block level_to_text
+    #pragma diagram {"xy":"H-38986;V17472","wh":"22000;8000"} #end)
+    (#114 expr prev_status.stack
+    #pragma diagram {"xy":"H-102786;V19472","wh":"18000;3200"} #end)
+    (#115 expr 7_ui8
+    #pragma diagram {"xy":"H-102786;V15472"} #end)
+    (#119 block HoldFor
+    #pragma diagram {"xy":"H-38986;V7972","wh":"18000;6000"} #end)
+    (#120 expr prev_status.mode_failed
+    #pragma diagram {"xy":"H-102786;V7972","wh":"26000;3200"} #end)
+    (#123 block HoldFor
+    #pragma diagram {"xy":"H-38986;V-528","wh":"18000;6000"} #end)
+    (#124 expr prev_status.active_mode <> (ModeValue::MANUAL -> pre prev_status.active_mode)
+    #pragma diagram {"xy":"H-102786;V-528","wh":"70000;3200"} #end)
+    (#127 expr prev_status.active_mode <> ModeValue::MANUAL
+    #pragma diagram {"xy":"H-38986;V-5628","wh":"39600;3200"} #end)
+    (#129 expr true -> pre ir_att_valid
+    #pragma diagram {"xy":"H-38986;V-70131","wh":"21600;3200"} #end)
+    (#131 expr true -> pre ir_hdg_valid
+    #pragma diagram {"xy":"H-38986;V-66431","wh":"21600;3200"} #end)
+    (#133 expr true -> pre fms_valid
+    #pragma diagram {"xy":"H-38986;V-61973","wh":"20000;3200"} #end)
+    (#135 expr true -> pre gps_valid
+    #pragma diagram {"xy":"H-38986;V-57516","wh":"20000;3200"} #end)
+    (#137 expr true -> pre ils_valid
+    #pragma diagram {"xy":"H-38986;V-53058","wh":"20000;3200"} #end)
+    (#139 expr prev_status.available.hdg
+    #pragma diagram {"xy":"H-38986;V-48601","wh":"22500;3200"} #end)
+    (#141 expr prev_status.active_mode = ModeValue::HDG
+    #pragma diagram {"xy":"H-38986;V-44143","wh":"36000;3200"} #end)
+    (#143 expr prev_status.available.trk
+    #pragma diagram {"xy":"H-38986;V-39686","wh":"22500;3200"} #end)
+    (#145 expr prev_status.active_mode = ModeValue::TRK
+    #pragma diagram {"xy":"H-38986;V-35228","wh":"36000;3200"} #end)
+    (#147 expr prev_status.available.nav
+    #pragma diagram {"xy":"H-38986;V-31528","wh":"22500;3200"} #end)
+    (#149 expr prev_status.active_mode = ModeValue::NAV
+    #pragma diagram {"xy":"H-38986;V-27828","wh":"36000;3200"} #end)
+    (#151 expr prev_status.available.loc
+    #pragma diagram {"xy":"H-38986;V-24128","wh":"22500;3200"} #end)
+    (#153 expr prev_status.active_mode = ModeValue::LOC
+    #pragma diagram {"xy":"H-38986;V-20428","wh":"36000;3200"} #end)
+    (#155 expr prev_status.available.app_nav
+    #pragma diagram {"xy":"H-38986;V-16728","wh":"26100;3200"} #end)
+    (#157 expr prev_status.active_mode = ModeValue::APP_NAV
+    #pragma diagram {"xy":"H-38986;V-13028","wh":"39600;3200"} #end)
+    (#159 expr false -> pre trk_ref
+    #pragma diagram {"xy":"H-38986;V-9328","wh":"20000;3200"} #end)
+    (#161 block SelValue
+    #pragma diagram {"xy":"H87939;V-30106","wh":"20000;12000"} #end)
+    (#166 def sel_value
+    #pragma diagram {"xy":"H167362;V-30106","wh":"10000;3200"} #end)
+    (#168 block value_to_text
+    #pragma diagram {"xy":"H-38986;V-77231","wh":"22000;6000"} #end)
+    (#169 expr SEL_INIT -> pre sel_value
+    #pragma diagram {"xy":"H-102786;V-77231","wh":"28000;3200"} #end)
+    
+    (#5 wire #2 .(ap1_pressed) => #3 .(ap1_btn)
+    #pragma diagram {"wp":"v27712|#2 #3"} #end)
+    (#6 wire #2 .(pull_pressed) => #3 .(pull_btn)
+    #pragma diagram {"wp":"v28712|#2 #3"} #end)
+    (#7 wire #2 .(push_pressed) => #3 .(push_btn)
+    #pragma diagram {"wp":"v30912|#2 #3"} #end)
+    (#8 wire #2 .(loc_pressed) => #3 .(loc_btn)
+    #pragma diagram {"wp":"v33112|#2 #3"} #end)
+    (#9 wire #2 .(appr_pressed) => #3 .(appr_btn)
+    #pragma diagram {"wp":"v35312|#2 #3"} #end)
+    (#10 wire #2 .(ref_pressed) => #3 .(ref_btn)
+    #pragma diagram {"wp":"v37512|#2 #3"} #end)
+    (#11 wire #3 .(command) => #4 .(command)
+    #pragma diagram {"wp":"v1224|#3 #4"} #end)
+    (#15 wire #2 .(ref_pressed) => #12 .(pressed)
+    #pragma diagram {"wp":"v19412|#2 h181736 v74500 h-120900 v-8300 #12"} #end)
+    (#16 wire #13 => #12 .(init))
+    (#17 wire #12 .(on) => #14)
+    (#19 wire #18 => #3 .(trk_ref)
+    #pragma diagram {"wp":"#18 h16461 v-30651 #3"} #end)
+    (#21 wire #20 => #3 .(active_mode)
+    #pragma diagram {"wp":"#20 h4561 v-29051 #3"} #end)
+    (#25 wire #2 .(irs_att_pressed) => #22 .(pressed)
+    #pragma diagram {"wp":"v39712|#2 h7836 v33900 #22"} #end)
+    (#26 wire #23 => #22 .(init))
+    (#27 wire #22 .(on) => #24)
+    (#31 wire #2 .(irs_hdg_pressed) => #28 .(pressed)
+    #pragma diagram {"wp":"v-37588|#2 #28"} #end)
+    (#32 wire #29 => #28 .(init)
+    #pragma diagram {"wp":"#29 h49161 v26374 #28"} #end)
+    (#33 wire #28 .(on) => #30)
+    (#37 wire #2 .(fms_pressed) => #34 .(pressed)
+    #pragma diagram {"wp":"v-58088|#2 h1736 v-12700 #34"} #end)
+    (#38 wire #35 => #34 .(init))
+    (#39 wire #34 .(on) => #36)
+    (#43 wire #2 .(gps_pressed) => #40 .(pressed)
+    #pragma diagram {"wp":"v-27588|#2 h159336 v-70100 h-175500 v18300 #40"} #end)
+    (#44 wire #41 => #40 .(init))
+    (#45 wire #40 .(on) => #42)
+    (#49 wire #2 .(ils_pressed) => #46 .(pressed)
+    #pragma diagram {"wp":"v-32588|#2 h158336 v-64100 h-97500 v6300 #46"} #end)
+    (#50 wire #47 => #46 .(init))
+    (#51 wire #46 .(on) => #48)
+    (#53 wire #52 => #4 .(sensors))
+    (#55 wire #54 => #4 .(reset))
+    (#57 wire #4 .(status) => #56)
+    (#59 wire #58 => #1)
+    (#62 wire #60 => #61)
+    (#65 wire #64 => #63 .(mode))
+    (#66 wire #63 .(text) => #2 .(active_mode)
+    #pragma diagram {"wp":"v-72|#63 h16586 v-54600 #2"} #end)
+    (#69 wire #68 => #67 .(depth))
+    (#70 wire #67 .(text) => #2 .(stack_depth)
+    #pragma diagram {"wp":"v-72|#67 h13986 v-47800 #2"} #end)
+    (#74 wire #72 => #71 .(stack))
+    (#75 wire #73 => #71 .(index))
+    (#76 wire #71 .(text) => #2 .(stack_level_1)
+    #pragma diagram {"wp":"v-72|#71 h11286 v-39900 #2"} #end)
+    (#80 wire #78 => #77 .(stack))
+    (#81 wire #79 => #77 .(index))
+    (#82 wire #77 .(text) => #2 .(stack_level_2)
+    #pragma diagram {"wp":"v-72|#77 h8686 v-31100 #2"} #end)
+    (#86 wire #84 => #83 .(stack))
+    (#87 wire #85 => #83 .(index))
+    (#88 wire #83 .(text) => #2 .(stack_level_3)
+    #pragma diagram {"wp":"v-72|#83 h5986 v-22200 #2"} #end)
+    (#92 wire #90 => #89 .(stack))
+    (#93 wire #91 => #89 .(index))
+    (#94 wire #89 .(text) => #2 .(stack_level_4)
+    #pragma diagram {"wp":"v-72|#89 h3386 v-28800 #2"} #end)
+    (#98 wire #96 => #95 .(stack))
+    (#99 wire #97 => #95 .(index))
+    (#100 wire #95 .(text) => #2 .(stack_level_5)
+    #pragma diagram {"wp":"v-2972|#95 #2"} #end)
+    (#104 wire #102 => #101 .(stack))
+    (#105 wire #103 => #101 .(index))
+    (#106 wire #101 .(text) => #2 .(stack_level_6)
+    #pragma diagram {"wp":"v528|#101 #2"} #end)
+    (#110 wire #108 => #107 .(stack))
+    (#111 wire #109 => #107 .(index))
+    (#112 wire #107 .(text) => #2 .(stack_level_7)
+    #pragma diagram {"wp":"v-2972|#107 #2"} #end)
+    (#116 wire #114 => #113 .(stack))
+    (#117 wire #115 => #113 .(index))
+    (#118 wire #113 .(text) => #2 .(stack_level_8)
+    #pragma diagram {"wp":"v528|#113 #2"} #end)
+    (#121 wire #120 => #119 .(trigger))
+    (#122 wire #119 .(hold) => #2 .(mode_failed)
+    #pragma diagram {"wp":"v-72|#119 #2"} #end)
+    (#125 wire #124 => #123 .(trigger))
+    (#126 wire #123 .(hold) => #2 .(fma_box)
+    #pragma diagram {"wp":"v-72|#123 #2"} #end)
+    (#128 wire #127 => #2 .(ap_engaged))
+    (#130 wire #129 => #2 .(irs_att_valid))
+    (#132 wire #131 => #2 .(irs_hdg_valid))
+    (#134 wire #133 => #2 .(fms_valid))
+    (#136 wire #135 => #2 .(gps_valid))
+    (#138 wire #137 => #2 .(ils_valid))
+    (#140 wire #139 => #2 .(hdg_available))
+    (#142 wire #141 => #2 .(hdg_active))
+    (#144 wire #143 => #2 .(trk_available))
+    (#146 wire #145 => #2 .(trk_active))
+    (#148 wire #147 => #2 .(nav_available))
+    (#150 wire #149 => #2 .(nav_active))
+    (#152 wire #151 => #2 .(loc_available))
+    (#154 wire #153 => #2 .(loc_active))
+    (#156 wire #155 => #2 .(app_nav_available))
+    (#158 wire #157 => #2 .(app_nav_active))
+    (#160 wire #159 => #2 .(trk_ref))
+    (#162 wire #2 .(dec10_pressed) => #161 .(dec10)
+    #pragma diagram {"wp":"v-23588|#2 #161"} #end)
+    (#163 wire #2 .(dec1_pressed) => #161 .(dec1)
+    #pragma diagram {"wp":"v-19588|#2 #161"} #end)
+    (#164 wire #2 .(inc1_pressed) => #161 .(inc1)
+    #pragma diagram {"wp":"v-15488|#2 #161"} #end)
+    (#165 wire #2 .(inc10_pressed) => #161 .(inc10)
+    #pragma diagram {"wp":"v-14488|#2 #161"} #end)
+    (#167 wire #161 .(value) => #166)
+    (#170 wire #169 => #168 .(value))
+    (#171 wire #168 .(text) => #2 .(sel_value)
+    #pragma diagram {"wp":"v1331|#168 #2"} #end)
+    
+    (var
+        trk_ref: bool;
+        ir_att_valid: bool;
+        ir_hdg_valid: bool;
+        fms_valid: bool;
+        gps_valid: bool;
+        ils_valid: bool;
+        cur_status: APMR::ModeStatus;
+        prev_status: APMR::ModeStatus;
+        sel_value: int32;)
+}

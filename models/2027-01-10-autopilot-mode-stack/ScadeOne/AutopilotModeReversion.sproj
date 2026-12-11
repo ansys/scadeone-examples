@@ -1,0 +1,8 @@
+{
+  "Version": "1.0",
+  "Name": "AutopilotModeReversion",
+  "Dependencies": [
+    "..\\ScadeDisplay\\AutopilotPanel_ScadeOneCosimulation\\AutopilotPanel.sproj"
+  ],
+  "Resources": []
+}
