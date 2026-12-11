@@ -1,0 +1,3303 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?dom version="19.0" ?>
+
+<specification>
+    <IDE>
+        <project path="AutopilotModeReversion.etp"/>
+        <ratio horizontal="1" vertical="1"/>
+    </IDE>
+    <symbology>
+        <dimension height="768" width="768"/>
+    </symbology>
+    <children>
+        <layer oid="d15fffcb-9442-44ed-89a8-2099fbd929cd">
+            <pathFromRoot value=""/>
+            <declaration>
+                <inputs>
+                    <input name="active_mode" oid="fcbfee55-7487-487d-b33b-2399b036ddab" type="int^255">
+                        <init>[65,80,32,79,70,70,0]</init>
+                    </input>
+                    <input name="stack_depth" oid="08d7b26d-c186-4d0a-b124-d5ee13f9a164" type="int^255">
+                        <init>[49,0]</init>
+                    </input>
+                    <input name="stack_level_1" oid="64099217-e1ac-46c2-9d1c-0438c8d4e1d3" type="int^255">
+                        <init>[45,45,45,0]</init>
+                    </input>
+                    <input name="stack_level_2" oid="18d7403d-d881-43fb-9de8-fd17a669ce91" type="int^255">
+                        <init>[45,45,45,0]</init>
+                    </input>
+                    <input name="stack_level_3" oid="8f788377-61a4-49ab-8180-51fa8c5f7ae0" type="int^255">
+                        <init>[45,45,45,0]</init>
+                    </input>
+                    <input name="stack_level_4" oid="25196032-f9aa-4fde-a2b1-8b33dc3f414c" type="int^255">
+                        <init>[45,45,45,0]</init>
+                    </input>
+                    <input name="stack_level_5" oid="c3533481-66ea-4d7a-9f40-294280833902" type="int^255">
+                        <init>[45,45,45,0]</init>
+                    </input>
+                    <input name="stack_level_6" oid="8928837a-7461-442c-ba17-6f636ee67957" type="int^255">
+                        <init>[45,45,45,0]</init>
+                    </input>
+                    <input name="stack_level_7" oid="5d97777c-e716-445d-b8be-41d67ebeec63" type="int^255">
+                        <init>[45,45,45,0]</init>
+                    </input>
+                    <input name="stack_level_8" oid="2ca4b83e-5d6b-488c-9341-727aab39b268" type="int^255">
+                        <init>[45,45,45,0]</init>
+                    </input>
+                    <input name="mode_failed" oid="316fa901-0aef-479b-8b78-fd56d2b4cc97" type="bool">
+                        <init>false</init>
+                    </input>
+                    <input name="irs_att_valid" oid="e18c6588-d532-4888-96fa-960ddcd9b9d6" type="bool">
+                        <init>true</init>
+                    </input>
+                    <input name="irs_hdg_valid" oid="cfa41ae8-056a-4de7-8fa6-bef3f37cfa6c" type="bool">
+                        <init>true</init>
+                    </input>
+                    <input name="fms_valid" oid="3471598c-e758-44bb-8297-04cf3e462742" type="bool">
+                        <init>true</init>
+                    </input>
+                    <input name="gps_valid" oid="d2b0b453-2cc8-48d1-b85e-74541007d684" type="bool">
+                        <init>true</init>
+                    </input>
+                    <input name="ils_valid" oid="e6215326-155e-4dae-a0cf-057007f60c54" type="bool">
+                        <init>true</init>
+                    </input>
+                    <input name="hdg_available" oid="29192502-533d-47e0-bd9b-62a59af69a13" type="bool">
+                        <init>true</init>
+                    </input>
+                    <input name="trk_available" oid="3027a060-e397-4e16-a9ff-16e0b419c08d" type="bool">
+                        <init>true</init>
+                    </input>
+                    <input name="nav_available" oid="7823fd6f-5c2b-4d0c-97f2-0bf6eb1b2cf0" type="bool">
+                        <init>true</init>
+                    </input>
+                    <input name="loc_available" oid="fb58e75a-6a4a-4849-9264-e1d753702574" type="bool">
+                        <init>true</init>
+                    </input>
+                    <input name="app_nav_available" oid="b2f2addf-8fbe-4cca-8e0b-130bc5064655" type="bool">
+                        <init>true</init>
+                    </input>
+                    <input name="hdg_active" oid="e448a05e-c5e1-4073-9eb8-574fb57648b2" type="bool">
+                        <init>false</init>
+                    </input>
+                    <input name="trk_active" oid="6355e8d3-6a2d-4710-ba40-27a878004eae" type="bool">
+                        <init>false</init>
+                    </input>
+                    <input name="nav_active" oid="44a4deff-ef23-4719-bb23-c7947881f303" type="bool">
+                        <init>false</init>
+                    </input>
+                    <input name="loc_active" oid="b1e1969e-43d3-4c3b-a10a-0a0b1d008a24" type="bool">
+                        <init>false</init>
+                    </input>
+                    <input name="app_nav_active" oid="9e87352d-c3a9-4b4b-a798-72ed98f223f5" type="bool">
+                        <init>false</init>
+                    </input>
+                    <input name="ap_engaged" oid="71371d38-1f0a-4d49-9e55-7196c5ce71b2" type="bool">
+                        <init>false</init>
+                    </input>
+                    <input name="fma_box" oid="fe6f9739-38a9-4ea2-b936-f81016812bb5" type="bool">
+                        <init>false</init>
+                    </input>
+                    <input name="trk_ref" oid="1262a6d7-b3fc-4f67-934c-e4074978043f" type="bool">
+                        <init>false</init>
+                    </input>
+                    <input name="sel_value" oid="d2794e03-ba5b-4af6-b09e-3dfc292328e5" type="int^255">
+                        <init>[48,48,48,0]</init>
+                    </input>
+                </inputs>
+                <outputs>
+                    <output memory="true" name="ap1_pressed" oid="17258bb6-222b-43f9-9194-1078f4743cd3" type="bool">
+                        <init>false</init>
+                    </output>
+                    <output memory="true" name="pull_pressed" oid="9d1c775c-b887-40b4-81fd-10aada9fd80f" type="bool">
+                        <init>false</init>
+                    </output>
+                    <output memory="true" name="push_pressed" oid="a71fa44e-26d1-42d0-ae62-e07cdf15ee92" type="bool">
+                        <init>false</init>
+                    </output>
+                    <output memory="true" name="loc_pressed" oid="88e9ed80-8f31-40ad-937a-0ed14fd253db" type="bool">
+                        <init>false</init>
+                    </output>
+                    <output memory="true" name="appr_pressed" oid="c320f7eb-0f27-48ba-9d27-ad38ecd62673" type="bool">
+                        <init>false</init>
+                    </output>
+                    <output memory="true" name="ref_pressed" oid="5fe6cf1c-cb01-477f-ae3b-ae40a0e9472a" type="bool">
+                        <init>false</init>
+                    </output>
+                    <output memory="true" name="dec10_pressed" oid="c3abed00-8527-4733-a215-70cd51f482c2" type="bool">
+                        <init>false</init>
+                    </output>
+                    <output memory="true" name="dec1_pressed" oid="3bed3708-4c55-4ec8-81b0-29b13a1c75d9" type="bool">
+                        <init>false</init>
+                    </output>
+                    <output memory="true" name="inc1_pressed" oid="126c6c97-18d9-44ae-ad15-39956e5636c3" type="bool">
+                        <init>false</init>
+                    </output>
+                    <output memory="true" name="inc10_pressed" oid="1a88a958-30fc-4fbe-b79b-80e1b73f27f4" type="bool">
+                        <init>false</init>
+                    </output>
+                    <output memory="true" name="irs_att_pressed" oid="cfaa717f-4b69-40ab-b8a6-d6588b3c15b0" type="bool">
+                        <init>false</init>
+                    </output>
+                    <output memory="true" name="irs_hdg_pressed" oid="6f71fea7-a0a3-4e4a-bc5a-233e1ab7017e" type="bool">
+                        <init>false</init>
+                    </output>
+                    <output memory="true" name="fms_pressed" oid="531fe33d-5519-4ec1-b0c6-13ddbdfc34f6" type="bool">
+                        <init>false</init>
+                    </output>
+                    <output memory="true" name="gps_pressed" oid="36c7e39d-ed2d-498f-9e3a-0aca4734c517" type="bool">
+                        <init>false</init>
+                    </output>
+                    <output memory="true" name="ils_pressed" oid="95220e38-8bc7-446d-8cc5-5e001dbf65d4" type="bool">
+                        <init>false</init>
+                    </output>
+                </outputs>
+            </declaration>
+            <properties name="autopilot_layer">
+                <comment>Autopilot Mode Reversion Panel - Airbus style (generated by build_airbus_panel.py)</comment>
+                <visible>
+                    <init>true</init>
+                </visible>
+                <origin>
+                    <x>
+                        <init>0.0</init>
+                    </x>
+                    <y>
+                        <init>0.0</init>
+                    </y>
+                </origin>
+                <id>
+                    <init>1</init>
+                </id>
+                <ratio horizontal="1" vertical="1"/>
+            </properties>
+            <children>
+                <rectangle oid="6708efdd-69fa-49fa-b7ed-758808d8ceb2">
+                    <pathFromRoot value="0"/>
+                    <properties name="background">
+                        <visible>
+                            <init>true</init>
+                        </visible>
+                        <firstPoint>
+                            <x>
+                                <init>-384.0</init>
+                            </x>
+                            <y>
+                                <init>384.0</init>
+                            </y>
+                        </firstPoint>
+                        <thirdPoint>
+                            <x>
+                                <init>384.0</init>
+                            </x>
+                            <y>
+                                <init>-384.0</init>
+                            </y>
+                        </thirdPoint>
+                        <lineWidth>
+                            <init>0</init>
+                        </lineWidth>
+                        <lineStipple>
+                            <init>0</init>
+                        </lineStipple>
+                        <lineCap>
+                            <init>round</init>
+                        </lineCap>
+                        <haloing>
+                            <init>false</init>
+                        </haloing>
+                        <haloColor>
+                            <init>-1</init>
+                        </haloColor>
+                        <outlineColor>
+                            <init>-1</init>
+                        </outlineColor>
+                        <outlineOpacity>
+                            <init>255</init>
+                        </outlineOpacity>
+                        <fillColor>
+                            <init>1</init>
+                        </fillColor>
+                        <fillOpacity>
+                            <init>255</init>
+                        </fillOpacity>
+                        <polygonSmooth>
+                            <init>false</init>
+                        </polygonSmooth>
+                        <textureControl>
+                            <init>false</init>
+                        </textureControl>
+                        <texture horizAlign="center" horizPattern="1.0" vertAlign="middle" vertPattern="1.0">
+                            <textureId>
+                                <init>-1</init>
+                            </textureId>
+                        </texture>
+                        <gradient>
+                            <init>-1</init>
+                        </gradient>
+                        <modulate>
+                            <init>false</init>
+                        </modulate>
+                        <tessellate>
+                            <init>false</init>
+                        </tessellate>
+                    </properties>
+                </rectangle>
+                <rectangle oid="8fd757a9-0fb6-4a59-a8a4-28fb800a8873">
+                    <pathFromRoot value="1"/>
+                    <properties name="fma_bg">
+                        <visible>
+                            <init>true</init>
+                        </visible>
+                        <firstPoint>
+                            <x>
+                                <init>-374.0</init>
+                            </x>
+                            <y>
+                                <init>374.0</init>
+                            </y>
+                        </firstPoint>
+                        <thirdPoint>
+                            <x>
+                                <init>374.0</init>
+                            </x>
+                            <y>
+                                <init>314.0</init>
+                            </y>
+                        </thirdPoint>
+                        <lineWidth>
+                            <init>0</init>
+                        </lineWidth>
+                        <lineStipple>
+                            <init>0</init>
+                        </lineStipple>
+                        <lineCap>
+                            <init>round</init>
+                        </lineCap>
+                        <haloing>
+                            <init>false</init>
+                        </haloing>
+                        <haloColor>
+                            <init>-1</init>
+                        </haloColor>
+                        <outlineColor>
+                            <init>24</init>
+                        </outlineColor>
+                        <outlineOpacity>
+                            <init>255</init>
+                        </outlineOpacity>
+                        <fillColor>
+                            <init>1</init>
+                        </fillColor>
+                        <fillOpacity>
+                            <init>255</init>
+                        </fillOpacity>
+                        <polygonSmooth>
+                            <init>false</init>
+                        </polygonSmooth>
+                        <textureControl>
+                            <init>false</init>
+                        </textureControl>
+                        <texture horizAlign="center" horizPattern="1.0" vertAlign="middle" vertPattern="1.0">
+                            <textureId>
+                                <init>-1</init>
+                            </textureId>
+                        </texture>
+                        <gradient>
+                            <init>-1</init>
+                        </gradient>
+                        <modulate>
+                            <init>false</init>
+                        </modulate>
+                        <tessellate>
+                            <init>false</init>
+                        </tessellate>
+                    </properties>
+                </rectangle>
+                <rectangle oid="6695b459-e650-4b3a-90df-a66031c0ea8d">
+                    <pathFromRoot value="2"/>
+                    <properties name="fma_sep_0">
+                        <visible>
+                            <init>true</init>
+                        </visible>
+                        <firstPoint>
+                            <x>
+                                <init>-225.0</init>
+                            </x>
+                            <y>
+                                <init>370.0</init>
+                            </y>
+                        </firstPoint>
+                        <thirdPoint>
+                            <x>
+                                <init>-223.0</init>
+                            </x>
+                            <y>
+                                <init>318.0</init>
+                            </y>
+                        </thirdPoint>
+                        <lineWidth>
+                            <init>0</init>
+                        </lineWidth>
+                        <lineStipple>
+                            <init>0</init>
+                        </lineStipple>
+                        <lineCap>
+                            <init>round</init>
+                        </lineCap>
+                        <haloing>
+                            <init>false</init>
+                        </haloing>
+                        <haloColor>
+                            <init>-1</init>
+                        </haloColor>
+                        <outlineColor>
+                            <init>-1</init>
+                        </outlineColor>
+                        <outlineOpacity>
+                            <init>255</init>
+                        </outlineOpacity>
+                        <fillColor>
+                            <init>24</init>
+                        </fillColor>
+                        <fillOpacity>
+                            <init>255</init>
+                        </fillOpacity>
+                        <polygonSmooth>
+                            <init>false</init>
+                        </polygonSmooth>
+                        <textureControl>
+                            <init>false</init>
+                        </textureControl>
+                        <texture horizAlign="center" horizPattern="1.0" vertAlign="middle" vertPattern="1.0">
+                            <textureId>
+                                <init>-1</init>
+                            </textureId>
+                        </texture>
+                        <gradient>
+                            <init>-1</init>
+                        </gradient>
+                        <modulate>
+                            <init>false</init>
+                        </modulate>
+                        <tessellate>
+                            <init>false</init>
+                        </tessellate>
+                    </properties>
+                </rectangle>
+                <rectangle oid="f5683217-5a5f-4a24-ae6e-31b5e1acb419">
+                    <pathFromRoot value="3"/>
+                    <properties name="fma_sep_1">
+                        <visible>
+                            <init>true</init>
+                        </visible>
+                        <firstPoint>
+                            <x>
+                                <init>-75.0</init>
+                            </x>
+                            <y>
+                                <init>370.0</init>
+                            </y>
+                        </firstPoint>
+                        <thirdPoint>
+                            <x>
+                                <init>-73.0</init>
+                            </x>
+                            <y>
+                                <init>318.0</init>
+                            </y>
+                        </thirdPoint>
+                        <lineWidth>
+                            <init>0</init>
+                        </lineWidth>
+                        <lineStipple>
+                            <init>0</init>
+                        </lineStipple>
+                        <lineCap>
+                            <init>round</init>
+                        </lineCap>
+                        <haloing>
+                            <init>false</init>
+                        </haloing>
+                        <haloColor>
+                            <init>-1</init>
+                        </haloColor>
+                        <outlineColor>
+                            <init>-1</init>
+                        </outlineColor>
+                        <outlineOpacity>
+                            <init>255</init>
+                        </outlineOpacity>
+                        <fillColor>
+                            <init>24</init>
+                        </fillColor>
+                        <fillOpacity>
+                            <init>255</init>
+                        </fillOpacity>
+                        <polygonSmooth>
+                            <init>false</init>
+                        </polygonSmooth>
+                        <textureControl>
+                            <init>false</init>
+                        </textureControl>
+                        <texture horizAlign="center" horizPattern="1.0" vertAlign="middle" vertPattern="1.0">
+                            <textureId>
+                                <init>-1</init>
+                            </textureId>
+                        </texture>
+                        <gradient>
+                            <init>-1</init>
+                        </gradient>
+                        <modulate>
+                            <init>false</init>
+                        </modulate>
+                        <tessellate>
+                            <init>false</init>
+                        </tessellate>
+                    </properties>
+                </rectangle>
+                <rectangle oid="85280c96-ef58-426a-b221-a6f2b97d33ee">
+                    <pathFromRoot value="4"/>
+                    <properties name="fma_sep_2">
+                        <visible>
+                            <init>true</init>
+                        </visible>
+                        <firstPoint>
+                            <x>
+                                <init>75.0</init>
+                            </x>
+                            <y>
+                                <init>370.0</init>
+                            </y>
+                        </firstPoint>
+                        <thirdPoint>
+                            <x>
+                                <init>77.0</init>
+                            </x>
+                            <y>
+                                <init>318.0</init>
+                            </y>
+                        </thirdPoint>
+                        <lineWidth>
+                            <init>0</init>
+                        </lineWidth>
+                        <lineStipple>
+                            <init>0</init>
+                        </lineStipple>
+                        <lineCap>
+                            <init>round</init>
+                        </lineCap>
+                        <haloing>
+                            <init>false</init>
+                        </haloing>
+                        <haloColor>
+                            <init>-1</init>
+                        </haloColor>
+                        <outlineColor>
+                            <init>-1</init>
+                        </outlineColor>
+                        <outlineOpacity>
+                            <init>255</init>
+                        </outlineOpacity>
+                        <fillColor>
+                            <init>24</init>
+                        </fillColor>
+                        <fillOpacity>
+                            <init>255</init>
+                        </fillOpacity>
+                        <polygonSmooth>
+                            <init>false</init>
+                        </polygonSmooth>
+                        <textureControl>
+                            <init>false</init>
+                        </textureControl>
+                        <texture horizAlign="center" horizPattern="1.0" vertAlign="middle" vertPattern="1.0">
+                            <textureId>
+                                <init>-1</init>
+                            </textureId>
+                        </texture>
+                        <gradient>
+                            <init>-1</init>
+                        </gradient>
+                        <modulate>
+                            <init>false</init>
+                        </modulate>
+                        <tessellate>
+                            <init>false</init>
+                        </tessellate>
+                    </properties>
+                </rectangle>
+                <rectangle oid="7228add8-81e2-47d1-aaf2-f898486aa5dc">
+                    <pathFromRoot value="5"/>
+                    <properties name="fma_sep_3">
+                        <visible>
+                            <init>true</init>
+                        </visible>
+                        <firstPoint>
+                            <x>
+                                <init>225.0</init>
+                            </x>
+                            <y>
+                                <init>370.0</init>
+                            </y>
+                        </firstPoint>
+                        <thirdPoint>
+                            <x>
+                                <init>227.0</init>
+                            </x>
+                            <y>
+                                <init>318.0</init>
+                            </y>
+                        </thirdPoint>
+                        <lineWidth>
+                            <init>0</init>
+                        </lineWidth>
+                        <lineStipple>
+                            <init>0</init>
+                        </lineStipple>
+                        <lineCap>
+                            <init>round</init>
+                        </lineCap>
+                        <haloing>
+                            <init>false</init>
+                        </haloing>
+                        <haloColor>
+                            <init>-1</init>
+                        </haloColor>
+                        <outlineColor>
+                            <init>-1</init>
+                        </outlineColor>
+                        <outlineOpacity>
+                            <init>255</init>
+                        </outlineOpacity>
+                        <fillColor>
+                            <init>24</init>
+                        </fillColor>
+                        <fillOpacity>
+                            <init>255</init>
+                        </fillOpacity>
+                        <polygonSmooth>
+                            <init>false</init>
+                        </polygonSmooth>
+                        <textureControl>
+                            <init>false</init>
+                        </textureControl>
+                        <texture horizAlign="center" horizPattern="1.0" vertAlign="middle" vertPattern="1.0">
+                            <textureId>
+                                <init>-1</init>
+                            </textureId>
+                        </texture>
+                        <gradient>
+                            <init>-1</init>
+                        </gradient>
+                        <modulate>
+                            <init>false</init>
+                        </modulate>
+                        <tessellate>
+                            <init>false</init>
+                        </tessellate>
+                    </properties>
+                </rectangle>
+                <text oid="22494d7d-2deb-4e10-aedf-f67405cc296e">
+                    <pathFromRoot value="6"/>
+                    <properties name="fma_lat_mode">
+                        <visible>
+                            <init>false</init>
+                            <expr>ap_engaged</expr>
+                        </visible>
+                        <position>
+                            <x>
+                                <init>0.0</init>
+                            </x>
+                            <y>
+                                <init>344.0</init>
+                            </y>
+                        </position>
+                        <maxLength>
+                            <init>255</init>
+                        </maxLength>
+                        <textValue type="int">
+                            <init>[0]</init>
+                            <expr>active_mode</expr>
+                        </textValue>
+                        <haloing>
+                            <init>false</init>
+                        </haloing>
+                        <haloColor>
+                            <init>-1</init>
+                        </haloColor>
+                        <outlineColor>
+                            <init>11</init>
+                        </outlineColor>
+                        <lineWidth>
+                            <init>0</init>
+                        </lineWidth>
+                        <font>
+                            <init>3</init>
+                        </font>
+                        <horizAlign>
+                            <init>center</init>
+                        </horizAlign>
+                        <vertAlign>
+                            <init>middle</init>
+                        </vertAlign>
+                    </properties>
+                </text>
+                <rectangle oid="eb40a2cc-e250-45d4-8d41-dde556c009ae">
+                    <pathFromRoot value="7"/>
+                    <properties name="fma_lat_box">
+                        <visible>
+                            <init>false</init>
+                            <expr>fma_box and ap_engaged</expr>
+                        </visible>
+                        <firstPoint>
+                            <x>
+                                <init>-72.0</init>
+                            </x>
+                            <y>
+                                <init>362.0</init>
+                            </y>
+                        </firstPoint>
+                        <thirdPoint>
+                            <x>
+                                <init>72.0</init>
+                            </x>
+                            <y>
+                                <init>326.0</init>
+                            </y>
+                        </thirdPoint>
+                        <lineWidth>
+                            <init>1</init>
+                        </lineWidth>
+                        <lineStipple>
+                            <init>0</init>
+                        </lineStipple>
+                        <lineCap>
+                            <init>round</init>
+                        </lineCap>
+                        <haloing>
+                            <init>false</init>
+                        </haloing>
+                        <haloColor>
+                            <init>-1</init>
+                        </haloColor>
+                        <outlineColor>
+                            <init>41</init>
+                        </outlineColor>
+                        <outlineOpacity>
+                            <init>255</init>
+                        </outlineOpacity>
+                        <fillColor>
+                            <init>-1</init>
+                        </fillColor>
+                        <fillOpacity>
+                            <init>255</init>
+                        </fillOpacity>
+                        <polygonSmooth>
+                            <init>false</init>
+                        </polygonSmooth>
+                        <textureControl>
+                            <init>false</init>
+                        </textureControl>
+                        <texture horizAlign="center" horizPattern="1.0" vertAlign="middle" vertPattern="1.0">
+                            <textureId>
+                                <init>-1</init>
+                            </textureId>
+                        </texture>
+                        <gradient>
+                            <init>-1</init>
+                        </gradient>
+                        <modulate>
+                            <init>false</init>
+                        </modulate>
+                        <tessellate>
+                            <init>false</init>
+                        </tessellate>
+                    </properties>
+                </rectangle>
+                <text oid="4ab9b6fc-87fe-4315-9525-be5fa44ccd8c">
+                    <pathFromRoot value="8"/>
+                    <properties name="fma_ap1">
+                        <visible>
+                            <init>false</init>
+                            <expr>ap_engaged</expr>
+                        </visible>
+                        <position>
+                            <x>
+                                <init>300.0</init>
+                            </x>
+                            <y>
+                                <init>344.0</init>
+                            </y>
+                        </position>
+                        <maxLength>
+                            <init>255</init>
+                        </maxLength>
+                        <textValue type="char">
+                            <init>[65, 80, 49, 0]</init>
+                        </textValue>
+                        <haloing>
+                            <init>false</init>
+                        </haloing>
+                        <haloColor>
+                            <init>-1</init>
+                        </haloColor>
+                        <outlineColor>
+                            <init>41</init>
+                        </outlineColor>
+                        <lineWidth>
+                            <init>0</init>
+                        </lineWidth>
+                        <font>
+                            <init>2</init>
+                        </font>
+                        <horizAlign>
+                            <init>center</init>
+                        </horizAlign>
+                        <vertAlign>
+                            <init>middle</init>
+                        </vertAlign>
+                    </properties>
+                </text>
+                <text oid="7e1a9a25-78d5-4c89-b75a-4dbded9e04f3">
+                    <pathFromRoot value="9"/>
+                    <properties name="fma_caption">
+                        <visible>
+                            <init>true</init>
+                        </visible>
+                        <position>
+                            <x>
+                                <init>0.0</init>
+                            </x>
+                            <y>
+                                <init>300.0</init>
+                            </y>
+                        </position>
+                        <maxLength>
+                            <init>255</init>
+                        </maxLength>
+                        <textValue type="char">
+                            <init>[70, 77, 65, 32, 32, 45, 32, 32, 76, 65, 84, 69, 82, 65, 76, 0]</init>
+                        </textValue>
+                        <haloing>
+                            <init>false</init>
+                        </haloing>
+                        <haloColor>
+                            <init>-1</init>
+                        </haloColor>
+                        <outlineColor>
+                            <init>24</init>
+                        </outlineColor>
+                        <lineWidth>
+                            <init>0</init>
+                        </lineWidth>
+                        <font>
+                            <init>0</init>
+                        </font>
+                        <horizAlign>
+                            <init>center</init>
+                        </horizAlign>
+                        <vertAlign>
+                            <init>middle</init>
+                        </vertAlign>
+                    </properties>
+                </text>
+                <text oid="0ec0ce80-4068-484a-8e58-2c7a059841ef">
+                    <pathFromRoot value="10"/>
+                    <properties name="stack_title">
+                        <visible>
+                            <init>true</init>
+                        </visible>
+                        <position>
+                            <x>
+                                <init>-275.0</init>
+                            </x>
+                            <y>
+                                <init>265.0</init>
+                            </y>
+                        </position>
+                        <maxLength>
+                            <init>255</init>
+                        </maxLength>
+                        <textValue type="char">
+                            <init>[77, 79, 68, 69, 32, 83, 84, 65, 67, 75, 0]</init>
+                        </textValue>
+                        <haloing>
+                            <init>false</init>
+                        </haloing>
+                        <haloColor>
+                            <init>-1</init>
+                        </haloColor>
+                        <outlineColor>
+                            <init>41</init>
+                        </outlineColor>
+                        <lineWidth>
+                            <init>0</init>
+                        </lineWidth>
+                        <font>
+                            <init>2</init>
+                        </font>
+                        <horizAlign>
+                            <init>center</init>
+                        </horizAlign>
+                        <vertAlign>
+                            <init>middle</init>
+                        </vertAlign>
+                    </properties>
+                </text>
+                <rectangle oid="e51dfd3e-16a5-4d1f-949b-12757527bb6e">
+                    <pathFromRoot value="11"/>
+                    <properties name="stack_title_ul">
+                        <visible>
+                            <init>true</init>
+                        </visible>
+                        <firstPoint>
+                            <x>
+                                <init>-335.0</init>
+                            </x>
+                            <y>
+                                <init>253.0</init>
+                            </y>
+                        </firstPoint>
+                        <thirdPoint>
+                            <x>
+                                <init>-215.0</init>
+                            </x>
+                            <y>
+                                <init>251.0</init>
+                            </y>
+                        </thirdPoint>
+                        <lineWidth>
+                            <init>0</init>
+                        </lineWidth>
+                        <lineStipple>
+                            <init>0</init>
+                        </lineStipple>
+                        <lineCap>
+                            <init>round</init>
+                        </lineCap>
+                        <haloing>
+                            <init>false</init>
+                        </haloing>
+                        <haloColor>
+                            <init>-1</init>
+                        </haloColor>
+                        <outlineColor>
+                            <init>-1</init>
+                        </outlineColor>
+                        <outlineOpacity>
+                            <init>255</init>
+                        </outlineOpacity>
+                        <fillColor>
+                            <init>41</init>
+                        </fillColor>
+                        <fillOpacity>
+                            <init>255</init>
+                        </fillOpacity>
+                        <polygonSmooth>
+                            <init>false</init>
+                        </polygonSmooth>
+                        <textureControl>
+                            <init>false</init>
+                        </textureControl>
+                        <texture horizAlign="center" horizPattern="1.0" vertAlign="middle" vertPattern="1.0">
+                            <textureId>
+                                <init>-1</init>
+                            </textureId>
+                        </texture>
+                        <gradient>
+                            <init>-1</init>
+                        </gradient>
+                        <modulate>
+                            <init>false</init>
+                        </modulate>
+                        <tessellate>
+                            <init>false</init>
+                        </tessellate>
+                    </properties>
+                </rectangle>
+                <text oid="580a4a94-61c3-47a6-8f58-b49ef8554420">
+                    <pathFromRoot value="12"/>
+                    <properties name="stack_note">
+                        <visible>
+                            <init>true</init>
+                        </visible>
+                        <position>
+                            <x>
+                                <init>-275.0</init>
+                            </x>
+                            <y>
+                                <init>238.0</init>
+                            </y>
+                        </position>
+                        <maxLength>
+                            <init>255</init>
+                        </maxLength>
+                        <textValue type="char">
+                            <init>[40, 76, 79, 71, 73, 67, 32, 86, 73, 69, 87, 41, 0]</init>
+                        </textValue>
+                        <haloing>
+                            <init>false</init>
+                        </haloing>
+                        <haloColor>
+                            <init>-1</init>
+                        </haloColor>
+                        <outlineColor>
+                            <init>24</init>
+                        </outlineColor>
+                        <lineWidth>
+                            <init>0</init>
+                        </lineWidth>
+                        <font>
+                            <init>0</init>
+                        </font>
+                        <horizAlign>
+                            <init>center</init>
+                        </horizAlign>
+                        <vertAlign>
+                            <init>middle</init>
+                        </vertAlign>
+                    </properties>
+                </text>
+                <referenceContainer oid="da38341c-4aff-4314-8b86-dc28faa9a3dd">
+                    <pathFromRoot value="13"/>
+                    <properties modular="false" name="stack_line_8">
+                        <visible>
+                            <init>true</init>
+                        </visible>
+                        <origin>
+                            <x>
+                                <init>-275.0</init>
+                            </x>
+                            <y>
+                                <init>205.0</init>
+                            </y>
+                        </origin>
+                        <scale>
+                            <x>
+                                <init>1.0</init>
+                            </x>
+                            <y>
+                                <init>1.0</init>
+                            </y>
+                        </scale>
+                        <rotate>
+                            <angle>
+                                <init>0.0</init>
+                            </angle>
+                        </rotate>
+                        <orientation clockwise="false"/>
+                        <file name="StackLine.ogfx" path="objects"/>
+                        <crc value="4145156947"/>
+                        <inputParameters>
+                            <parameter control="false" name="level" oid="2e54c7bb-67be-4c74-b8d4-1c4fcf82c65b" type="int^255">
+                                <init>[56,0]</init>
+                            </parameter>
+                            <parameter control="false" name="text" oid="78afc030-a280-4f86-a027-2bae437b77ad" type="int^255">
+                                <expr>stack_level_8</expr>
+                                <init>[45,45,45,0]</init>
+                            </parameter>
+                        </inputParameters>
+                    </properties>
+                    <children/>
+                </referenceContainer>
+                <referenceContainer oid="23fd9c82-30c5-42d8-b5e7-b02d4d23e253">
+                    <pathFromRoot value="14"/>
+                    <properties modular="false" name="stack_line_7">
+                        <visible>
+                            <init>true</init>
+                        </visible>
+                        <origin>
+                            <x>
+                                <init>-275.0</init>
+                            </x>
+                            <y>
+                                <init>173.0</init>
+                            </y>
+                        </origin>
+                        <scale>
+                            <x>
+                                <init>1.0</init>
+                            </x>
+                            <y>
+                                <init>1.0</init>
+                            </y>
+                        </scale>
+                        <rotate>
+                            <angle>
+                                <init>0.0</init>
+                            </angle>
+                        </rotate>
+                        <orientation clockwise="false"/>
+                        <file name="StackLine.ogfx" path="objects"/>
+                        <crc value="4145156947"/>
+                        <inputParameters>
+                            <parameter control="false" name="level" oid="2e54c7bb-67be-4c74-b8d4-1c4fcf82c65b" type="int^255">
+                                <init>[55,0]</init>
+                            </parameter>
+                            <parameter control="false" name="text" oid="78afc030-a280-4f86-a027-2bae437b77ad" type="int^255">
+                                <expr>stack_level_7</expr>
+                                <init>[45,45,45,0]</init>
+                            </parameter>
+                        </inputParameters>
+                    </properties>
+                    <children/>
+                </referenceContainer>
+                <referenceContainer oid="a80667bf-1b0e-4b85-872d-2139763bf812">
+                    <pathFromRoot value="15"/>
+                    <properties modular="false" name="stack_line_6">
+                        <visible>
+                            <init>true</init>
+                        </visible>
+                        <origin>
+                            <x>
+                                <init>-275.0</init>
+                            </x>
+                            <y>
+                                <init>141.0</init>
+                            </y>
+                        </origin>
+                        <scale>
+                            <x>
+                                <init>1.0</init>
+                            </x>
+                            <y>
+                                <init>1.0</init>
+                            </y>
+                        </scale>
+                        <rotate>
+                            <angle>
+                                <init>0.0</init>
+                            </angle>
+                        </rotate>
+                        <orientation clockwise="false"/>
+                        <file name="StackLine.ogfx" path="objects"/>
+                        <crc value="4145156947"/>
+                        <inputParameters>
+                            <parameter control="false" name="level" oid="2e54c7bb-67be-4c74-b8d4-1c4fcf82c65b" type="int^255">
+                                <init>[54,0]</init>
+                            </parameter>
+                            <parameter control="false" name="text" oid="78afc030-a280-4f86-a027-2bae437b77ad" type="int^255">
+                                <expr>stack_level_6</expr>
+                                <init>[45,45,45,0]</init>
+                            </parameter>
+                        </inputParameters>
+                    </properties>
+                    <children/>
+                </referenceContainer>
+                <referenceContainer oid="06a2b7c6-6b53-4e96-9627-7db83d60c8e9">
+                    <pathFromRoot value="16"/>
+                    <properties modular="false" name="stack_line_5">
+                        <visible>
+                            <init>true</init>
+                        </visible>
+                        <origin>
+                            <x>
+                                <init>-275.0</init>
+                            </x>
+                            <y>
+                                <init>109.0</init>
+                            </y>
+                        </origin>
+                        <scale>
+                            <x>
+                                <init>1.0</init>
+                            </x>
+                            <y>
+                                <init>1.0</init>
+                            </y>
+                        </scale>
+                        <rotate>
+                            <angle>
+                                <init>0.0</init>
+                            </angle>
+                        </rotate>
+                        <orientation clockwise="false"/>
+                        <file name="StackLine.ogfx" path="objects"/>
+                        <crc value="4145156947"/>
+                        <inputParameters>
+                            <parameter control="false" name="level" oid="2e54c7bb-67be-4c74-b8d4-1c4fcf82c65b" type="int^255">
+                                <init>[53,0]</init>
+                            </parameter>
+                            <parameter control="false" name="text" oid="78afc030-a280-4f86-a027-2bae437b77ad" type="int^255">
+                                <expr>stack_level_5</expr>
+                                <init>[45,45,45,0]</init>
+                            </parameter>
+                        </inputParameters>
+                    </properties>
+                    <children/>
+                </referenceContainer>
+                <referenceContainer oid="367e6561-32a3-4eaf-b0d5-5cb8875b76e1">
+                    <pathFromRoot value="17"/>
+                    <properties modular="false" name="stack_line_4">
+                        <visible>
+                            <init>true</init>
+                        </visible>
+                        <origin>
+                            <x>
+                                <init>-275.0</init>
+                            </x>
+                            <y>
+                                <init>77.0</init>
+                            </y>
+                        </origin>
+                        <scale>
+                            <x>
+                                <init>1.0</init>
+                            </x>
+                            <y>
+                                <init>1.0</init>
+                            </y>
+                        </scale>
+                        <rotate>
+                            <angle>
+                                <init>0.0</init>
+                            </angle>
+                        </rotate>
+                        <orientation clockwise="false"/>
+                        <file name="StackLine.ogfx" path="objects"/>
+                        <crc value="4145156947"/>
+                        <inputParameters>
+                            <parameter control="false" name="level" oid="2e54c7bb-67be-4c74-b8d4-1c4fcf82c65b" type="int^255">
+                                <init>[52,0]</init>
+                            </parameter>
+                            <parameter control="false" name="text" oid="78afc030-a280-4f86-a027-2bae437b77ad" type="int^255">
+                                <expr>stack_level_4</expr>
+                                <init>[45,45,45,0]</init>
+                            </parameter>
+                        </inputParameters>
+                    </properties>
+                    <children/>
+                </referenceContainer>
+                <referenceContainer oid="d867b37f-29c8-4df5-88e8-4993a62a359c">
+                    <pathFromRoot value="18"/>
+                    <properties modular="false" name="stack_line_3">
+                        <visible>
+                            <init>true</init>
+                        </visible>
+                        <origin>
+                            <x>
+                                <init>-275.0</init>
+                            </x>
+                            <y>
+                                <init>45.0</init>
+                            </y>
+                        </origin>
+                        <scale>
+                            <x>
+                                <init>1.0</init>
+                            </x>
+                            <y>
+                                <init>1.0</init>
+                            </y>
+                        </scale>
+                        <rotate>
+                            <angle>
+                                <init>0.0</init>
+                            </angle>
+                        </rotate>
+                        <orientation clockwise="false"/>
+                        <file name="StackLine.ogfx" path="objects"/>
+                        <crc value="4145156947"/>
+                        <inputParameters>
+                            <parameter control="false" name="level" oid="2e54c7bb-67be-4c74-b8d4-1c4fcf82c65b" type="int^255">
+                                <init>[51,0]</init>
+                            </parameter>
+                            <parameter control="false" name="text" oid="78afc030-a280-4f86-a027-2bae437b77ad" type="int^255">
+                                <expr>stack_level_3</expr>
+                                <init>[45,45,45,0]</init>
+                            </parameter>
+                        </inputParameters>
+                    </properties>
+                    <children/>
+                </referenceContainer>
+                <referenceContainer oid="9333f817-6812-4ebb-b15f-2f9c62cfec40">
+                    <pathFromRoot value="19"/>
+                    <properties modular="false" name="stack_line_2">
+                        <visible>
+                            <init>true</init>
+                        </visible>
+                        <origin>
+                            <x>
+                                <init>-275.0</init>
+                            </x>
+                            <y>
+                                <init>13.0</init>
+                            </y>
+                        </origin>
+                        <scale>
+                            <x>
+                                <init>1.0</init>
+                            </x>
+                            <y>
+                                <init>1.0</init>
+                            </y>
+                        </scale>
+                        <rotate>
+                            <angle>
+                                <init>0.0</init>
+                            </angle>
+                        </rotate>
+                        <orientation clockwise="false"/>
+                        <file name="StackLine.ogfx" path="objects"/>
+                        <crc value="4145156947"/>
+                        <inputParameters>
+                            <parameter control="false" name="level" oid="2e54c7bb-67be-4c74-b8d4-1c4fcf82c65b" type="int^255">
+                                <init>[50,0]</init>
+                            </parameter>
+                            <parameter control="false" name="text" oid="78afc030-a280-4f86-a027-2bae437b77ad" type="int^255">
+                                <expr>stack_level_2</expr>
+                                <init>[45,45,45,0]</init>
+                            </parameter>
+                        </inputParameters>
+                    </properties>
+                    <children/>
+                </referenceContainer>
+                <referenceContainer oid="138c590e-6889-4d9d-b728-7b81f47dde74">
+                    <pathFromRoot value="20"/>
+                    <properties modular="false" name="stack_line_1">
+                        <visible>
+                            <init>true</init>
+                        </visible>
+                        <origin>
+                            <x>
+                                <init>-275.0</init>
+                            </x>
+                            <y>
+                                <init>-19.0</init>
+                            </y>
+                        </origin>
+                        <scale>
+                            <x>
+                                <init>1.0</init>
+                            </x>
+                            <y>
+                                <init>1.0</init>
+                            </y>
+                        </scale>
+                        <rotate>
+                            <angle>
+                                <init>0.0</init>
+                            </angle>
+                        </rotate>
+                        <orientation clockwise="false"/>
+                        <file name="StackLine.ogfx" path="objects"/>
+                        <crc value="4145156947"/>
+                        <inputParameters>
+                            <parameter control="false" name="level" oid="2e54c7bb-67be-4c74-b8d4-1c4fcf82c65b" type="int^255">
+                                <init>[49,0]</init>
+                            </parameter>
+                            <parameter control="false" name="text" oid="78afc030-a280-4f86-a027-2bae437b77ad" type="int^255">
+                                <expr>stack_level_1</expr>
+                                <init>[45,45,45,0]</init>
+                            </parameter>
+                        </inputParameters>
+                    </properties>
+                    <children/>
+                </referenceContainer>
+                <text oid="bd469eff-f0a9-417d-be3b-eebbca60924a">
+                    <pathFromRoot value="21"/>
+                    <properties name="depth_lbl">
+                        <visible>
+                            <init>true</init>
+                        </visible>
+                        <position>
+                            <x>
+                                <init>-342.0</init>
+                            </x>
+                            <y>
+                                <init>-55.0</init>
+                            </y>
+                        </position>
+                        <maxLength>
+                            <init>255</init>
+                        </maxLength>
+                        <textValue type="char">
+                            <init>[68, 69, 80, 84, 72, 0]</init>
+                        </textValue>
+                        <haloing>
+                            <init>false</init>
+                        </haloing>
+                        <haloColor>
+                            <init>-1</init>
+                        </haloColor>
+                        <outlineColor>
+                            <init>24</init>
+                        </outlineColor>
+                        <lineWidth>
+                            <init>0</init>
+                        </lineWidth>
+                        <font>
+                            <init>0</init>
+                        </font>
+                        <horizAlign>
+                            <init>left</init>
+                        </horizAlign>
+                        <vertAlign>
+                            <init>middle</init>
+                        </vertAlign>
+                    </properties>
+                </text>
+                <text oid="c433df13-4e00-4f51-906b-f7532db0d4d7">
+                    <pathFromRoot value="22"/>
+                    <properties name="depth_val">
+                        <visible>
+                            <init>true</init>
+                        </visible>
+                        <position>
+                            <x>
+                                <init>-240.0</init>
+                            </x>
+                            <y>
+                                <init>-55.0</init>
+                            </y>
+                        </position>
+                        <maxLength>
+                            <init>255</init>
+                        </maxLength>
+                        <textValue type="int">
+                            <init>[49, 0]</init>
+                            <expr>stack_depth</expr>
+                        </textValue>
+                        <haloing>
+                            <init>false</init>
+                        </haloing>
+                        <haloColor>
+                            <init>-1</init>
+                        </haloColor>
+                        <outlineColor>
+                            <init>41</init>
+                        </outlineColor>
+                        <lineWidth>
+                            <init>0</init>
+                        </lineWidth>
+                        <font>
+                            <init>2</init>
+                        </font>
+                        <horizAlign>
+                            <init>center</init>
+                        </horizAlign>
+                        <vertAlign>
+                            <init>middle</init>
+                        </vertAlign>
+                    </properties>
+                </text>
+                <text oid="cbf0d112-ea00-4d13-be97-8bb104976dc8">
+                    <pathFromRoot value="23"/>
+                    <properties name="sens_title">
+                        <visible>
+                            <init>true</init>
+                        </visible>
+                        <position>
+                            <x>
+                                <init>0.0</init>
+                            </x>
+                            <y>
+                                <init>265.0</init>
+                            </y>
+                        </position>
+                        <maxLength>
+                            <init>255</init>
+                        </maxLength>
+                        <textValue type="char">
+                            <init>[83, 69, 78, 83, 79, 82, 83, 0]</init>
+                        </textValue>
+                        <haloing>
+                            <init>false</init>
+                        </haloing>
+                        <haloColor>
+                            <init>-1</init>
+                        </haloColor>
+                        <outlineColor>
+                            <init>41</init>
+                        </outlineColor>
+                        <lineWidth>
+                            <init>0</init>
+                        </lineWidth>
+                        <font>
+                            <init>2</init>
+                        </font>
+                        <horizAlign>
+                            <init>center</init>
+                        </horizAlign>
+                        <vertAlign>
+                            <init>middle</init>
+                        </vertAlign>
+                    </properties>
+                </text>
+                <rectangle oid="a81a41e9-86f6-4ba2-b088-69a03f989a24">
+                    <pathFromRoot value="24"/>
+                    <properties name="sens_title_ul">
+                        <visible>
+                            <init>true</init>
+                        </visible>
+                        <firstPoint>
+                            <x>
+                                <init>-50.0</init>
+                            </x>
+                            <y>
+                                <init>253.0</init>
+                            </y>
+                        </firstPoint>
+                        <thirdPoint>
+                            <x>
+                                <init>50.0</init>
+                            </x>
+                            <y>
+                                <init>251.0</init>
+                            </y>
+                        </thirdPoint>
+                        <lineWidth>
+                            <init>0</init>
+                        </lineWidth>
+                        <lineStipple>
+                            <init>0</init>
+                        </lineStipple>
+                        <lineCap>
+                            <init>round</init>
+                        </lineCap>
+                        <haloing>
+                            <init>false</init>
+                        </haloing>
+                        <haloColor>
+                            <init>-1</init>
+                        </haloColor>
+                        <outlineColor>
+                            <init>-1</init>
+                        </outlineColor>
+                        <outlineOpacity>
+                            <init>255</init>
+                        </outlineOpacity>
+                        <fillColor>
+                            <init>41</init>
+                        </fillColor>
+                        <fillOpacity>
+                            <init>255</init>
+                        </fillOpacity>
+                        <polygonSmooth>
+                            <init>false</init>
+                        </polygonSmooth>
+                        <textureControl>
+                            <init>false</init>
+                        </textureControl>
+                        <texture horizAlign="center" horizPattern="1.0" vertAlign="middle" vertPattern="1.0">
+                            <textureId>
+                                <init>-1</init>
+                            </textureId>
+                        </texture>
+                        <gradient>
+                            <init>-1</init>
+                        </gradient>
+                        <modulate>
+                            <init>false</init>
+                        </modulate>
+                        <tessellate>
+                            <init>false</init>
+                        </tessellate>
+                    </properties>
+                </rectangle>
+                <referenceContainer oid="019b189e-f921-4ede-b3c0-69f54a074867">
+                    <pathFromRoot value="25"/>
+                    <properties modular="false" name="sensor_irs_att">
+                        <visible>
+                            <init>true</init>
+                        </visible>
+                        <origin>
+                            <x>
+                                <init>-110.0</init>
+                            </x>
+                            <y>
+                                <init>200.0</init>
+                            </y>
+                        </origin>
+                        <scale>
+                            <x>
+                                <init>1.0</init>
+                            </x>
+                            <y>
+                                <init>1.0</init>
+                            </y>
+                        </scale>
+                        <rotate>
+                            <angle>
+                                <init>0.0</init>
+                            </angle>
+                        </rotate>
+                        <orientation clockwise="false"/>
+                        <file name="SensorButton.ogfx" path="objects"/>
+                        <crc value="1735630892"/>
+                        <inputParameters>
+                            <parameter control="false" name="label" oid="9d91aee6-83c2-4e86-bae2-f24472e02299" type="int^255">
+                                <init>[73,82,83,32,65,84,84,0]</init>
+                            </parameter>
+                            <parameter control="false" name="valid" oid="7c2ee4b0-ea5b-4c16-b748-f1aa319cecbd" type="bool">
+                                <expr>irs_att_valid</expr>
+                                <init>true</init>
+                            </parameter>
+                        </inputParameters>
+                        <outputParameters>
+                            <parameter name="pressed" oid="a616be2b-6674-4859-8b25-782ad9ed636a" type="bool">
+                                <expr>irs_att_pressed</expr>
+                            </parameter>
+                        </outputParameters>
+                    </properties>
+                    <children/>
+                </referenceContainer>
+                <referenceContainer oid="a90f0d94-cac0-4792-8961-ae2cc6d25de7">
+                    <pathFromRoot value="26"/>
+                    <properties modular="false" name="sensor_irs_hdg">
+                        <visible>
+                            <init>true</init>
+                        </visible>
+                        <origin>
+                            <x>
+                                <init>0.0</init>
+                            </x>
+                            <y>
+                                <init>200.0</init>
+                            </y>
+                        </origin>
+                        <scale>
+                            <x>
+                                <init>1.0</init>
+                            </x>
+                            <y>
+                                <init>1.0</init>
+                            </y>
+                        </scale>
+                        <rotate>
+                            <angle>
+                                <init>0.0</init>
+                            </angle>
+                        </rotate>
+                        <orientation clockwise="false"/>
+                        <file name="SensorButton.ogfx" path="objects"/>
+                        <crc value="1735630892"/>
+                        <inputParameters>
+                            <parameter control="false" name="label" oid="9d91aee6-83c2-4e86-bae2-f24472e02299" type="int^255">
+                                <init>[73,82,83,32,72,68,71,0]</init>
+                            </parameter>
+                            <parameter control="false" name="valid" oid="7c2ee4b0-ea5b-4c16-b748-f1aa319cecbd" type="bool">
+                                <expr>irs_hdg_valid</expr>
+                                <init>true</init>
+                            </parameter>
+                        </inputParameters>
+                        <outputParameters>
+                            <parameter name="pressed" oid="a616be2b-6674-4859-8b25-782ad9ed636a" type="bool">
+                                <expr>irs_hdg_pressed</expr>
+                            </parameter>
+                        </outputParameters>
+                    </properties>
+                    <children/>
+                </referenceContainer>
+                <referenceContainer oid="ab3cfeea-4c3b-44bf-b1ce-6d71b74902a8">
+                    <pathFromRoot value="27"/>
+                    <properties modular="false" name="sensor_fms">
+                        <visible>
+                            <init>true</init>
+                        </visible>
+                        <origin>
+                            <x>
+                                <init>110.0</init>
+                            </x>
+                            <y>
+                                <init>200.0</init>
+                            </y>
+                        </origin>
+                        <scale>
+                            <x>
+                                <init>1.0</init>
+                            </x>
+                            <y>
+                                <init>1.0</init>
+                            </y>
+                        </scale>
+                        <rotate>
+                            <angle>
+                                <init>0.0</init>
+                            </angle>
+                        </rotate>
+                        <orientation clockwise="false"/>
+                        <file name="SensorButton.ogfx" path="objects"/>
+                        <crc value="1735630892"/>
+                        <inputParameters>
+                            <parameter control="false" name="label" oid="9d91aee6-83c2-4e86-bae2-f24472e02299" type="int^255">
+                                <init>[70,77,83,0]</init>
+                            </parameter>
+                            <parameter control="false" name="valid" oid="7c2ee4b0-ea5b-4c16-b748-f1aa319cecbd" type="bool">
+                                <expr>fms_valid</expr>
+                                <init>true</init>
+                            </parameter>
+                        </inputParameters>
+                        <outputParameters>
+                            <parameter name="pressed" oid="a616be2b-6674-4859-8b25-782ad9ed636a" type="bool">
+                                <expr>fms_pressed</expr>
+                            </parameter>
+                        </outputParameters>
+                    </properties>
+                    <children/>
+                </referenceContainer>
+                <referenceContainer oid="459bfd33-804d-416d-a91f-1fb90fbbe286">
+                    <pathFromRoot value="28"/>
+                    <properties modular="false" name="sensor_gps">
+                        <visible>
+                            <init>true</init>
+                        </visible>
+                        <origin>
+                            <x>
+                                <init>-55.0</init>
+                            </x>
+                            <y>
+                                <init>75.0</init>
+                            </y>
+                        </origin>
+                        <scale>
+                            <x>
+                                <init>1.0</init>
+                            </x>
+                            <y>
+                                <init>1.0</init>
+                            </y>
+                        </scale>
+                        <rotate>
+                            <angle>
+                                <init>0.0</init>
+                            </angle>
+                        </rotate>
+                        <orientation clockwise="false"/>
+                        <file name="SensorButton.ogfx" path="objects"/>
+                        <crc value="1735630892"/>
+                        <inputParameters>
+                            <parameter control="false" name="label" oid="9d91aee6-83c2-4e86-bae2-f24472e02299" type="int^255">
+                                <init>[71,80,83,0]</init>
+                            </parameter>
+                            <parameter control="false" name="valid" oid="7c2ee4b0-ea5b-4c16-b748-f1aa319cecbd" type="bool">
+                                <expr>gps_valid</expr>
+                                <init>true</init>
+                            </parameter>
+                        </inputParameters>
+                        <outputParameters>
+                            <parameter name="pressed" oid="a616be2b-6674-4859-8b25-782ad9ed636a" type="bool">
+                                <expr>gps_pressed</expr>
+                            </parameter>
+                        </outputParameters>
+                    </properties>
+                    <children/>
+                </referenceContainer>
+                <referenceContainer oid="29be1f81-c390-4c99-afa6-fcccb1746152">
+                    <pathFromRoot value="29"/>
+                    <properties modular="false" name="sensor_ils">
+                        <visible>
+                            <init>true</init>
+                        </visible>
+                        <origin>
+                            <x>
+                                <init>55.0</init>
+                            </x>
+                            <y>
+                                <init>75.0</init>
+                            </y>
+                        </origin>
+                        <scale>
+                            <x>
+                                <init>1.0</init>
+                            </x>
+                            <y>
+                                <init>1.0</init>
+                            </y>
+                        </scale>
+                        <rotate>
+                            <angle>
+                                <init>0.0</init>
+                            </angle>
+                        </rotate>
+                        <orientation clockwise="false"/>
+                        <file name="SensorButton.ogfx" path="objects"/>
+                        <crc value="1735630892"/>
+                        <inputParameters>
+                            <parameter control="false" name="label" oid="9d91aee6-83c2-4e86-bae2-f24472e02299" type="int^255">
+                                <init>[73,76,83,0]</init>
+                            </parameter>
+                            <parameter control="false" name="valid" oid="7c2ee4b0-ea5b-4c16-b748-f1aa319cecbd" type="bool">
+                                <expr>ils_valid</expr>
+                                <init>true</init>
+                            </parameter>
+                        </inputParameters>
+                        <outputParameters>
+                            <parameter name="pressed" oid="a616be2b-6674-4859-8b25-782ad9ed636a" type="bool">
+                                <expr>ils_pressed</expr>
+                            </parameter>
+                        </outputParameters>
+                    </properties>
+                    <children/>
+                </referenceContainer>
+                <text oid="dd6135d5-aa22-41a4-b6e4-b0f219c2acb3">
+                    <pathFromRoot value="30"/>
+                    <properties name="memo_title">
+                        <visible>
+                            <init>true</init>
+                        </visible>
+                        <position>
+                            <x>
+                                <init>275.0</init>
+                            </x>
+                            <y>
+                                <init>265.0</init>
+                            </y>
+                        </position>
+                        <maxLength>
+                            <init>255</init>
+                        </maxLength>
+                        <textValue type="char">
+                            <init>[77, 69, 77, 79, 0]</init>
+                        </textValue>
+                        <haloing>
+                            <init>false</init>
+                        </haloing>
+                        <haloColor>
+                            <init>-1</init>
+                        </haloColor>
+                        <outlineColor>
+                            <init>41</init>
+                        </outlineColor>
+                        <lineWidth>
+                            <init>0</init>
+                        </lineWidth>
+                        <font>
+                            <init>2</init>
+                        </font>
+                        <horizAlign>
+                            <init>center</init>
+                        </horizAlign>
+                        <vertAlign>
+                            <init>middle</init>
+                        </vertAlign>
+                    </properties>
+                </text>
+                <rectangle oid="a5c6d072-7b83-4407-afee-533ddd3b95fa">
+                    <pathFromRoot value="31"/>
+                    <properties name="memo_title_ul">
+                        <visible>
+                            <init>true</init>
+                        </visible>
+                        <firstPoint>
+                            <x>
+                                <init>245.0</init>
+                            </x>
+                            <y>
+                                <init>253.0</init>
+                            </y>
+                        </firstPoint>
+                        <thirdPoint>
+                            <x>
+                                <init>305.0</init>
+                            </x>
+                            <y>
+                                <init>251.0</init>
+                            </y>
+                        </thirdPoint>
+                        <lineWidth>
+                            <init>0</init>
+                        </lineWidth>
+                        <lineStipple>
+                            <init>0</init>
+                        </lineStipple>
+                        <lineCap>
+                            <init>round</init>
+                        </lineCap>
+                        <haloing>
+                            <init>false</init>
+                        </haloing>
+                        <haloColor>
+                            <init>-1</init>
+                        </haloColor>
+                        <outlineColor>
+                            <init>-1</init>
+                        </outlineColor>
+                        <outlineOpacity>
+                            <init>255</init>
+                        </outlineOpacity>
+                        <fillColor>
+                            <init>41</init>
+                        </fillColor>
+                        <fillOpacity>
+                            <init>255</init>
+                        </fillOpacity>
+                        <polygonSmooth>
+                            <init>false</init>
+                        </polygonSmooth>
+                        <textureControl>
+                            <init>false</init>
+                        </textureControl>
+                        <texture horizAlign="center" horizPattern="1.0" vertAlign="middle" vertPattern="1.0">
+                            <textureId>
+                                <init>-1</init>
+                            </textureId>
+                        </texture>
+                        <gradient>
+                            <init>-1</init>
+                        </gradient>
+                        <modulate>
+                            <init>false</init>
+                        </modulate>
+                        <tessellate>
+                            <init>false</init>
+                        </tessellate>
+                    </properties>
+                </rectangle>
+                <rectangle oid="f5955af3-c8d8-4303-9e74-d0ee37b06d30">
+                    <pathFromRoot value="32"/>
+                    <properties name="memo_bg">
+                        <visible>
+                            <init>true</init>
+                        </visible>
+                        <firstPoint>
+                            <x>
+                                <init>185.0</init>
+                            </x>
+                            <y>
+                                <init>240.0</init>
+                            </y>
+                        </firstPoint>
+                        <thirdPoint>
+                            <x>
+                                <init>369.0</init>
+                            </x>
+                            <y>
+                                <init>-40.0</init>
+                            </y>
+                        </thirdPoint>
+                        <lineWidth>
+                            <init>0</init>
+                        </lineWidth>
+                        <lineStipple>
+                            <init>0</init>
+                        </lineStipple>
+                        <lineCap>
+                            <init>round</init>
+                        </lineCap>
+                        <haloing>
+                            <init>false</init>
+                        </haloing>
+                        <haloColor>
+                            <init>-1</init>
+                        </haloColor>
+                        <outlineColor>
+                            <init>24</init>
+                        </outlineColor>
+                        <outlineOpacity>
+                            <init>255</init>
+                        </outlineOpacity>
+                        <fillColor>
+                            <init>-1</init>
+                        </fillColor>
+                        <fillOpacity>
+                            <init>255</init>
+                        </fillOpacity>
+                        <polygonSmooth>
+                            <init>false</init>
+                        </polygonSmooth>
+                        <textureControl>
+                            <init>false</init>
+                        </textureControl>
+                        <texture horizAlign="center" horizPattern="1.0" vertAlign="middle" vertPattern="1.0">
+                            <textureId>
+                                <init>-1</init>
+                            </textureId>
+                        </texture>
+                        <gradient>
+                            <init>-1</init>
+                        </gradient>
+                        <modulate>
+                            <init>false</init>
+                        </modulate>
+                        <tessellate>
+                            <init>false</init>
+                        </tessellate>
+                    </properties>
+                </rectangle>
+                <referenceContainer oid="b1fc5c37-684a-4caf-834e-e79eaeec8750">
+                    <pathFromRoot value="33"/>
+                    <properties modular="false" name="memo_rev">
+                        <visible>
+                            <init>true</init>
+                        </visible>
+                        <origin>
+                            <x>
+                                <init>197.0</init>
+                            </x>
+                            <y>
+                                <init>215.0</init>
+                            </y>
+                        </origin>
+                        <scale>
+                            <x>
+                                <init>1.0</init>
+                            </x>
+                            <y>
+                                <init>1.0</init>
+                            </y>
+                        </scale>
+                        <rotate>
+                            <angle>
+                                <init>0.0</init>
+                            </angle>
+                        </rotate>
+                        <orientation clockwise="false"/>
+                        <file name="MemoLine.ogfx" path="objects"/>
+                        <crc value="1268643947"/>
+                        <inputParameters>
+                            <parameter control="false" name="text" oid="8c0bf132-a1ab-449e-a8e4-900e63e8ecfc" type="int^255">
+                                <init>[76,65,84,32,82,69,86,69,82,83,73,79,78,0]</init>
+                            </parameter>
+                            <parameter control="false" name="show" oid="94e3378a-b318-491e-8e89-fcc32ecaee16" type="bool">
+                                <expr>mode_failed</expr>
+                                <init>false</init>
+                            </parameter>
+                        </inputParameters>
+                    </properties>
+                    <children/>
+                </referenceContainer>
+                <referenceContainer oid="0f75ed10-7cfb-4bdf-9f28-e29778883a0b">
+                    <pathFromRoot value="34"/>
+                    <properties modular="false" name="memo_hdg">
+                        <visible>
+                            <init>true</init>
+                        </visible>
+                        <origin>
+                            <x>
+                                <init>197.0</init>
+                            </x>
+                            <y>
+                                <init>175.0</init>
+                            </y>
+                        </origin>
+                        <scale>
+                            <x>
+                                <init>1.0</init>
+                            </x>
+                            <y>
+                                <init>1.0</init>
+                            </y>
+                        </scale>
+                        <rotate>
+                            <angle>
+                                <init>0.0</init>
+                            </angle>
+                        </rotate>
+                        <orientation clockwise="false"/>
+                        <file name="MemoLine.ogfx" path="objects"/>
+                        <crc value="1268643947"/>
+                        <inputParameters>
+                            <parameter control="false" name="text" oid="8c0bf132-a1ab-449e-a8e4-900e63e8ecfc" type="int^255">
+                                <init>[72,68,71,32,73,78,79,80,0]</init>
+                            </parameter>
+                            <parameter control="false" name="show" oid="94e3378a-b318-491e-8e89-fcc32ecaee16" type="bool">
+                                <expr>not hdg_available</expr>
+                                <init>false</init>
+                            </parameter>
+                        </inputParameters>
+                    </properties>
+                    <children/>
+                </referenceContainer>
+                <referenceContainer oid="4dc8d6e4-f2fd-402e-b8b2-fe5ba4292c2e">
+                    <pathFromRoot value="35"/>
+                    <properties modular="false" name="memo_trk">
+                        <visible>
+                            <init>true</init>
+                        </visible>
+                        <origin>
+                            <x>
+                                <init>197.0</init>
+                            </x>
+                            <y>
+                                <init>140.0</init>
+                            </y>
+                        </origin>
+                        <scale>
+                            <x>
+                                <init>1.0</init>
+                            </x>
+                            <y>
+                                <init>1.0</init>
+                            </y>
+                        </scale>
+                        <rotate>
+                            <angle>
+                                <init>0.0</init>
+                            </angle>
+                        </rotate>
+                        <orientation clockwise="false"/>
+                        <file name="MemoLine.ogfx" path="objects"/>
+                        <crc value="1268643947"/>
+                        <inputParameters>
+                            <parameter control="false" name="text" oid="8c0bf132-a1ab-449e-a8e4-900e63e8ecfc" type="int^255">
+                                <init>[84,82,75,32,73,78,79,80,0]</init>
+                            </parameter>
+                            <parameter control="false" name="show" oid="94e3378a-b318-491e-8e89-fcc32ecaee16" type="bool">
+                                <expr>not trk_available</expr>
+                                <init>false</init>
+                            </parameter>
+                        </inputParameters>
+                    </properties>
+                    <children/>
+                </referenceContainer>
+                <referenceContainer oid="de387c52-4b9e-421e-b7da-144590c9054d">
+                    <pathFromRoot value="36"/>
+                    <properties modular="false" name="memo_nav">
+                        <visible>
+                            <init>true</init>
+                        </visible>
+                        <origin>
+                            <x>
+                                <init>197.0</init>
+                            </x>
+                            <y>
+                                <init>105.0</init>
+                            </y>
+                        </origin>
+                        <scale>
+                            <x>
+                                <init>1.0</init>
+                            </x>
+                            <y>
+                                <init>1.0</init>
+                            </y>
+                        </scale>
+                        <rotate>
+                            <angle>
+                                <init>0.0</init>
+                            </angle>
+                        </rotate>
+                        <orientation clockwise="false"/>
+                        <file name="MemoLine.ogfx" path="objects"/>
+                        <crc value="1268643947"/>
+                        <inputParameters>
+                            <parameter control="false" name="text" oid="8c0bf132-a1ab-449e-a8e4-900e63e8ecfc" type="int^255">
+                                <init>[78,65,86,32,73,78,79,80,0]</init>
+                            </parameter>
+                            <parameter control="false" name="show" oid="94e3378a-b318-491e-8e89-fcc32ecaee16" type="bool">
+                                <expr>not nav_available</expr>
+                                <init>false</init>
+                            </parameter>
+                        </inputParameters>
+                    </properties>
+                    <children/>
+                </referenceContainer>
+                <referenceContainer oid="fa3a147b-1f15-4f48-b135-76d2adf3f3cc">
+                    <pathFromRoot value="37"/>
+                    <properties modular="false" name="memo_loc">
+                        <visible>
+                            <init>true</init>
+                        </visible>
+                        <origin>
+                            <x>
+                                <init>197.0</init>
+                            </x>
+                            <y>
+                                <init>70.0</init>
+                            </y>
+                        </origin>
+                        <scale>
+                            <x>
+                                <init>1.0</init>
+                            </x>
+                            <y>
+                                <init>1.0</init>
+                            </y>
+                        </scale>
+                        <rotate>
+                            <angle>
+                                <init>0.0</init>
+                            </angle>
+                        </rotate>
+                        <orientation clockwise="false"/>
+                        <file name="MemoLine.ogfx" path="objects"/>
+                        <crc value="1268643947"/>
+                        <inputParameters>
+                            <parameter control="false" name="text" oid="8c0bf132-a1ab-449e-a8e4-900e63e8ecfc" type="int^255">
+                                <init>[76,79,67,32,73,78,79,80,0]</init>
+                            </parameter>
+                            <parameter control="false" name="show" oid="94e3378a-b318-491e-8e89-fcc32ecaee16" type="bool">
+                                <expr>not loc_available</expr>
+                                <init>false</init>
+                            </parameter>
+                        </inputParameters>
+                    </properties>
+                    <children/>
+                </referenceContainer>
+                <referenceContainer oid="ec6dbba4-a04f-45e6-a40a-b7252d739db2">
+                    <pathFromRoot value="38"/>
+                    <properties modular="false" name="memo_app_nav">
+                        <visible>
+                            <init>true</init>
+                        </visible>
+                        <origin>
+                            <x>
+                                <init>197.0</init>
+                            </x>
+                            <y>
+                                <init>35.0</init>
+                            </y>
+                        </origin>
+                        <scale>
+                            <x>
+                                <init>1.0</init>
+                            </x>
+                            <y>
+                                <init>1.0</init>
+                            </y>
+                        </scale>
+                        <rotate>
+                            <angle>
+                                <init>0.0</init>
+                            </angle>
+                        </rotate>
+                        <orientation clockwise="false"/>
+                        <file name="MemoLine.ogfx" path="objects"/>
+                        <crc value="1268643947"/>
+                        <inputParameters>
+                            <parameter control="false" name="text" oid="8c0bf132-a1ab-449e-a8e4-900e63e8ecfc" type="int^255">
+                                <init>[65,80,80,32,78,65,86,32,73,78,79,80,0]</init>
+                            </parameter>
+                            <parameter control="false" name="show" oid="94e3378a-b318-491e-8e89-fcc32ecaee16" type="bool">
+                                <expr>not app_nav_available</expr>
+                                <init>false</init>
+                            </parameter>
+                        </inputParameters>
+                    </properties>
+                    <children/>
+                </referenceContainer>
+                <rectangle oid="11f51e67-ea29-4358-8b90-cd595d3f51dc">
+                    <pathFromRoot value="39"/>
+                    <properties name="fcu_bg">
+                        <visible>
+                            <init>true</init>
+                        </visible>
+                        <firstPoint>
+                            <x>
+                                <init>-374.0</init>
+                            </x>
+                            <y>
+                                <init>-80.0</init>
+                            </y>
+                        </firstPoint>
+                        <thirdPoint>
+                            <x>
+                                <init>374.0</init>
+                            </x>
+                            <y>
+                                <init>-374.0</init>
+                            </y>
+                        </thirdPoint>
+                        <lineWidth>
+                            <init>0</init>
+                        </lineWidth>
+                        <lineStipple>
+                            <init>0</init>
+                        </lineStipple>
+                        <lineCap>
+                            <init>round</init>
+                        </lineCap>
+                        <haloing>
+                            <init>false</init>
+                        </haloing>
+                        <haloColor>
+                            <init>-1</init>
+                        </haloColor>
+                        <outlineColor>
+                            <init>24</init>
+                        </outlineColor>
+                        <outlineOpacity>
+                            <init>255</init>
+                        </outlineOpacity>
+                        <fillColor>
+                            <init>20</init>
+                        </fillColor>
+                        <fillOpacity>
+                            <init>255</init>
+                        </fillOpacity>
+                        <polygonSmooth>
+                            <init>false</init>
+                        </polygonSmooth>
+                        <textureControl>
+                            <init>false</init>
+                        </textureControl>
+                        <texture horizAlign="center" horizPattern="1.0" vertAlign="middle" vertPattern="1.0">
+                            <textureId>
+                                <init>-1</init>
+                            </textureId>
+                        </texture>
+                        <gradient>
+                            <init>-1</init>
+                        </gradient>
+                        <modulate>
+                            <init>false</init>
+                        </modulate>
+                        <tessellate>
+                            <init>false</init>
+                        </tessellate>
+                    </properties>
+                </rectangle>
+                <text oid="b76bb968-c112-4d40-8c33-20ccc24bb765">
+                    <pathFromRoot value="40"/>
+                    <properties name="fcu_title">
+                        <visible>
+                            <init>true</init>
+                        </visible>
+                        <position>
+                            <x>
+                                <init>0.0</init>
+                            </x>
+                            <y>
+                                <init>-102.0</init>
+                            </y>
+                        </position>
+                        <maxLength>
+                            <init>255</init>
+                        </maxLength>
+                        <textValue type="char">
+                            <init>[70, 67, 85, 32, 32, 45, 32, 32, 76, 65, 84, 69, 82, 65, 76, 0]</init>
+                        </textValue>
+                        <haloing>
+                            <init>false</init>
+                        </haloing>
+                        <haloColor>
+                            <init>-1</init>
+                        </haloColor>
+                        <outlineColor>
+                            <init>41</init>
+                        </outlineColor>
+                        <lineWidth>
+                            <init>0</init>
+                        </lineWidth>
+                        <font>
+                            <init>2</init>
+                        </font>
+                        <horizAlign>
+                            <init>center</init>
+                        </horizAlign>
+                        <vertAlign>
+                            <init>middle</init>
+                        </vertAlign>
+                    </properties>
+                </text>
+                <text oid="310a5f68-03c5-4894-a0ff-f44f1bfcaa93">
+                    <pathFromRoot value="41"/>
+                    <properties name="win_lbl_hdg">
+                        <visible>
+                            <init>true</init>
+                            <expr>not trk_ref</expr>
+                        </visible>
+                        <position>
+                            <x>
+                                <init>-305.0</init>
+                            </x>
+                            <y>
+                                <init>-135.0</init>
+                            </y>
+                        </position>
+                        <maxLength>
+                            <init>255</init>
+                        </maxLength>
+                        <textValue type="char">
+                            <init>[72, 68, 71, 0]</init>
+                        </textValue>
+                        <haloing>
+                            <init>false</init>
+                        </haloing>
+                        <haloColor>
+                            <init>-1</init>
+                        </haloColor>
+                        <outlineColor>
+                            <init>41</init>
+                        </outlineColor>
+                        <lineWidth>
+                            <init>0</init>
+                        </lineWidth>
+                        <font>
+                            <init>2</init>
+                        </font>
+                        <horizAlign>
+                            <init>center</init>
+                        </horizAlign>
+                        <vertAlign>
+                            <init>middle</init>
+                        </vertAlign>
+                    </properties>
+                </text>
+                <text oid="e9fc6e37-1934-4e1d-821f-5f6c4e069154">
+                    <pathFromRoot value="42"/>
+                    <properties name="win_lbl_trk">
+                        <visible>
+                            <init>false</init>
+                            <expr>trk_ref</expr>
+                        </visible>
+                        <position>
+                            <x>
+                                <init>-305.0</init>
+                            </x>
+                            <y>
+                                <init>-135.0</init>
+                            </y>
+                        </position>
+                        <maxLength>
+                            <init>255</init>
+                        </maxLength>
+                        <textValue type="char">
+                            <init>[84, 82, 75, 0]</init>
+                        </textValue>
+                        <haloing>
+                            <init>false</init>
+                        </haloing>
+                        <haloColor>
+                            <init>-1</init>
+                        </haloColor>
+                        <outlineColor>
+                            <init>41</init>
+                        </outlineColor>
+                        <lineWidth>
+                            <init>0</init>
+                        </lineWidth>
+                        <font>
+                            <init>2</init>
+                        </font>
+                        <horizAlign>
+                            <init>center</init>
+                        </horizAlign>
+                        <vertAlign>
+                            <init>middle</init>
+                        </vertAlign>
+                    </properties>
+                </text>
+                <rectangle oid="2da75658-c652-4f40-b628-1c4f61a5b607">
+                    <pathFromRoot value="43"/>
+                    <properties name="win_bg">
+                        <visible>
+                            <init>true</init>
+                        </visible>
+                        <firstPoint>
+                            <x>
+                                <init>-350.0</init>
+                            </x>
+                            <y>
+                                <init>-150.0</init>
+                            </y>
+                        </firstPoint>
+                        <thirdPoint>
+                            <x>
+                                <init>-200.0</init>
+                            </x>
+                            <y>
+                                <init>-195.0</init>
+                            </y>
+                        </thirdPoint>
+                        <lineWidth>
+                            <init>0</init>
+                        </lineWidth>
+                        <lineStipple>
+                            <init>0</init>
+                        </lineStipple>
+                        <lineCap>
+                            <init>round</init>
+                        </lineCap>
+                        <haloing>
+                            <init>false</init>
+                        </haloing>
+                        <haloColor>
+                            <init>-1</init>
+                        </haloColor>
+                        <outlineColor>
+                            <init>24</init>
+                        </outlineColor>
+                        <outlineOpacity>
+                            <init>255</init>
+                        </outlineOpacity>
+                        <fillColor>
+                            <init>1</init>
+                        </fillColor>
+                        <fillOpacity>
+                            <init>255</init>
+                        </fillOpacity>
+                        <polygonSmooth>
+                            <init>false</init>
+                        </polygonSmooth>
+                        <textureControl>
+                            <init>false</init>
+                        </textureControl>
+                        <texture horizAlign="center" horizPattern="1.0" vertAlign="middle" vertPattern="1.0">
+                            <textureId>
+                                <init>-1</init>
+                            </textureId>
+                        </texture>
+                        <gradient>
+                            <init>-1</init>
+                        </gradient>
+                        <modulate>
+                            <init>false</init>
+                        </modulate>
+                        <tessellate>
+                            <init>false</init>
+                        </tessellate>
+                    </properties>
+                </rectangle>
+                <text oid="6577b2f0-904e-46f5-a360-ad7a16af8d6b">
+                    <pathFromRoot value="44"/>
+                    <properties name="win_val">
+                        <visible>
+                            <init>true</init>
+                            <expr>not (nav_active or app_nav_active)</expr>
+                        </visible>
+                        <position>
+                            <x>
+                                <init>-275.0</init>
+                            </x>
+                            <y>
+                                <init>-172.0</init>
+                            </y>
+                        </position>
+                        <maxLength>
+                            <init>255</init>
+                        </maxLength>
+                        <textValue type="int">
+                            <init>[48, 48, 48, 0]</init>
+                            <expr>sel_value</expr>
+                        </textValue>
+                        <haloing>
+                            <init>false</init>
+                        </haloing>
+                        <haloColor>
+                            <init>-1</init>
+                        </haloColor>
+                        <outlineColor>
+                            <init>31</init>
+                        </outlineColor>
+                        <lineWidth>
+                            <init>0</init>
+                        </lineWidth>
+                        <font>
+                            <init>3</init>
+                        </font>
+                        <horizAlign>
+                            <init>center</init>
+                        </horizAlign>
+                        <vertAlign>
+                            <init>middle</init>
+                        </vertAlign>
+                    </properties>
+                </text>
+                <text oid="a50ac443-cf8c-4aa5-b6fb-ae57577b8632">
+                    <pathFromRoot value="45"/>
+                    <properties name="win_dashes">
+                        <visible>
+                            <init>false</init>
+                            <expr>nav_active or app_nav_active</expr>
+                        </visible>
+                        <position>
+                            <x>
+                                <init>-285.0</init>
+                            </x>
+                            <y>
+                                <init>-172.0</init>
+                            </y>
+                        </position>
+                        <maxLength>
+                            <init>255</init>
+                        </maxLength>
+                        <textValue type="char">
+                            <init>[45, 32, 45, 32, 45, 0]</init>
+                        </textValue>
+                        <haloing>
+                            <init>false</init>
+                        </haloing>
+                        <haloColor>
+                            <init>-1</init>
+                        </haloColor>
+                        <outlineColor>
+                            <init>31</init>
+                        </outlineColor>
+                        <lineWidth>
+                            <init>0</init>
+                        </lineWidth>
+                        <font>
+                            <init>3</init>
+                        </font>
+                        <horizAlign>
+                            <init>center</init>
+                        </horizAlign>
+                        <vertAlign>
+                            <init>middle</init>
+                        </vertAlign>
+                    </properties>
+                </text>
+                <circle oid="898b6c5a-8e95-447c-b100-bbbc7f927f4e">
+                    <pathFromRoot value="46"/>
+                    <properties name="win_dot">
+                        <visible>
+                            <init>false</init>
+                            <expr>nav_active or app_nav_active</expr>
+                        </visible>
+                        <center>
+                            <x>
+                                <init>-225.0</init>
+                            </x>
+                            <y>
+                                <init>-172.0</init>
+                            </y>
+                        </center>
+                        <radius>
+                            <init>7.0</init>
+                        </radius>
+                        <lineWidth>
+                            <init>0</init>
+                        </lineWidth>
+                        <lineStipple>
+                            <init>0</init>
+                        </lineStipple>
+                        <lineCap>
+                            <init>round</init>
+                        </lineCap>
+                        <haloing>
+                            <init>false</init>
+                        </haloing>
+                        <haloColor>
+                            <init>-1</init>
+                        </haloColor>
+                        <outlineColor>
+                            <init>-1</init>
+                        </outlineColor>
+                        <outlineOpacity>
+                            <init>255</init>
+                        </outlineOpacity>
+                        <fillColor>
+                            <init>31</init>
+                        </fillColor>
+                        <fillOpacity>
+                            <init>255</init>
+                        </fillOpacity>
+                        <polygonSmooth>
+                            <init>false</init>
+                        </polygonSmooth>
+                        <texture horizAlign="center" horizPattern="1.0" vertAlign="middle" vertPattern="1.0">
+                            <textureId>
+                                <init>-1</init>
+                            </textureId>
+                        </texture>
+                        <gradient>
+                            <init>-1</init>
+                        </gradient>
+                        <modulate>
+                            <init>false</init>
+                        </modulate>
+                    </properties>
+                </circle>
+                <referenceContainer oid="f59d3ce8-0677-4088-86cd-1e59109c90e8">
+                    <pathFromRoot value="47"/>
+                    <properties modular="false" name="btn_pull">
+                        <visible>
+                            <init>true</init>
+                        </visible>
+                        <origin>
+                            <x>
+                                <init>-310.0</init>
+                            </x>
+                            <y>
+                                <init>-250.0</init>
+                            </y>
+                        </origin>
+                        <scale>
+                            <x>
+                                <init>1.0</init>
+                            </x>
+                            <y>
+                                <init>1.0</init>
+                            </y>
+                        </scale>
+                        <rotate>
+                            <angle>
+                                <init>0.0</init>
+                            </angle>
+                        </rotate>
+                        <orientation clockwise="false"/>
+                        <file name="FcuButtonSmall.ogfx" path="objects"/>
+                        <crc value="996115790"/>
+                        <inputParameters>
+                            <parameter control="false" name="label" oid="7a734f2e-cfdc-4c20-a62b-834dd55a0c1d" type="int^255">
+                                <init>[80,85,76,76,0]</init>
+                            </parameter>
+                        </inputParameters>
+                        <outputParameters>
+                            <parameter name="pressed" oid="7e03b8c6-435d-4bbc-a3cc-a97e6f366f8b" type="bool">
+                                <expr>pull_pressed</expr>
+                            </parameter>
+                        </outputParameters>
+                    </properties>
+                    <children/>
+                </referenceContainer>
+                <referenceContainer oid="0c0e0b0a-cb71-43b3-b90a-71207baa9e8a">
+                    <pathFromRoot value="48"/>
+                    <properties modular="false" name="btn_push">
+                        <visible>
+                            <init>true</init>
+                        </visible>
+                        <origin>
+                            <x>
+                                <init>-225.0</init>
+                            </x>
+                            <y>
+                                <init>-250.0</init>
+                            </y>
+                        </origin>
+                        <scale>
+                            <x>
+                                <init>1.0</init>
+                            </x>
+                            <y>
+                                <init>1.0</init>
+                            </y>
+                        </scale>
+                        <rotate>
+                            <angle>
+                                <init>0.0</init>
+                            </angle>
+                        </rotate>
+                        <orientation clockwise="false"/>
+                        <file name="FcuButtonSmall.ogfx" path="objects"/>
+                        <crc value="996115790"/>
+                        <inputParameters>
+                            <parameter control="false" name="label" oid="7a734f2e-cfdc-4c20-a62b-834dd55a0c1d" type="int^255">
+                                <init>[80,85,83,72,0]</init>
+                            </parameter>
+                        </inputParameters>
+                        <outputParameters>
+                            <parameter name="pressed" oid="7e03b8c6-435d-4bbc-a3cc-a97e6f366f8b" type="bool">
+                                <expr>push_pressed</expr>
+                            </parameter>
+                        </outputParameters>
+                    </properties>
+                    <children/>
+                </referenceContainer>
+                <referenceContainer oid="c6339937-d2c1-4d7a-9b12-f99d355ef580">
+                    <pathFromRoot value="49"/>
+                    <properties modular="false" name="btn_dec10">
+                        <visible>
+                            <init>true</init>
+                        </visible>
+                        <origin>
+                            <x>
+                                <init>-335.0</init>
+                            </x>
+                            <y>
+                                <init>-310.0</init>
+                            </y>
+                        </origin>
+                        <scale>
+                            <x>
+                                <init>1.0</init>
+                            </x>
+                            <y>
+                                <init>1.0</init>
+                            </y>
+                        </scale>
+                        <rotate>
+                            <angle>
+                                <init>0.0</init>
+                            </angle>
+                        </rotate>
+                        <orientation clockwise="false"/>
+                        <file name="KnobButton.ogfx" path="objects"/>
+                        <crc value="96204370"/>
+                        <inputParameters>
+                            <parameter control="false" name="label" oid="efd2fbd9-65d7-4007-93f1-ed268cbe9139" type="int^255">
+                                <init>[60,60,0]</init>
+                            </parameter>
+                        </inputParameters>
+                        <outputParameters>
+                            <parameter name="pressed" oid="89b4e710-ef60-4e05-919a-4c35858f764c" type="bool">
+                                <expr>dec10_pressed</expr>
+                            </parameter>
+                        </outputParameters>
+                    </properties>
+                    <children/>
+                </referenceContainer>
+                <referenceContainer oid="d33c042b-6be1-4da1-9dbf-dc1e97f237e3">
+                    <pathFromRoot value="50"/>
+                    <properties modular="false" name="btn_dec1">
+                        <visible>
+                            <init>true</init>
+                        </visible>
+                        <origin>
+                            <x>
+                                <init>-295.0</init>
+                            </x>
+                            <y>
+                                <init>-310.0</init>
+                            </y>
+                        </origin>
+                        <scale>
+                            <x>
+                                <init>1.0</init>
+                            </x>
+                            <y>
+                                <init>1.0</init>
+                            </y>
+                        </scale>
+                        <rotate>
+                            <angle>
+                                <init>0.0</init>
+                            </angle>
+                        </rotate>
+                        <orientation clockwise="false"/>
+                        <file name="KnobButton.ogfx" path="objects"/>
+                        <crc value="96204370"/>
+                        <inputParameters>
+                            <parameter control="false" name="label" oid="efd2fbd9-65d7-4007-93f1-ed268cbe9139" type="int^255">
+                                <init>[60,0]</init>
+                            </parameter>
+                        </inputParameters>
+                        <outputParameters>
+                            <parameter name="pressed" oid="89b4e710-ef60-4e05-919a-4c35858f764c" type="bool">
+                                <expr>dec1_pressed</expr>
+                            </parameter>
+                        </outputParameters>
+                    </properties>
+                    <children/>
+                </referenceContainer>
+                <referenceContainer oid="6dd5dba1-2efe-4cb7-b6e3-c6e6c9fe0da4">
+                    <pathFromRoot value="51"/>
+                    <properties modular="false" name="btn_inc1">
+                        <visible>
+                            <init>true</init>
+                        </visible>
+                        <origin>
+                            <x>
+                                <init>-255.0</init>
+                            </x>
+                            <y>
+                                <init>-310.0</init>
+                            </y>
+                        </origin>
+                        <scale>
+                            <x>
+                                <init>1.0</init>
+                            </x>
+                            <y>
+                                <init>1.0</init>
+                            </y>
+                        </scale>
+                        <rotate>
+                            <angle>
+                                <init>0.0</init>
+                            </angle>
+                        </rotate>
+                        <orientation clockwise="false"/>
+                        <file name="KnobButton.ogfx" path="objects"/>
+                        <crc value="96204370"/>
+                        <inputParameters>
+                            <parameter control="false" name="label" oid="efd2fbd9-65d7-4007-93f1-ed268cbe9139" type="int^255">
+                                <init>[62,0]</init>
+                            </parameter>
+                        </inputParameters>
+                        <outputParameters>
+                            <parameter name="pressed" oid="89b4e710-ef60-4e05-919a-4c35858f764c" type="bool">
+                                <expr>inc1_pressed</expr>
+                            </parameter>
+                        </outputParameters>
+                    </properties>
+                    <children/>
+                </referenceContainer>
+                <referenceContainer oid="0fb7133b-edfc-44cc-ae46-ce5fa18c9e22">
+                    <pathFromRoot value="52"/>
+                    <properties modular="false" name="btn_inc10">
+                        <visible>
+                            <init>true</init>
+                        </visible>
+                        <origin>
+                            <x>
+                                <init>-215.0</init>
+                            </x>
+                            <y>
+                                <init>-310.0</init>
+                            </y>
+                        </origin>
+                        <scale>
+                            <x>
+                                <init>1.0</init>
+                            </x>
+                            <y>
+                                <init>1.0</init>
+                            </y>
+                        </scale>
+                        <rotate>
+                            <angle>
+                                <init>0.0</init>
+                            </angle>
+                        </rotate>
+                        <orientation clockwise="false"/>
+                        <file name="KnobButton.ogfx" path="objects"/>
+                        <crc value="96204370"/>
+                        <inputParameters>
+                            <parameter control="false" name="label" oid="efd2fbd9-65d7-4007-93f1-ed268cbe9139" type="int^255">
+                                <init>[62,62,0]</init>
+                            </parameter>
+                        </inputParameters>
+                        <outputParameters>
+                            <parameter name="pressed" oid="89b4e710-ef60-4e05-919a-4c35858f764c" type="bool">
+                                <expr>inc10_pressed</expr>
+                            </parameter>
+                        </outputParameters>
+                    </properties>
+                    <children/>
+                </referenceContainer>
+                <text oid="ff95a491-4924-45b1-a212-027e42ad3cfb">
+                    <pathFromRoot value="53"/>
+                    <properties name="knob_hint">
+                        <visible>
+                            <init>true</init>
+                        </visible>
+                        <position>
+                            <x>
+                                <init>-275.0</init>
+                            </x>
+                            <y>
+                                <init>-343.0</init>
+                            </y>
+                        </position>
+                        <maxLength>
+                            <init>255</init>
+                        </maxLength>
+                        <textValue type="char">
+                            <init>[75, 78, 79, 66, 32, 84, 85, 82, 78, 0]</init>
+                        </textValue>
+                        <haloing>
+                            <init>false</init>
+                        </haloing>
+                        <haloColor>
+                            <init>-1</init>
+                        </haloColor>
+                        <outlineColor>
+                            <init>24</init>
+                        </outlineColor>
+                        <lineWidth>
+                            <init>0</init>
+                        </lineWidth>
+                        <font>
+                            <init>0</init>
+                        </font>
+                        <horizAlign>
+                            <init>center</init>
+                        </horizAlign>
+                        <vertAlign>
+                            <init>middle</init>
+                        </vertAlign>
+                    </properties>
+                </text>
+                <referenceContainer oid="a6f377c8-dd34-4e8a-9338-a85dda566c0c">
+                    <pathFromRoot value="54"/>
+                    <properties modular="false" name="btn_ref">
+                        <visible>
+                            <init>true</init>
+                        </visible>
+                        <origin>
+                            <x>
+                                <init>-95.0</init>
+                            </x>
+                            <y>
+                                <init>-190.0</init>
+                            </y>
+                        </origin>
+                        <scale>
+                            <x>
+                                <init>1.0</init>
+                            </x>
+                            <y>
+                                <init>1.0</init>
+                            </y>
+                        </scale>
+                        <rotate>
+                            <angle>
+                                <init>0.0</init>
+                            </angle>
+                        </rotate>
+                        <orientation clockwise="false"/>
+                        <file name="FcuButtonWide.ogfx" path="objects"/>
+                        <crc value="2015035181"/>
+                        <inputParameters>
+                            <parameter control="false" name="label" oid="83dab320-8ddb-40d9-89fc-25aa9e9f5e6a" type="int^255">
+                                <init>[72,68,71,32,86,47,83,0]</init>
+                            </parameter>
+                        </inputParameters>
+                        <outputParameters>
+                            <parameter name="pressed" oid="c94ecad5-6c67-4866-872e-489035d739a3" type="bool">
+                                <expr>ref_pressed</expr>
+                            </parameter>
+                        </outputParameters>
+                    </properties>
+                    <children/>
+                </referenceContainer>
+                <text oid="b8aa5cf5-99c0-4e6a-bdd7-b440e39fd520">
+                    <pathFromRoot value="55"/>
+                    <properties name="ref_alt">
+                        <visible>
+                            <init>true</init>
+                        </visible>
+                        <position>
+                            <x>
+                                <init>-95.0</init>
+                            </x>
+                            <y>
+                                <init>-255.0</init>
+                            </y>
+                        </position>
+                        <maxLength>
+                            <init>255</init>
+                        </maxLength>
+                        <textValue type="char">
+                            <init>[84, 82, 75, 32, 70, 80, 65, 0]</init>
+                        </textValue>
+                        <haloing>
+                            <init>false</init>
+                        </haloing>
+                        <haloColor>
+                            <init>-1</init>
+                        </haloColor>
+                        <outlineColor>
+                            <init>41</init>
+                        </outlineColor>
+                        <lineWidth>
+                            <init>0</init>
+                        </lineWidth>
+                        <font>
+                            <init>2</init>
+                        </font>
+                        <horizAlign>
+                            <init>center</init>
+                        </horizAlign>
+                        <vertAlign>
+                            <init>middle</init>
+                        </vertAlign>
+                    </properties>
+                </text>
+                <text oid="638dfb99-9759-4e4d-8cd0-f00b54ba94ed">
+                    <pathFromRoot value="56"/>
+                    <properties name="ref_state_hdg">
+                        <visible>
+                            <init>true</init>
+                            <expr>not trk_ref</expr>
+                        </visible>
+                        <position>
+                            <x>
+                                <init>-95.0</init>
+                            </x>
+                            <y>
+                                <init>-290.0</init>
+                            </y>
+                        </position>
+                        <maxLength>
+                            <init>255</init>
+                        </maxLength>
+                        <textValue type="char">
+                            <init>[72, 68, 71, 0]</init>
+                        </textValue>
+                        <haloing>
+                            <init>false</init>
+                        </haloing>
+                        <haloColor>
+                            <init>-1</init>
+                        </haloColor>
+                        <outlineColor>
+                            <init>16</init>
+                        </outlineColor>
+                        <lineWidth>
+                            <init>0</init>
+                        </lineWidth>
+                        <font>
+                            <init>2</init>
+                        </font>
+                        <horizAlign>
+                            <init>center</init>
+                        </horizAlign>
+                        <vertAlign>
+                            <init>middle</init>
+                        </vertAlign>
+                    </properties>
+                </text>
+                <text oid="74dad1f8-220d-4463-ab2e-ca81fc5a9e1e">
+                    <pathFromRoot value="57"/>
+                    <properties name="ref_state_trk">
+                        <visible>
+                            <init>false</init>
+                            <expr>trk_ref</expr>
+                        </visible>
+                        <position>
+                            <x>
+                                <init>-95.0</init>
+                            </x>
+                            <y>
+                                <init>-290.0</init>
+                            </y>
+                        </position>
+                        <maxLength>
+                            <init>255</init>
+                        </maxLength>
+                        <textValue type="char">
+                            <init>[84, 82, 75, 0]</init>
+                        </textValue>
+                        <haloing>
+                            <init>false</init>
+                        </haloing>
+                        <haloColor>
+                            <init>-1</init>
+                        </haloColor>
+                        <outlineColor>
+                            <init>16</init>
+                        </outlineColor>
+                        <lineWidth>
+                            <init>0</init>
+                        </lineWidth>
+                        <font>
+                            <init>2</init>
+                        </font>
+                        <horizAlign>
+                            <init>center</init>
+                        </horizAlign>
+                        <vertAlign>
+                            <init>middle</init>
+                        </vertAlign>
+                    </properties>
+                </text>
+                <referenceContainer oid="3229ae94-9771-4425-afe1-736028d58056">
+                    <pathFromRoot value="58"/>
+                    <properties modular="false" name="btn_loc">
+                        <visible>
+                            <init>true</init>
+                        </visible>
+                        <origin>
+                            <x>
+                                <init>35.0</init>
+                            </x>
+                            <y>
+                                <init>-190.0</init>
+                            </y>
+                        </origin>
+                        <scale>
+                            <x>
+                                <init>1.0</init>
+                            </x>
+                            <y>
+                                <init>1.0</init>
+                            </y>
+                        </scale>
+                        <rotate>
+                            <angle>
+                                <init>0.0</init>
+                            </angle>
+                        </rotate>
+                        <orientation clockwise="false"/>
+                        <file name="FcuButton.ogfx" path="objects"/>
+                        <crc value="4267760426"/>
+                        <inputParameters>
+                            <parameter control="false" name="label" oid="1bfe3f66-4094-4f84-9427-1fa965fb808b" type="int^255">
+                                <init>[76,79,67,0]</init>
+                            </parameter>
+                            <parameter control="false" name="active" oid="64e5fec1-051e-4d3a-ae1b-c43509219457" type="bool">
+                                <expr>loc_active</expr>
+                                <init>false</init>
+                            </parameter>
+                        </inputParameters>
+                        <outputParameters>
+                            <parameter name="pressed" oid="babdff44-630c-459f-8844-b1bc3bbf632e" type="bool">
+                                <expr>loc_pressed</expr>
+                            </parameter>
+                        </outputParameters>
+                    </properties>
+                    <children/>
+                </referenceContainer>
+                <referenceContainer oid="e81f577a-b409-47b3-bc98-5783b33dce13">
+                    <pathFromRoot value="59"/>
+                    <properties modular="false" name="btn_ap1">
+                        <visible>
+                            <init>true</init>
+                        </visible>
+                        <origin>
+                            <x>
+                                <init>165.0</init>
+                            </x>
+                            <y>
+                                <init>-190.0</init>
+                            </y>
+                        </origin>
+                        <scale>
+                            <x>
+                                <init>1.0</init>
+                            </x>
+                            <y>
+                                <init>1.0</init>
+                            </y>
+                        </scale>
+                        <rotate>
+                            <angle>
+                                <init>0.0</init>
+                            </angle>
+                        </rotate>
+                        <orientation clockwise="false"/>
+                        <file name="FcuButton.ogfx" path="objects"/>
+                        <crc value="4267760426"/>
+                        <inputParameters>
+                            <parameter control="false" name="label" oid="1bfe3f66-4094-4f84-9427-1fa965fb808b" type="int^255">
+                                <init>[65,80,49,0]</init>
+                            </parameter>
+                            <parameter control="false" name="active" oid="64e5fec1-051e-4d3a-ae1b-c43509219457" type="bool">
+                                <expr>ap_engaged</expr>
+                                <init>false</init>
+                            </parameter>
+                        </inputParameters>
+                        <outputParameters>
+                            <parameter name="pressed" oid="babdff44-630c-459f-8844-b1bc3bbf632e" type="bool">
+                                <expr>ap1_pressed</expr>
+                            </parameter>
+                        </outputParameters>
+                    </properties>
+                    <children/>
+                </referenceContainer>
+                <referenceContainer oid="4737da73-ce84-4a6b-b46b-d402ec9fd928">
+                    <pathFromRoot value="60"/>
+                    <properties modular="false" name="btn_appr">
+                        <visible>
+                            <init>true</init>
+                        </visible>
+                        <origin>
+                            <x>
+                                <init>295.0</init>
+                            </x>
+                            <y>
+                                <init>-190.0</init>
+                            </y>
+                        </origin>
+                        <scale>
+                            <x>
+                                <init>1.0</init>
+                            </x>
+                            <y>
+                                <init>1.0</init>
+                            </y>
+                        </scale>
+                        <rotate>
+                            <angle>
+                                <init>0.0</init>
+                            </angle>
+                        </rotate>
+                        <orientation clockwise="false"/>
+                        <file name="FcuButton.ogfx" path="objects"/>
+                        <crc value="4267760426"/>
+                        <inputParameters>
+                            <parameter control="false" name="label" oid="1bfe3f66-4094-4f84-9427-1fa965fb808b" type="int^255">
+                                <init>[65,80,80,82,0]</init>
+                            </parameter>
+                            <parameter control="false" name="active" oid="64e5fec1-051e-4d3a-ae1b-c43509219457" type="bool">
+                                <expr>app_nav_active</expr>
+                                <init>false</init>
+                            </parameter>
+                        </inputParameters>
+                        <outputParameters>
+                            <parameter name="pressed" oid="babdff44-630c-459f-8844-b1bc3bbf632e" type="bool">
+                                <expr>appr_pressed</expr>
+                            </parameter>
+                        </outputParameters>
+                    </properties>
+                    <children/>
+                </referenceContainer>
+                <text oid="d6cb0221-33ed-451f-9297-2d48a8c0f1cb">
+                    <pathFromRoot value="61"/>
+                    <properties name="fcu_hint">
+                        <visible>
+                            <init>true</init>
+                        </visible>
+                        <position>
+                            <x>
+                                <init>165.0</init>
+                            </x>
+                            <y>
+                                <init>-270.0</init>
+                            </y>
+                        </position>
+                        <maxLength>
+                            <init>255</init>
+                        </maxLength>
+                        <textValue type="char">
+                            <init>[65, 80, 49, 58, 32, 69, 78, 71, 65, 71, 69, 32, 40, 72, 68, 71, 47, 84, 82, 75, 41, 32, 47, 32, 65, 80, 32, 79, 70, 70, 0]</init>
+                        </textValue>
+                        <haloing>
+                            <init>false</init>
+                        </haloing>
+                        <haloColor>
+                            <init>-1</init>
+                        </haloColor>
+                        <outlineColor>
+                            <init>24</init>
+                        </outlineColor>
+                        <lineWidth>
+                            <init>0</init>
+                        </lineWidth>
+                        <font>
+                            <init>0</init>
+                        </font>
+                        <horizAlign>
+                            <init>center</init>
+                        </horizAlign>
+                        <vertAlign>
+                            <init>middle</init>
+                        </vertAlign>
+                    </properties>
+                </text>
+                <text oid="9aeca038-ac44-400e-907f-61e56e119cc6">
+                    <pathFromRoot value="62"/>
+                    <properties name="fcu_hint2">
+                        <visible>
+                            <init>true</init>
+                        </visible>
+                        <position>
+                            <x>
+                                <init>165.0</init>
+                            </x>
+                            <y>
+                                <init>-300.0</init>
+                            </y>
+                        </position>
+                        <maxLength>
+                            <init>255</init>
+                        </maxLength>
+                        <textValue type="char">
+                            <init>[65, 80, 80, 82, 58, 32, 82, 78, 65, 86, 32, 65, 80, 80, 82, 79, 65, 67, 72, 32, 40, 65, 80, 80, 32, 78, 65, 86, 41, 0]</init>
+                        </textValue>
+                        <haloing>
+                            <init>false</init>
+                        </haloing>
+                        <haloColor>
+                            <init>-1</init>
+                        </haloColor>
+                        <outlineColor>
+                            <init>24</init>
+                        </outlineColor>
+                        <lineWidth>
+                            <init>0</init>
+                        </lineWidth>
+                        <font>
+                            <init>0</init>
+                        </font>
+                        <horizAlign>
+                            <init>center</init>
+                        </horizAlign>
+                        <vertAlign>
+                            <init>middle</init>
+                        </vertAlign>
+                    </properties>
+                </text>
+            </children>
+        </layer>
+    </children>
+</specification>
+
+<!-- crc32 : 311495951 -->
+

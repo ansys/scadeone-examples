@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?dom version="19.0" ?>
+
+<object>
+    <IDE>
+        <ratio horizontal="1" vertical="1"/>
+        <project path="../AutopilotModeReversion.etp"/>
+        <preview height="100" width="128">
+            <raw numberOfBytes="1420">
+-119,80,78,71,13,10,26,10,0,0,0,13,73,72,68,82,0,0,0,-128,0,0,0,100,8,2,0,0,0,-63,-119,-81,8,0,0,5,83,73,68,65,84,120,94,-19,-99,-21,79,-109,119,20,-57,-71,83,-70,-128,43,107,21,40,-91,-108,-95,-128,-36,54,98,98,96,-54,10,114,29,19,-57,50,113,-29,-114,-52,-112,1,-126,46,96,104,51,46,113,-85,-55,-122,49,-102,-23,-110,-15,-122,-8,2,-119,-105,-72,37,46,-63,41,107,-58,-51,89,68,5,-55,24,76,-91,4,41,52,-22,-26,-2,-124,-99,-15,36,79,-98,-4,-112,110,104,-97,-98,61,112,62,-7,-66,32,-100,-33,121,-102,-100,79,91,-50,83,94,-44,-51,-115,32,8,-126,32,-120,-1,5,50,-103,76,29,-94,-42,-122,69,-124,107,41,-50,12,-116,20,6,11,-29,101,39,-50,-96,9,-43,-108,20,-105,-43,-41,52,29,-86,107,-90,56,49,48,82,24,44,-116,-105,-99,56,67,-124,46,-14,96,77,-29,-14,126,-54,-53,7,6,11,-29,101,39,-50,-16,-70,110,51,119,-70,-88,-80,66,-97,-102,73,113,74,96,-104,-36,84,97,-68,-20,-60,25,120,1,59,82,-12,108,-115,120,81,96,-104,36,0,19,18,-128,12,9,64,-122,4,32,67,2,-112,33,1,-56,-112,0,100,72,0,50,36,0,25,18,-128,12,9,64,
+-122,4,32,35,13,1,30,30,30,-70,8,-99,-125,104,-62,52,-86,-115,-86,-128,-128,0,56,-55,-12,122,123,123,47,63,-49,37,92,23,30,-90,13,83,-85,-43,-127,-81,5,-54,-27,114,-90,-47,53,72,67,-64,-122,87,55,-40,-1,-78,-81,20,-37,83,-101,101,-52,114,-6,-37,-45,-27,-5,-53,-31,36,-29,32,114,115,-28,-14,22,46,-42,5,-21,-60,-17,19,-41,126,-66,-42,114,-76,37,43,39,75,-40,-27,50,-42,-126,-128,-59,103,-117,-42,69,-21,-40,111,99,-26,33,115,87,119,87,108,124,-84,-65,-65,63,-33,-21,64,-128,-19,15,-37,-36,-29,-71,-5,115,-9,71,-58,71,46,124,127,-63,-48,106,-8,-9,-1,11,58,27,73,10,24,-99,24,53,15,-101,-81,-4,120,5,2,-49,-33,-95,91,67,-13,79,-26,65,3,12,-12,-95,-19,97,113,105,-15,-106,-24,45,124,47,35,-64,114,-41,-46,55,-40,7,-115,-67,-26,-34,-101,119,111,78,-50,76,114,-65,-97,-102,-99,-22,27,-24,83,-87,84,94,94,94,-126,71,22,29,73,10,48,125,101,-38,-5,-31,-34,-124,55,18,32,-39,-17,100,-41,-42,-41,78,-49,78,63,122,-14,-120,-85,-10,92,-22,41,42,41,-30,123,25,1,-58,86,-29,-98,-9,-9,36,-66,-103,-104,-86,79,109,-2,
+-84,25,-98,-8,-62,106,92,66,28,60,-106,-32,-111,69,71,-110,2,14,124,114,32,62,49,-34,119,9,-7,43,-14,-96,-32,-96,-122,79,27,6,44,3,92,21,-34,-39,-37,-65,104,-25,123,25,1,-5,-118,-10,69,-57,68,67,-93,-97,-97,-97,34,80,-95,79,-41,11,-85,-103,-39,-103,-95,-102,80,-66,-41,5,72,82,64,69,85,69,84,116,20,95,-123,5,-90,-16,-93,-62,-21,-3,-41,-7,3,-57,58,-114,-15,85,70,64,-63,7,5,-80,-1,112,-91,-32,-112,-32,-4,-126,124,97,117,123,-14,118,-91,74,-55,-9,-70,-128,-75,32,0,-98,-53,-69,-33,-37,125,-43,124,117,-75,2,82,118,-92,24,90,12,-62,-86,70,-85,-15,-107,-7,-14,-67,46,64,-14,2,20,10,69,-46,-74,36,88,67,103,22,102,-72,106,-1,47,-3,-75,13,-75,124,-81,-125,45,72,-104,-34,-97,122,75,43,74,125,124,124,-8,70,-41,32,73,1,-105,127,-72,124,-90,-13,-116,-23,75,19,-28,-8,-55,-29,-99,93,-99,-80,74,-50,63,-99,-25,-86,-83,71,91,119,-66,-67,-109,-17,-3,-113,2,6,71,6,-37,77,-19,-16,98,18,60,-84,43,-112,-92,-128,-25,6,-74,-96,7,-13,15,110,-1,122,59,45,35,109,83,-48,38,-66,-105,17,0,-21,-26,-67,-23,123,112,12,2,63,
+76,89,-89,22,-2,92,-80,63,-77,-113,79,-115,-97,-69,120,14,110,-116,93,124,75,-68,118,4,-64,82,15,47,11,88,76,97,-61,17,-10,62,119,13,-27,86,-40,-68,-4,-68,35,-58,35,-80,-62,-62,-67,52,87,61,-11,-51,-87,-116,-84,12,97,-69,-40,72,82,-64,-39,-98,-77,109,-97,-73,85,85,87,65,74,43,75,97,5,74,-49,76,79,126,43,121,107,-36,86,-1,0,127,-57,31,69,-64,27,61,-116,30,-114,65,84,27,85,-15,9,-15,77,-122,-90,59,-109,119,-72,-22,-16,-24,112,-7,-2,114,97,-69,-40,72,82,-128,-79,-51,8,-9,95,-36,7,106,-22,80,-75,82,-23,104,113,116,-80,5,-71,45,93,25,54,-88,27,-93,55,-72,-22,-116,109,-90,-18,80,-99,-96,91,116,36,41,-128,89,67,29,-77,42,1,-112,-61,77,-121,5,-35,-94,-77,-18,4,52,54,55,-26,-28,-27,68,-59,68,65,-12,-69,-12,-43,-75,-43,-61,-73,-122,103,-19,-77,92,21,118,-95,-78,-54,50,-10,18,98,-78,-18,4,-100,-1,-18,60,-4,-91,-123,85,21,114,-30,-21,19,61,-105,122,-84,-117,-42,127,22,-95,-91,106,-57,-55,-114,-76,93,105,-20,37,-60,100,-35,9,112,-100,-36,119,115,97,19,101,47,33,38,-21,93,-64,-36,-29,57,-72,-117,-18,
+-66,-40,13,111,77,-80,29,121,122,122,-78,-3,34,35,13,1,-80,-38,115,75,39,-105,-104,-40,24,-123,66,-63,30,90,1,-112,39,-20,101,82,-7,113,37,108,-79,-39,-71,-39,73,-37,-110,-108,42,-91,-69,-69,59,-37,47,50,-46,16,-80,-122,33,1,-56,-112,0,100,72,0,50,36,0,25,18,-128,12,9,64,-122,4,32,67,2,-112,33,1,-56,-112,0,100,72,0,50,36,0,25,18,-128,12,9,64,-122,4,32,67,2,-112,33,1,-56,-112,0,100,72,0,50,36,0,25,18,-128,12,9,64,-122,4,32,67,2,-112,33,1,-56,-112,0,100,72,0,50,36,0,25,18,-128,12,9,64,-122,4,32,67,2,-112,33,1,-56,-112,0,100,72,0,50,36,0,25,18,-128,12,9,64,-122,4,32,67,2,-112,33,1,-56,-112,0,100,72,0,50,36,0,25,18,-128,12,9,64,-122,4,32,67,2,-112,121,17,1,-12,-107,-26,78,-52,42,-66,-46,60,66,23,121,-80,-90,-111,59,77,113,110,96,-80,48,94,118,-30,12,-102,80,77,73,113,89,125,77,-45,-14,126,-54,-53,4,70,10,-125,-123,-15,-78,19,103,-112,-55,100,-22,16,-75,54,44,34,92,75,113,102,96,-92,48,88,-41,127,-127,19,65,16,4,65,16,43,-16,55,94,-119,5,-100,43,65,-57,-42,0,0,0,0,73,69,78,68,-82,66,96,-126</raw>
+        </preview>
+    </IDE>
+    <symbology>
+        <dimension height="70" width="90"/>
+    </symbology>
+    <declaration>
+        <inputs>
+            <input name="label" oid="7a734f2e-cfdc-4c20-a62b-834dd55a0c1d" type="int^255">
+                <init>[80,66,0]</init>
+            </input>
+        </inputs>
+        <outputs>
+            <output memory="true" name="pressed" oid="7e03b8c6-435d-4bbc-a3cc-a97e6f366f8b" type="bool">
+                <init>false</init>
+            </output>
+        </outputs>
+        <locals>
+            <local memory="true" name="inside" oid="21e5d5f3-947f-4a1a-875e-6f54339b85ac" type="bool">
+                <init>false</init>
+            </local>
+            <local memory="true" name="mouse_pressed" oid="69c04726-6b13-4b33-b2ac-c0ce8cb55f60" type="bool">
+                <init>false</init>
+            </local>
+        </locals>
+    </declaration>
+    <children>
+        <container oid="b8fb9c21-35db-452c-afed-f4454d47df27">
+            <pathFromRoot value="0"/>
+            <properties name="group">
+                <comment>FCU pushbutton: legend &apos;label&apos;, green bars while &apos;active&apos;, output &apos;pressed&apos; (generated by build_airbus_panel.py)</comment>
+                <visible>
+                    <init>true</init>
+                </visible>
+                <origin>
+                    <x>
+                        <init>0.0</init>
+                    </x>
+                    <y>
+                        <init>0.0</init>
+                    </y>
+                </origin>
+                <priority>
+                    <init>-1</init>
+                </priority>
+                <scale>
+                    <x>
+                        <init>1.0</init>
+                    </x>
+                    <y>
+                        <init>1.0</init>
+                    </y>
+                </scale>
+                <rotate>
+                    <angle>
+                        <init>0.0</init>
+                    </angle>
+                </rotate>
+                <orientation clockwise="false"/>
+                <static editorLinked="true" generateStaticSequence="true" maxX="46.0" maxY="36.0" minX="-46.0" minY="-36.0">
+                    <init>false</init>
+                </static>
+            </properties>
+            <children>
+                <rectangle oid="eab4ce66-e39b-4d67-b71c-1687ff2ad111">
+                    <pathFromRoot value="0,0"/>
+                    <properties name="face">
+                        <visible>
+                            <init>true</init>
+                        </visible>
+                        <firstPoint>
+                            <x>
+                                <init>-40.0</init>
+                            </x>
+                            <y>
+                                <init>30.0</init>
+                            </y>
+                        </firstPoint>
+                        <thirdPoint>
+                            <x>
+                                <init>40.0</init>
+                            </x>
+                            <y>
+                                <init>-30.0</init>
+                            </y>
+                        </thirdPoint>
+                        <lineWidth>
+                            <init>1</init>
+                        </lineWidth>
+                        <lineStipple>
+                            <init>0</init>
+                        </lineStipple>
+                        <lineCap>
+                            <init>round</init>
+                        </lineCap>
+                        <haloing>
+                            <init>false</init>
+                        </haloing>
+                        <haloColor>
+                            <init>-1</init>
+                        </haloColor>
+                        <outlineColor>
+                            <init>24</init>
+                        </outlineColor>
+                        <outlineOpacity>
+                            <init>255</init>
+                        </outlineOpacity>
+                        <fillColor>
+                            <init>1</init>
+                        </fillColor>
+                        <fillOpacity>
+                            <init>255</init>
+                        </fillOpacity>
+                        <polygonSmooth>
+                            <init>false</init>
+                        </polygonSmooth>
+                        <textureControl>
+                            <init>false</init>
+                        </textureControl>
+                        <texture horizAlign="center" horizPattern="1.0" vertAlign="middle" vertPattern="1.0">
+                            <textureId>
+                                <init>-1</init>
+                            </textureId>
+                        </texture>
+                        <gradient>
+                            <init>-1</init>
+                        </gradient>
+                        <modulate>
+                            <init>false</init>
+                        </modulate>
+                        <tessellate>
+                            <init>false</init>
+                        </tessellate>
+                    </properties>
+                </rectangle>
+                <text oid="3557aab4-a985-477f-bd18-4632b1297f41">
+                    <pathFromRoot value="1,0"/>
+                    <properties name="legend">
+                        <visible>
+                            <init>true</init>
+                        </visible>
+                        <position>
+                            <x>
+                                <init>0.0</init>
+                            </x>
+                            <y>
+                                <init>15.0</init>
+                            </y>
+                        </position>
+                        <maxLength>
+                            <init>255</init>
+                        </maxLength>
+                        <textValue type="int">
+                            <init>[80, 66, 0]</init>
+                            <expr>label</expr>
+                        </textValue>
+                        <haloing>
+                            <init>false</init>
+                        </haloing>
+                        <haloColor>
+                            <init>-1</init>
+                        </haloColor>
+                        <outlineColor>
+                            <init>41</init>
+                        </outlineColor>
+                        <lineWidth>
+                            <init>0</init>
+                        </lineWidth>
+                        <font>
+                            <init>2</init>
+                        </font>
+                        <horizAlign>
+                            <init>center</init>
+                        </horizAlign>
+                        <vertAlign>
+                            <init>middle</init>
+                        </vertAlign>
+                    </properties>
+                </text>
+                <rectangleArea oid="479ef0b4-01b1-49cd-bea7-d53ef51f9e3e">
+                    <pathFromRoot value="2,0"/>
+                    <properties name="area">
+                        <enable>
+                            <init>true</init>
+                        </enable>
+                        <pointerId>
+                            <init>-1</init>
+                        </pointerId>
+                        <firstPoint>
+                            <x>
+                                <init>-40.0</init>
+                            </x>
+                            <y>
+                                <init>30.0</init>
+                            </y>
+                        </firstPoint>
+                        <thirdPoint>
+                            <x>
+                                <init>40.0</init>
+                            </x>
+                            <y>
+                                <init>-30.0</init>
+                            </y>
+                        </thirdPoint>
+                        <output>
+                            <inside>
+                                <expr>inside</expr>
+                            </inside>
+                        </output>
+                    </properties>
+                </rectangleArea>
+                <assignment oid="73a8a957-005a-4634-aa9e-a29e509cfa8c">
+                    <pathFromRoot value="3,0"/>
+                    <properties name="assign_pressed">
+                        <enable>
+                            <init>true</init>
+                        </enable>
+                        <input>
+                            <init>false</init>
+                            <expr>inside and mouse_pressed</expr>
+                        </input>
+                        <output>
+                            <expr>pressed</expr>
+                        </output>
+                    </properties>
+                </assignment>
+                <rectangle oid="67bc1ef6-d570-43e9-a0a0-b2702db7509f">
+                    <pathFromRoot value="4,0"/>
+                    <properties name="hover">
+                        <visible>
+                            <init>false</init>
+                            <expr>inside</expr>
+                        </visible>
+                        <firstPoint>
+                            <x>
+                                <init>-44.0</init>
+                            </x>
+                            <y>
+                                <init>34.0</init>
+                            </y>
+                        </firstPoint>
+                        <thirdPoint>
+                            <x>
+                                <init>44.0</init>
+                            </x>
+                            <y>
+                                <init>-34.0</init>
+                            </y>
+                        </thirdPoint>
+                        <lineWidth>
+                            <init>1</init>
+                        </lineWidth>
+                        <lineStipple>
+                            <init>0</init>
+                        </lineStipple>
+                        <lineCap>
+                            <init>round</init>
+                        </lineCap>
+                        <haloing>
+                            <init>false</init>
+                        </haloing>
+                        <haloColor>
+                            <init>-1</init>
+                        </haloColor>
+                        <outlineColor>
+                            <init>16</init>
+                        </outlineColor>
+                        <outlineOpacity>
+                            <init>255</init>
+                        </outlineOpacity>
+                        <fillColor>
+                            <init>-1</init>
+                        </fillColor>
+                        <fillOpacity>
+                            <init>255</init>
+                        </fillOpacity>
+                        <polygonSmooth>
+                            <init>false</init>
+                        </polygonSmooth>
+                        <textureControl>
+                            <init>false</init>
+                        </textureControl>
+                        <texture horizAlign="center" horizPattern="1.0" vertAlign="middle" vertPattern="1.0">
+                            <textureId>
+                                <init>-1</init>
+                            </textureId>
+                        </texture>
+                        <gradient>
+                            <init>-1</init>
+                        </gradient>
+                        <modulate>
+                            <init>false</init>
+                        </modulate>
+                        <tessellate>
+                            <init>false</init>
+                        </tessellate>
+                    </properties>
+                </rectangle>
+                <pointerEventListener oid="e7e5a060-01b0-46c4-9d2b-2d5209e639a3">
+                    <pathFromRoot value="5,0"/>
+                    <properties name="pointer event listener">
+                        <enable>
+                            <init>true</init>
+                        </enable>
+                        <eventId>
+                            <init>0</init>
+                        </eventId>
+                        <relative>
+                            <init>false</init>
+                        </relative>
+                        <output>
+                            <pressed>
+                                <expr>mouse_pressed</expr>
+                            </pressed>
+                            <pointerPosition/>
+                        </output>
+                    </properties>
+                </pointerEventListener>
+            </children>
+        </container>
+    </children>
+</object>
+
+<!-- crc32 : 3495092551 -->
+

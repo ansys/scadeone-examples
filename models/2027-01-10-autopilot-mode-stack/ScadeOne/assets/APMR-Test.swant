@@ -1,0 +1,657 @@
+-- version swan: 2027.0 graph: 2.2 swant: 1.1
+use APMR;
+
+use APMR::ModeValue;
+
+_harness InitialState
+{
+  diagram
+    (#1 def _stop_condition
+    #pragma diagram {"xy":"H0;V-50000","wh":"20000;3200"} #end)
+    (#2 expr _current_cycle > 1
+    #pragma diagram {"xy":"H-31000;V-50000","wh":"24000;3200"} #end)
+    (#10 block APMR::AutopilotModeManager
+    #pragma swt under_test #end
+    #pragma diagram {"xy":"H-1000;V1000","wh":"30000;20000"} #end)
+    (#22 expr false
+    #pragma diagram {"xy":"H-39000;V7667","wh":"10000;3200"} #end)
+    (#23 def st
+    #pragma diagram {"xy":"H28000;V1000","wh":"10000;3200"} #end)
+    (#20 expr APMR::CMD_NONE
+    #pragma diagram {"xy":"H-39000;V-5667","wh":"20000;3200"} #end)
+    (#21 expr APMR::ALL_SENSORS_VALID
+    #pragma diagram {"xy":"H-39000;V1000","wh":"28000;3200"} #end)
+    (#100 expr _current_cycle <> 1 or (st.active_mode = ModeValue::MANUAL and st.stack.sz = 1_ui32)
+    #pragma diagram {"xy":"H109500;V0","wh":"90000;3200"} #end)
+    (assert $Check1: #101 ; 
+      where
+        (#101 group)
+    #pragma diagram {"xy":"H169500;V0"} #end)
+    
+    (#40 wire #2 => #1)
+    (#43 wire #22 => #10 .(reset))
+    (#44 wire #10 .(status) => #23)
+    (#41 wire #20 => #10 .(command))
+    (#42 wire #21 => #10 .(sensors))
+    (#102 wire #100 => #101)
+    
+    (var
+        st;)
+}
+
+_harness EngageHdg
+{
+  diagram
+    (#1 def _stop_condition
+    #pragma diagram {"xy":"H0;V-50000","wh":"20000;3200"} #end)
+    (#2 expr _current_cycle > 2
+    #pragma diagram {"xy":"H-31000;V-50000","wh":"24000;3200"} #end)
+    (#10 block APMR::AutopilotModeManager
+    #pragma swt under_test #end
+    #pragma diagram {"xy":"H-18000;V-12450","wh":"30000;20000"} #end)
+    (#22 expr false
+    #pragma diagram {"xy":"H-56000;V-12450","wh":"10000;3200"} #end)
+    (#23 def st
+    #pragma diagram {"xy":"H11000;V-12450","wh":"10000;3200"} #end)
+    (#202 expr _current_cycle
+    #pragma diagram {"xy":"H-92000;V-9350","wh":"18000;3200"} #end)
+    (#211 expr APMR::CMD_ENGAGE_HDG
+    #pragma diagram {"xy":"H-92000;V-950","wh":"26000;3200"} #end)
+    (#214 expr APMR::CMD_NONE
+    #pragma diagram {"xy":"H-92000;V2850","wh":"20000;3200"} #end)
+    (#200 expr
+      case #201 of
+        | 1 : #210
+        | default : #213
+      where
+        (#201 group)
+        (#210 group)
+        (#213 group)
+    #pragma diagram {"xy":"H-56000;V-950","wh":"16000;10800"} #end)
+    (#21 expr APMR::ALL_SENSORS_VALID
+    #pragma diagram {"xy":"H-56000;V-19117","wh":"28000;3200"} #end)
+    (#100 expr _current_cycle <> 2 or (st.active_mode = ModeValue::HDG and st.stack.sz = 2_ui32)
+    #pragma diagram {"xy":"H109500;V0","wh":"90000;3200"} #end)
+    (assert $Check1: #101 ; 
+      where
+        (#101 group)
+    #pragma diagram {"xy":"H169500;V0"} #end)
+    
+    (#40 wire #2 => #1)
+    (#43 wire #22 => #10 .(reset))
+    (#44 wire #10 .(status) => #23)
+    (#203 wire #202 => #201)
+    (#212 wire #211 => #210)
+    (#215 wire #214 => #213)
+    (#41 wire #200 => #10 .(command)
+    #pragma diagram {"wp":"#200 h9000 v-4950 #10"} #end)
+    (#42 wire #21 => #10 .(sensors))
+    (#102 wire #100 => #101)
+    
+    (var
+        st;)
+}
+
+_harness HdgTrkSwapKeepsDepth
+{
+  diagram
+    (#1 def _stop_condition
+    #pragma diagram {"xy":"H0;V-50000","wh":"20000;3200"} #end)
+    (#2 expr _current_cycle > 3
+    #pragma diagram {"xy":"H-31000;V-50000","wh":"24000;3200"} #end)
+    (#10 block APMR::AutopilotModeManager
+    #pragma swt under_test #end
+    #pragma diagram {"xy":"H-18000;V-14350","wh":"30000;20000"} #end)
+    (#22 expr false
+    #pragma diagram {"xy":"H-56000;V-14350","wh":"10000;3200"} #end)
+    (#23 def st
+    #pragma diagram {"xy":"H11000;V-14350","wh":"10000;3200"} #end)
+    (#202 expr _current_cycle
+    #pragma diagram {"xy":"H-92000;V-11250","wh":"18000;3200"} #end)
+    (#211 expr APMR::CMD_ENGAGE_HDG
+    #pragma diagram {"xy":"H-92000;V-2850","wh":"26000;3200"} #end)
+    (#214 expr APMR::CMD_ENGAGE_TRK
+    #pragma diagram {"xy":"H-92000;V950","wh":"26000;3200"} #end)
+    (#217 expr APMR::CMD_NONE
+    #pragma diagram {"xy":"H-92000;V4750","wh":"20000;3200"} #end)
+    (#200 expr
+      case #201 of
+        | 1 : #210
+        | 2 : #213
+        | default : #216
+      where
+        (#201 group)
+        (#210 group)
+        (#213 group)
+        (#216 group)
+    #pragma diagram {"xy":"H-56000;V-950","wh":"16000;14600"} #end)
+    (#21 expr APMR::ALL_SENSORS_VALID
+    #pragma diagram {"xy":"H-56000;V-21017","wh":"28000;3200"} #end)
+    (#100 expr _current_cycle <> 3 or (st.active_mode = ModeValue::TRK and st.stack.sz = 2_ui32)
+    #pragma diagram {"xy":"H109500;V0","wh":"90000;3200"} #end)
+    (assert $Check1: #101 ; 
+      where
+        (#101 group)
+    #pragma diagram {"xy":"H169500;V0"} #end)
+    
+    (#40 wire #2 => #1)
+    (#43 wire #22 => #10 .(reset))
+    (#44 wire #10 .(status) => #23)
+    (#203 wire #202 => #201)
+    (#212 wire #211 => #210)
+    (#215 wire #214 => #213)
+    (#218 wire #217 => #216)
+    (#41 wire #200 => #10 .(command)
+    #pragma diagram {"wp":"#200 h4500 v-4950 #10"} #end)
+    (#42 wire #21 => #10 .(sensors))
+    (#102 wire #100 => #101)
+    
+    (var
+        st;)
+}
+
+_harness StackGrowsToApproach
+{
+  diagram
+    (#1 def _stop_condition
+    #pragma diagram {"xy":"H0;V-50000","wh":"20000;3200"} #end)
+    (#2 expr _current_cycle > 4
+    #pragma diagram {"xy":"H-31000;V-50000","wh":"24000;3200"} #end)
+    (#10 block APMR::AutopilotModeManager
+    #pragma swt under_test #end
+    #pragma diagram {"xy":"H-18000;V-16250","wh":"30000;20000"} #end)
+    (#22 expr false
+    #pragma diagram {"xy":"H-56000;V-16250","wh":"10000;3200"} #end)
+    (#23 def st
+    #pragma diagram {"xy":"H11000;V-16250","wh":"10000;3200"} #end)
+    (#202 expr _current_cycle
+    #pragma diagram {"xy":"H-92000;V-13150","wh":"18000;3200"} #end)
+    (#211 expr APMR::CMD_ENGAGE_HDG
+    #pragma diagram {"xy":"H-92000;V-4750","wh":"26000;3200"} #end)
+    (#214 expr APMR::CMD_ENGAGE_NAV
+    #pragma diagram {"xy":"H-92000;V-950","wh":"26000;3200"} #end)
+    (#217 expr APMR::CMD_ENGAGE_APP_NAV
+    #pragma diagram {"xy":"H-92000;V2850","wh":"26000;3200"} #end)
+    (#220 expr APMR::CMD_NONE
+    #pragma diagram {"xy":"H-92000;V6650","wh":"20000;3200"} #end)
+    (#200 expr
+      case #201 of
+        | 1 : #210
+        | 2 : #213
+        | 3 : #216
+        | default : #219
+      where
+        (#201 group)
+        (#210 group)
+        (#213 group)
+        (#216 group)
+        (#219 group)
+    #pragma diagram {"xy":"H-56000;V-950","wh":"16000;18400"} #end)
+    (#21 expr APMR::ALL_SENSORS_VALID
+    #pragma diagram {"xy":"H-56000;V-22917","wh":"28000;3200"} #end)
+    (#100 expr _current_cycle <> 4 or (st.active_mode = ModeValue::APP_NAV and st.stack.sz = 4_ui32)
+    #pragma diagram {"xy":"H109500;V0","wh":"90000;3200"} #end)
+    (assert $Check1: #101 ; 
+      where
+        (#101 group)
+    #pragma diagram {"xy":"H169500;V0"} #end)
+    
+    (#40 wire #2 => #1)
+    (#43 wire #22 => #10 .(reset))
+    (#44 wire #10 .(status) => #23)
+    (#203 wire #202 => #201)
+    (#212 wire #211 => #210)
+    (#215 wire #214 => #213)
+    (#218 wire #217 => #216)
+    (#221 wire #220 => #219)
+    (#41 wire #200 => #10 .(command)
+    #pragma diagram {"wp":"#200 h9000 v-4950 #10"} #end)
+    (#42 wire #21 => #10 .(sensors))
+    (#102 wire #100 => #101)
+    
+    (var
+        st;)
+}
+
+_harness GpsLossRevertsAppNavToNav
+{
+  diagram
+    (#1 def _stop_condition
+    #pragma diagram {"xy":"H0;V-50000","wh":"20000;3200"} #end)
+    (#2 expr _current_cycle > 5
+    #pragma diagram {"xy":"H-31000;V-50000","wh":"24000;3200"} #end)
+    (#10 block APMR::AutopilotModeManager
+    #pragma swt under_test #end
+    #pragma diagram {"xy":"H-15500;V-13867","wh":"30000;20000"} #end)
+    (#22 expr false
+    #pragma diagram {"xy":"H-47500;V-13867","wh":"10000;3200"} #end)
+    (#23 def st
+    #pragma diagram {"xy":"H13500;V-13867","wh":"10000;3200"} #end)
+    (#202 expr _current_cycle
+    #pragma diagram {"xy":"H-94500;V-10767","wh":"18000;3200"} #end)
+    (#211 expr APMR::CMD_ENGAGE_HDG
+    #pragma diagram {"xy":"H-94500;V-2367","wh":"26000;3200"} #end)
+    (#214 expr APMR::CMD_ENGAGE_NAV
+    #pragma diagram {"xy":"H-94500;V1433","wh":"26000;3200"} #end)
+    (#217 expr APMR::CMD_ENGAGE_APP_NAV
+    #pragma diagram {"xy":"H-94500;V5233","wh":"26000;3200"} #end)
+    (#220 expr APMR::CMD_NONE
+    #pragma diagram {"xy":"H-94500;V9033","wh":"20000;3200"} #end)
+    (#200 expr
+      case #201 of
+        | 1 : #210
+        | 2 : #213
+        | 3 : #216
+        | default : #219
+      where
+        (#201 group)
+        (#210 group)
+        (#213 group)
+        (#216 group)
+        (#219 group)
+    #pragma diagram {"xy":"H-47500;V1433","wh":"16000;18400"} #end)
+    (#300 expr _current_cycle >= 5
+    #pragma diagram {"xy":"H-94500;V-27033","wh":"26000;3200"} #end)
+    (#301 expr APMR::ALL_SENSORS_VALID with .gps_valid = false
+    #pragma diagram {"xy":"H-94500;V-22433","wh":"60000;3200"} #end)
+    (#302 expr APMR::ALL_SENSORS_VALID
+    #pragma diagram {"xy":"H-94500;V-18633","wh":"28000;3200"} #end)
+    (#303 expr if #304 then #305 else #306
+      where
+        (#304 group)
+        (#305 group)
+        (#306 group)
+    #pragma diagram {"xy":"H-47500;V-20533"} #end)
+    (#100 expr _current_cycle <> 5 or (st.active_mode = ModeValue::NAV and st.stack.sz = 3_ui32)
+    #pragma diagram {"xy":"H109500;V0","wh":"90000;3200"} #end)
+    (assert $Check1: #101 ; 
+      where
+        (#101 group)
+    #pragma diagram {"xy":"H169500;V0"} #end)
+    
+    (#40 wire #2 => #1)
+    (#43 wire #22 => #10 .(reset))
+    (#44 wire #10 .(status) => #23)
+    (#203 wire #202 => #201)
+    (#212 wire #211 => #210)
+    (#215 wire #214 => #213)
+    (#218 wire #217 => #216)
+    (#221 wire #220 => #219)
+    (#41 wire #200 => #10 .(command)
+    #pragma diagram {"wp":"#200 h6000 v-4933 #10"} #end)
+    (#307 wire #300 => #304)
+    (#308 wire #301 => #305)
+    (#309 wire #302 => #306)
+    (#42 wire #303 => #10 .(sensors))
+    (#102 wire #100 => #101)
+    
+    (var
+        st;)
+}
+
+_harness FmsLossRevertsToHdg
+{
+  diagram
+    (#1 def _stop_condition
+    #pragma diagram {"xy":"H0;V-50000","wh":"20000;3200"} #end)
+    (#2 expr _current_cycle > 6
+    #pragma diagram {"xy":"H-31000;V-50000","wh":"24000;3200"} #end)
+    (#10 block APMR::AutopilotModeManager
+    #pragma swt under_test #end
+    #pragma diagram {"xy":"H-15500;V-13867","wh":"30000;20000"} #end)
+    (#22 expr false
+    #pragma diagram {"xy":"H-47500;V-13867","wh":"10000;3200"} #end)
+    (#23 def st
+    #pragma diagram {"xy":"H13500;V-13867","wh":"10000;3200"} #end)
+    (#202 expr _current_cycle
+    #pragma diagram {"xy":"H-94500;V-10767","wh":"18000;3200"} #end)
+    (#211 expr APMR::CMD_ENGAGE_HDG
+    #pragma diagram {"xy":"H-94500;V-2367","wh":"26000;3200"} #end)
+    (#214 expr APMR::CMD_ENGAGE_NAV
+    #pragma diagram {"xy":"H-94500;V1433","wh":"26000;3200"} #end)
+    (#217 expr APMR::CMD_ENGAGE_APP_NAV
+    #pragma diagram {"xy":"H-94500;V5233","wh":"26000;3200"} #end)
+    (#220 expr APMR::CMD_NONE
+    #pragma diagram {"xy":"H-94500;V9033","wh":"20000;3200"} #end)
+    (#200 expr
+      case #201 of
+        | 1 : #210
+        | 2 : #213
+        | 3 : #216
+        | default : #219
+      where
+        (#201 group)
+        (#210 group)
+        (#213 group)
+        (#216 group)
+        (#219 group)
+    #pragma diagram {"xy":"H-47500;V1433","wh":"16000;18400"} #end)
+    (#300 expr _current_cycle >= 5
+    #pragma diagram {"xy":"H-94500;V-27033","wh":"26000;3200"} #end)
+    (#301 expr APMR::ALL_SENSORS_VALID with .fms_valid = false
+    #pragma diagram {"xy":"H-94500;V-22433","wh":"60000;3200"} #end)
+    (#302 expr APMR::ALL_SENSORS_VALID
+    #pragma diagram {"xy":"H-94500;V-18633","wh":"28000;3200"} #end)
+    (#303 expr if #304 then #305 else #306
+      where
+        (#304 group)
+        (#305 group)
+        (#306 group)
+    #pragma diagram {"xy":"H-47500;V-20533"} #end)
+    (#100 expr _current_cycle <> 6 or (st.active_mode = ModeValue::HDG and st.stack.sz = 2_ui32)
+    #pragma diagram {"xy":"H109500;V0","wh":"90000;3200"} #end)
+    (assert $Check1: #101 ; 
+      where
+        (#101 group)
+    #pragma diagram {"xy":"H169500;V0"} #end)
+    
+    (#40 wire #2 => #1)
+    (#43 wire #22 => #10 .(reset))
+    (#44 wire #10 .(status) => #23)
+    (#203 wire #202 => #201)
+    (#212 wire #211 => #210)
+    (#215 wire #214 => #213)
+    (#218 wire #217 => #216)
+    (#221 wire #220 => #219)
+    (#41 wire #200 => #10 .(command)
+    #pragma diagram {"wp":"#200 h6000 v-4933 #10"} #end)
+    (#307 wire #300 => #304)
+    (#308 wire #301 => #305)
+    (#309 wire #302 => #306)
+    (#42 wire #303 => #10 .(sensors))
+    (#102 wire #100 => #101)
+    
+    (var
+        st;)
+}
+
+_harness IlsLossRevertsLocToNav
+{
+  diagram
+    (#1 def _stop_condition
+    #pragma diagram {"xy":"H0;V-50000","wh":"20000;3200"} #end)
+    (#2 expr _current_cycle > 5
+    #pragma diagram {"xy":"H-31000;V-50000","wh":"24000;3200"} #end)
+    (#10 block APMR::AutopilotModeManager
+    #pragma swt under_test #end
+    #pragma diagram {"xy":"H-15500;V-13867","wh":"30000;20000"} #end)
+    (#22 expr false
+    #pragma diagram {"xy":"H-47500;V-13867","wh":"10000;3200"} #end)
+    (#23 def st
+    #pragma diagram {"xy":"H13500;V-13867","wh":"10000;3200"} #end)
+    (#202 expr _current_cycle
+    #pragma diagram {"xy":"H-94500;V-10767","wh":"18000;3200"} #end)
+    (#211 expr APMR::CMD_ENGAGE_HDG
+    #pragma diagram {"xy":"H-94500;V-2367","wh":"26000;3200"} #end)
+    (#214 expr APMR::CMD_ENGAGE_NAV
+    #pragma diagram {"xy":"H-94500;V1433","wh":"26000;3200"} #end)
+    (#217 expr APMR::CMD_ENGAGE_LOC
+    #pragma diagram {"xy":"H-94500;V5233","wh":"26000;3200"} #end)
+    (#220 expr APMR::CMD_NONE
+    #pragma diagram {"xy":"H-94500;V9033","wh":"20000;3200"} #end)
+    (#200 expr
+      case #201 of
+        | 1 : #210
+        | 2 : #213
+        | 3 : #216
+        | default : #219
+      where
+        (#201 group)
+        (#210 group)
+        (#213 group)
+        (#216 group)
+        (#219 group)
+    #pragma diagram {"xy":"H-47500;V1433","wh":"16000;18400"} #end)
+    (#300 expr _current_cycle >= 5
+    #pragma diagram {"xy":"H-94500;V-27033","wh":"26000;3200"} #end)
+    (#301 expr APMR::ALL_SENSORS_VALID with .ils_valid = false
+    #pragma diagram {"xy":"H-94500;V-22433","wh":"60000;3200"} #end)
+    (#302 expr APMR::ALL_SENSORS_VALID
+    #pragma diagram {"xy":"H-94500;V-18633","wh":"28000;3200"} #end)
+    (#303 expr if #304 then #305 else #306
+      where
+        (#304 group)
+        (#305 group)
+        (#306 group)
+    #pragma diagram {"xy":"H-47500;V-20533"} #end)
+    (#100 expr _current_cycle <> 5 or (st.active_mode = ModeValue::NAV and st.stack.sz = 3_ui32)
+    #pragma diagram {"xy":"H109500;V0","wh":"90000;3200"} #end)
+    (assert $Check1: #101 ; 
+      where
+        (#101 group)
+    #pragma diagram {"xy":"H169500;V0"} #end)
+    
+    (#40 wire #2 => #1)
+    (#43 wire #22 => #10 .(reset))
+    (#44 wire #10 .(status) => #23)
+    (#203 wire #202 => #201)
+    (#212 wire #211 => #210)
+    (#215 wire #214 => #213)
+    (#218 wire #217 => #216)
+    (#221 wire #220 => #219)
+    (#41 wire #200 => #10 .(command)
+    #pragma diagram {"wp":"#200 h6000 v-4933 #10"} #end)
+    (#307 wire #300 => #304)
+    (#308 wire #301 => #305)
+    (#309 wire #302 => #306)
+    (#42 wire #303 => #10 .(sensors))
+    (#102 wire #100 => #101)
+    
+    (var
+        st;)
+}
+
+_harness AttitudeLossDisconnectsAp
+{
+  diagram
+    (#1 def _stop_condition
+    #pragma diagram {"xy":"H0;V-50000","wh":"20000;3200"} #end)
+    (#2 expr _current_cycle > 8
+    #pragma diagram {"xy":"H-31000;V-50000","wh":"24000;3200"} #end)
+    (#10 block APMR::AutopilotModeManager
+    #pragma swt under_test #end
+    #pragma diagram {"xy":"H-15500;V-13867","wh":"30000;20000"} #end)
+    (#22 expr false
+    #pragma diagram {"xy":"H-47500;V-13867","wh":"10000;3200"} #end)
+    (#23 def st
+    #pragma diagram {"xy":"H13500;V-13867","wh":"10000;3200"} #end)
+    (#202 expr _current_cycle
+    #pragma diagram {"xy":"H-94500;V-10767","wh":"18000;3200"} #end)
+    (#211 expr APMR::CMD_ENGAGE_HDG
+    #pragma diagram {"xy":"H-94500;V-2367","wh":"26000;3200"} #end)
+    (#214 expr APMR::CMD_ENGAGE_NAV
+    #pragma diagram {"xy":"H-94500;V1433","wh":"26000;3200"} #end)
+    (#217 expr APMR::CMD_ENGAGE_LOC
+    #pragma diagram {"xy":"H-94500;V5233","wh":"26000;3200"} #end)
+    (#220 expr APMR::CMD_NONE
+    #pragma diagram {"xy":"H-94500;V9033","wh":"20000;3200"} #end)
+    (#200 expr
+      case #201 of
+        | 1 : #210
+        | 2 : #213
+        | 3 : #216
+        | default : #219
+      where
+        (#201 group)
+        (#210 group)
+        (#213 group)
+        (#216 group)
+        (#219 group)
+    #pragma diagram {"xy":"H-47500;V1433","wh":"16000;18400"} #end)
+    (#300 expr _current_cycle >= 5
+    #pragma diagram {"xy":"H-94500;V-27033","wh":"26000;3200"} #end)
+    (#301 expr APMR::ALL_SENSORS_VALID with .ir_att_valid = false
+    #pragma diagram {"xy":"H-94500;V-22433","wh":"60000;3200"} #end)
+    (#302 expr APMR::ALL_SENSORS_VALID
+    #pragma diagram {"xy":"H-94500;V-18633","wh":"28000;3200"} #end)
+    (#303 expr if #304 then #305 else #306
+      where
+        (#304 group)
+        (#305 group)
+        (#306 group)
+    #pragma diagram {"xy":"H-47500;V-20533"} #end)
+    (#100 expr _current_cycle <> 8 or (st.active_mode = ModeValue::MANUAL and st.stack.sz = 1_ui32)
+    #pragma diagram {"xy":"H109500;V0","wh":"90000;3200"} #end)
+    (assert $Check1: #101 ; 
+      where
+        (#101 group)
+    #pragma diagram {"xy":"H169500;V0"} #end)
+    
+    (#40 wire #2 => #1)
+    (#43 wire #22 => #10 .(reset))
+    (#44 wire #10 .(status) => #23)
+    (#203 wire #202 => #201)
+    (#212 wire #211 => #210)
+    (#215 wire #214 => #213)
+    (#218 wire #217 => #216)
+    (#221 wire #220 => #219)
+    (#41 wire #200 => #10 .(command)
+    #pragma diagram {"wp":"#200 h6000 v-4933 #10"} #end)
+    (#307 wire #300 => #304)
+    (#308 wire #301 => #305)
+    (#309 wire #302 => #306)
+    (#42 wire #303 => #10 .(sensors))
+    (#102 wire #100 => #101)
+    
+    (var
+        st;)
+}
+
+_harness UnavailableModeRejected
+{
+  diagram
+    (#1 def _stop_condition
+    #pragma diagram {"xy":"H0;V-50000","wh":"20000;3200"} #end)
+    (#2 expr _current_cycle > 3
+    #pragma diagram {"xy":"H-31000;V-50000","wh":"24000;3200"} #end)
+    (#10 block APMR::AutopilotModeManager
+    #pragma swt under_test #end
+    #pragma diagram {"xy":"H-15500;V-11967","wh":"30000;20000"} #end)
+    (#22 expr false
+    #pragma diagram {"xy":"H-47500;V-11967","wh":"10000;3200"} #end)
+    (#23 def st
+    #pragma diagram {"xy":"H13500;V-11967","wh":"10000;3200"} #end)
+    (#202 expr _current_cycle
+    #pragma diagram {"xy":"H-94500;V-8867","wh":"18000;3200"} #end)
+    (#211 expr APMR::CMD_ENGAGE_HDG
+    #pragma diagram {"xy":"H-94500;V-467","wh":"26000;3200"} #end)
+    (#214 expr APMR::CMD_ENGAGE_LOC
+    #pragma diagram {"xy":"H-94500;V3333","wh":"26000;3200"} #end)
+    (#217 expr APMR::CMD_NONE
+    #pragma diagram {"xy":"H-94500;V7133","wh":"20000;3200"} #end)
+    (#200 expr
+      case #201 of
+        | 1 : #210
+        | 2 : #213
+        | default : #216
+      where
+        (#201 group)
+        (#210 group)
+        (#213 group)
+        (#216 group)
+    #pragma diagram {"xy":"H-47500;V1433","wh":"16000;14600"} #end)
+    (#300 expr _current_cycle >= 1
+    #pragma diagram {"xy":"H-94500;V-25133","wh":"26000;3200"} #end)
+    (#301 expr APMR::ALL_SENSORS_VALID with .ils_valid = false
+    #pragma diagram {"xy":"H-94500;V-20533","wh":"60000;3200"} #end)
+    (#302 expr APMR::ALL_SENSORS_VALID
+    #pragma diagram {"xy":"H-94500;V-16733","wh":"28000;3200"} #end)
+    (#303 expr if #304 then #305 else #306
+      where
+        (#304 group)
+        (#305 group)
+        (#306 group)
+    #pragma diagram {"xy":"H-47500;V-18633"} #end)
+    (#100 expr _current_cycle <> 3 or (st.active_mode = ModeValue::HDG and st.stack.sz = 2_ui32)
+    #pragma diagram {"xy":"H109500;V0","wh":"90000;3200"} #end)
+    (assert $Check1: #101 ; 
+      where
+        (#101 group)
+    #pragma diagram {"xy":"H169500;V0"} #end)
+    
+    (#40 wire #2 => #1)
+    (#43 wire #22 => #10 .(reset))
+    (#44 wire #10 .(status) => #23)
+    (#203 wire #202 => #201)
+    (#212 wire #211 => #210)
+    (#215 wire #214 => #213)
+    (#218 wire #217 => #216)
+    (#41 wire #200 => #10 .(command)
+    #pragma diagram {"wp":"#200 h6000 v-4933 #10"} #end)
+    (#307 wire #300 => #304)
+    (#308 wire #301 => #305)
+    (#309 wire #302 => #306)
+    (#42 wire #303 => #10 .(sensors))
+    (#102 wire #100 => #101)
+    
+    (var
+        st;)
+}
+
+_harness ApOffClearsStack
+{
+  diagram
+    (#1 def _stop_condition
+    #pragma diagram {"xy":"H0;V-50000","wh":"20000;3200"} #end)
+    (#2 expr _current_cycle > 5
+    #pragma diagram {"xy":"H-31000;V-50000","wh":"24000;3200"} #end)
+    (#10 block APMR::AutopilotModeManager
+    #pragma swt under_test #end
+    #pragma diagram {"xy":"H-18000;V-18150","wh":"30000;20000"} #end)
+    (#22 expr false
+    #pragma diagram {"xy":"H-56000;V-18150","wh":"10000;3200"} #end)
+    (#23 def st
+    #pragma diagram {"xy":"H11000;V-18150","wh":"10000;3200"} #end)
+    (#202 expr _current_cycle
+    #pragma diagram {"xy":"H-92000;V-15050","wh":"18000;3200"} #end)
+    (#211 expr APMR::CMD_ENGAGE_HDG
+    #pragma diagram {"xy":"H-92000;V-6650","wh":"26000;3200"} #end)
+    (#214 expr APMR::CMD_ENGAGE_NAV
+    #pragma diagram {"xy":"H-92000;V-2850","wh":"26000;3200"} #end)
+    (#217 expr APMR::CMD_ENGAGE_LOC
+    #pragma diagram {"xy":"H-92000;V950","wh":"26000;3200"} #end)
+    (#220 expr APMR::CMD_AP_OFF
+    #pragma diagram {"xy":"H-92000;V4750","wh":"26000;3200"} #end)
+    (#223 expr APMR::CMD_NONE
+    #pragma diagram {"xy":"H-92000;V8550","wh":"20000;3200"} #end)
+    (#200 expr
+      case #201 of
+        | 1 : #210
+        | 2 : #213
+        | 3 : #216
+        | 4 : #219
+        | default : #222
+      where
+        (#201 group)
+        (#210 group)
+        (#213 group)
+        (#216 group)
+        (#219 group)
+        (#222 group)
+    #pragma diagram {"xy":"H-56000;V-950","wh":"16000;22200"} #end)
+    (#21 expr APMR::ALL_SENSORS_VALID
+    #pragma diagram {"xy":"H-56000;V-24817","wh":"28000;3200"} #end)
+    (#100 expr _current_cycle <> 5 or (st.active_mode = ModeValue::MANUAL and st.stack.sz = 1_ui32)
+    #pragma diagram {"xy":"H109500;V0","wh":"90000;3200"} #end)
+    (assert $Check1: #101 ; 
+      where
+        (#101 group)
+    #pragma diagram {"xy":"H169500;V0"} #end)
+    
+    (#40 wire #2 => #1)
+    (#43 wire #22 => #10 .(reset))
+    (#44 wire #10 .(status) => #23)
+    (#203 wire #202 => #201)
+    (#212 wire #211 => #210)
+    (#215 wire #214 => #213)
+    (#218 wire #217 => #216)
+    (#221 wire #220 => #219)
+    (#224 wire #223 => #222)
+    (#41 wire #200 => #10 .(command)
+    #pragma diagram {"wp":"#200 h9000 v-4950 #10"} #end)
+    (#42 wire #21 => #10 .(sensors))
+    (#102 wire #100 => #101)
+    
+    (var
+        st;)
+}

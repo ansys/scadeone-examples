@@ -1,0 +1,340 @@
+-- version swan: 2027.0 graph: 2.2
+use APMR::ModeValue;
+
+use STACK::ModeStack as Stack;
+
+function get_current_mode (stack: Stack::t;)
+  returns (mode: LateralMode;)
+{
+  diagram
+    (#0 def mode
+    #pragma diagram {"xy":"H0;V0"} #end)
+    (#1 block Stack::is_empty
+    #pragma diagram {"xy":"H-50000;V-10000","wh":"22000;8000"} #end)
+    (#2 expr stack
+    #pragma diagram {"xy":"H-87000;V-10000","wh":"10000;3200"} #end)
+    (#4 expr stack.sz - 1_ui32
+    #pragma diagram {"xy":"H-87000;V5600","wh":"20000;3200"} #end)
+    (#7 expr #8 .[#9] default ModeValue::MANUAL
+      where
+        (#8 group)
+        (#9 group)
+    #pragma diagram {"xy":"H-50000;V3700","wh":"36000;7000"} #end)
+    (#10 expr ModeValue::MANUAL
+    #pragma diagram {"xy":"H-50000;V-1900","wh":"20000;3200"} #end)
+    (#11 expr if #12 then #13 else #14
+      where
+        (#12 group)
+        (#13 group)
+        (#14 group)
+    #pragma diagram {"xy":"H-18000;V0"} #end)
+    (#3 expr stack.v
+    #pragma diagram {"xy":"H-87000;V1800","wh":"14000;3200"} #end)
+    
+    (#20 wire #2 => #1 .(s))
+    (#21 wire #3 => #8)
+    (#23 wire #4 => #9)
+    (#24 wire #7 => #14)
+    (#25 wire #10 => #13)
+    (#26 wire #1 .(e) => #12
+    #pragma diagram {"wp":"v0|#1 #12"} #end)
+    (#27 wire #11 => #0)
+}
+
+function availability (sensors: SensorStatus;)
+  returns (avail: ModeAvailability;)
+{
+  diagram
+    (#0 def avail
+    #pragma diagram {"xy":"H0;V0","wh":"10000;3200"} #end)
+    (#1 def basic
+    #pragma diagram {"xy":"H-134000;V-12000","wh":"12000;3200"} #end)
+    (#2 expr sensors.ir_att_valid and sensors.ir_hdg_valid
+    #pragma diagram {"xy":"H-175000;V-12000","wh":"52000;3200"} #end)
+    (#3 def nav_ok
+    #pragma diagram {"xy":"H-138000;V-6000","wh":"12000;3200"} #end)
+    (#4 expr basic and sensors.fms_valid
+    #pragma diagram {"xy":"H-171000;V-6000","wh":"36000;3200"} #end)
+    (#5 expr {hdg: basic, trk: basic, nav: nav_ok, loc: basic and sensors.ils_valid, app_nav: nav_ok and sensors.gps_valid}: ModeAvailability
+    #pragma diagram {"xy":"H-69000;V0","wh":"110000;3200"} #end)
+    
+    (#10 wire #2 => #1)
+    (#11 wire #4 => #3)
+    (#12 wire #5 => #0)
+    
+    (var
+        basic: bool;
+        nav_ok: bool;)
+}
+
+function is_mode_valid (mode: LateralMode;
+                        avail: ModeAvailability;)
+  returns (valid: bool;)
+{
+  diagram
+    (#0 def valid
+    #pragma diagram {"xy":"H0;V0","wh":"10000;3200"} #end)
+    (#1 expr (mode = ModeValue::MANUAL) or (mode = ModeValue::HDG and avail.hdg) or (mode = ModeValue::TRK and avail.trk) or (mode = ModeValue::NAV and avail.nav) or (mode = ModeValue::LOC and avail.loc) or (mode = ModeValue::APP_NAV and avail.app_nav)
+    #pragma diagram {"xy":"H-110000;V0","wh":"190000;3200"} #end)
+    
+    (#2 wire #1 => #0)
+}
+
+function get_stack_mode (stack: Stack::t;
+                         index: uint8;)
+  returns (mode: LateralMode;)
+{
+  diagram
+    (#0 def mode
+    #pragma diagram {"xy":"H0;V0"} #end)
+    (#1 expr (index :> uint32) < stack.sz
+    #pragma diagram {"xy":"H-70000;V-8000","wh":"28000;3200"} #end)
+    (#3 expr stack.v
+    #pragma diagram {"xy":"H-100000;V-2000","wh":"14000;3200"} #end)
+    (#4 expr (index :> uint32)
+    #pragma diagram {"xy":"H-100000;V2000","wh":"18000;3200"} #end)
+    (#5 expr #6 .[#7] default ModeValue::MANUAL
+      where
+        (#6 group)
+        (#7 group)
+    #pragma diagram {"xy":"H-65000;V0","wh":"36000;7000"} #end)
+    (#8 expr ModeValue::MANUAL
+    #pragma diagram {"xy":"H-70000;V8000","wh":"20000;3200"} #end)
+    (#9 expr if #10 then #11 else #12
+      where
+        (#10 group)
+        (#11 group)
+        (#12 group)
+    #pragma diagram {"xy":"H-25000;V0"} #end)
+    
+    (#13 wire #3 => #6)
+    (#14 wire #4 => #7)
+    (#15 wire #1 => #10)
+    (#16 wire #5 => #11)
+    (#17 wire #8 => #12)
+    (#2 wire #9 => #0)
+}
+
+node AutopilotModeManager (command: ModeCommand;
+                           sensors: SensorStatus;
+                           reset: bool;)
+  returns (status: ModeStatus;)
+{
+  diagram
+    (#0 def status
+    #pragma diagram {"xy":"H5850;V6775","wh":"10000;3200"} #end)
+    (#10 def avail
+    #pragma diagram {"xy":"H-191500;V-100000","wh":"10000;3200"} #end)
+    (#11 block availability
+    #pragma diagram {"xy":"H-216500;V-100000","wh":"22000;6000"} #end)
+    (#12 expr sensors
+    #pragma diagram {"xy":"H-242500;V-100000","wh":"12000;3200"} #end)
+    (#20 def prev_stack
+    #pragma diagram {"xy":"H-112000;V-80000","wh":"14000;3200"} #end)
+    (#21 expr INIT_STACK -> pre stack
+    #pragma diagram {"xy":"H-143000;V-80000","wh":"30000;3200"} #end)
+    (#30 def current_mode
+    #pragma diagram {"xy":"H-57150;V-65000","wh":"16000;3200"} #end)
+    (#31 block get_current_mode
+    #pragma diagram {"xy":"H-86150;V-65000","wh":"24000;8000"} #end)
+    (#32 expr prev_stack
+    #pragma diagram {"xy":"H-114150;V-65000","wh":"14000;3200"} #end)
+    (#40 def mode_valid
+    #pragma diagram {"xy":"H-57000;V-50000","wh":"14000;3200"} #end)
+    (#41 block is_mode_valid
+    #pragma diagram {"xy":"H-84000;V-50000","wh":"22000;10000"} #end)
+    (#42 expr current_mode
+    #pragma diagram {"xy":"H-112000;V-47500","wh":"16000;3200"} #end)
+    (#43 expr avail
+    #pragma diagram {"xy":"H-112000;V-52500","wh":"10000;3200"} #end)
+    (#50 def do_reset
+    #pragma diagram {"xy":"H-85000;V-30500","wh":"12000;3200"} #end)
+    (#51 expr reset or command = CMD_AP_OFF
+    #pragma diagram {"xy":"H-118000;V-30500","wh":"36000;3200"} #end)
+    (#52 def do_fail
+    #pragma diagram {"xy":"H-84000;V-22500","wh":"12000;3200"} #end)
+    (#53 expr not mode_valid and not do_reset
+    #pragma diagram {"xy":"H-119000;V-22500","wh":"40000;3200"} #end)
+    (#54 def target
+    #pragma diagram {"xy":"H-108975;V-10300","wh":"12000;3200"} #end)
+    (#55 expr
+      case #400 of
+        | CMD_ENGAGE_HDG : #401
+        | CMD_ENGAGE_TRK : #402
+        | CMD_ENGAGE_NAV : #403
+        | CMD_ENGAGE_LOC : #404
+        | CMD_ENGAGE_APP_NAV : #405
+        | default : #406
+      where
+        (#400 group)
+        (#401 group)
+        (#402 group)
+        (#403 group)
+        (#404 group)
+        (#405 group)
+        (#406 group)
+    #pragma diagram {"xy":"H-134975;V-2700","wh":"22000;26000"} #end)
+    (#410 expr command
+    #pragma diagram {"xy":"H-164975;V-18700","wh":"14000;3200"} #end)
+    (#411 expr ModeValue::HDG
+    #pragma diagram {"xy":"H-164975;V-10300","wh":"18000;3200"} #end)
+    (#412 expr ModeValue::TRK
+    #pragma diagram {"xy":"H-164975;V-6500","wh":"18000;3200"} #end)
+    (#413 expr ModeValue::NAV
+    #pragma diagram {"xy":"H-164975;V-2700","wh":"18000;3200"} #end)
+    (#414 expr ModeValue::LOC
+    #pragma diagram {"xy":"H-164975;V1100","wh":"18000;3200"} #end)
+    (#415 expr ModeValue::APP_NAV
+    #pragma diagram {"xy":"H-164975;V4900","wh":"20000;3200"} #end)
+    (#416 expr ModeValue::MANUAL
+    #pragma diagram {"xy":"H-164975;V8700","wh":"20000;3200"} #end)
+    (#56 def do_engage
+    #pragma diagram {"xy":"H-144000;V42925","wh":"14000;3200"} #end)
+    (#57 expr target <> ModeValue::MANUAL and target <> current_mode and is_mode_valid(target, avail) and not do_reset and not do_fail
+    #pragma diagram {"xy":"H-220000;V42925","wh":"120000;3200"} #end)
+    (#58 def do_swap
+    #pragma diagram {"xy":"H-135000;V16000","wh":"12000;3200"} #end)
+    (#59 expr do_engage and ((current_mode = ModeValue::HDG and target = ModeValue::TRK) or (current_mode = ModeValue::TRK and target = ModeValue::HDG)) 
+    #pragma diagram {"xy":"H-218000;V16000","wh":"136000;3200"} #end)
+    (#60 def do_push
+    #pragma diagram {"xy":"H-135500;V20800","wh":"12000;3200"} #end)
+    (#61 expr do_engage and not do_swap
+    #pragma diagram {"xy":"H-163500;V20800","wh":"26000;3200"} #end)
+    (#80 def new_active
+    #pragma diagram {"xy":"H61800;V70000","wh":"14000;3200"} #end)
+    (#81 block get_current_mode
+    #pragma diagram {"xy":"H33800;V70000","wh":"24000;8000"} #end)
+    (#82 expr stack
+    #pragma diagram {"xy":"H7800;V70000","wh":"10000;3200"} #end)
+    (#90 expr {active_mode: new_active, stack: stack, mode_failed: do_fail, available: avail}: ModeStatus
+    #pragma diagram {"xy":"H-53150;V6775","wh":"90000;3200"} #end)
+    
+    (#200 wire #12 => #11 .(sensors))
+    (#201 wire #11 .(avail) => #10)
+    (#210 wire #21 => #20)
+    (#220 wire #32 => #31 .(stack))
+    (#221 wire #31 .(mode) => #30)
+    (#230 wire #42 => #41 .(mode))
+    (#231 wire #43 => #41 .(avail))
+    (#232 wire #41 .(valid) => #40)
+    (#240 wire #51 => #50)
+    (#241 wire #53 => #52)
+    (#242 wire #55 => #54)
+    (#420 wire #410 => #400)
+    (#421 wire #411 => #401)
+    (#422 wire #412 => #402)
+    (#423 wire #413 => #403)
+    (#424 wire #414 => #404)
+    (#425 wire #415 => #405)
+    (#426 wire #416 => #406)
+    (#243 wire #57 => #56)
+    (#244 wire #59 => #58)
+    (#245 wire #61 => #60)
+    (#260 wire #82 => #81 .(stack))
+    (#261 wire #81 .(mode) => #80)
+    (#291 wire #90 => #0)
+    
+    (var
+        avail: ModeAvailability;
+        prev_stack: Stack::t;
+        stack: Stack::t;
+        current_mode: LateralMode;
+        mode_valid: bool;
+        do_reset: bool;
+        do_fail: bool;
+        target: LateralMode;
+        do_engage: bool;
+        do_swap: bool;
+        do_push: bool;
+        new_active: LateralMode;)
+    (activate #300 $StackOps
+       if do_reset
+       then
+         {
+           diagram
+             (#301 expr !prev_stack
+             #pragma diagram {"xy":"h-39500;v2500","wh":"14000;3200"} #end)
+             (#302 block Stack::clear
+             #pragma diagram {"xy":"h-13500;v2500","wh":"20000;8000"} #end)
+             (#303 block Stack::push
+             #pragma diagram {"xy":"h16500;v-500","wh":"22000;12000"} #end)
+             (#304 expr ModeValue::MANUAL
+             #pragma diagram {"xy":"h-13500;v-3600","wh":"20000;3200"} #end)
+             (#305 def stack
+             #pragma diagram {"xy":"h41500;v-500","wh":"10000;3200"} #end)
+             
+             (#310 wire #301 => #302 .(s_in))
+             (#311 wire #302 .(s_out) => #303 .(s_in)
+             #pragma diagram {"wp":"v-550|#302 #303"} #end)
+             (#312 wire #304 => #303 .(v))
+             (#313 wire #303 .(s_out) => #305)
+         #pragma diagram {"xy":"h0;v-36450","wh":"97000;17000"} #end
+         }
+       elsif do_fail
+       then
+         {
+           diagram
+             (#320 expr !prev_stack
+             #pragma diagram {"xy":"h-39500;v0","wh":"14000;3200"} #end)
+             (#321 block Stack::pop
+             #pragma diagram {"xy":"h-13500;v0","wh":"20000;10000"} #end)
+             (#322 def stack
+             #pragma diagram {"xy":"h10500;v0","wh":"10000;3200"} #end)
+             
+             (#323 wire #320 => #321 .(s_in))
+             (#324 wire #321 .(s_out) => #322)
+         #pragma diagram {"xy":"h0;v-17250","wh":"97000;14000"} #end
+         }
+       elsif do_swap
+       then
+         {
+           diagram
+             (#330 expr !prev_stack
+             #pragma diagram {"xy":"h-39500;v2000","wh":"14000;3200"} #end)
+             (#331 block Stack::pop
+             #pragma diagram {"xy":"h-13500;v2000","wh":"20000;10000"} #end)
+             (#332 block Stack::push
+             #pragma diagram {"xy":"h16500;v-1000","wh":"22000;12000"} #end)
+             (#333 expr target
+             #pragma diagram {"xy":"h-13500;v-5100","wh":"10000;3200"} #end)
+             (#334 def stack
+             #pragma diagram {"xy":"h41500;v-1000","wh":"10000;3200"} #end)
+             
+             (#335 wire #330 => #331 .(s_in))
+             (#336 wire #331 .(s_out) => #332 .(s_in)
+             #pragma diagram {"wp":"v-1050|#331 #332"} #end)
+             (#337 wire #333 => #332 .(v))
+             (#338 wire #332 .(s_out) => #334)
+         #pragma diagram {"xy":"h0;v2450","wh":"97000;18000"} #end
+         }
+       elsif do_push
+       then
+         {
+           diagram
+             (#340 expr !prev_stack
+             #pragma diagram {"xy":"h-39500;v3000","wh":"14000;3200"} #end)
+             (#341 block Stack::push
+             #pragma diagram {"xy":"h-12500;v0","wh":"22000;12000"} #end)
+             (#342 expr target
+             #pragma diagram {"xy":"h-39500;v-3000","wh":"10000;3200"} #end)
+             (#343 def stack
+             #pragma diagram {"xy":"h12500;v0","wh":"10000;3200"} #end)
+             
+             (#344 wire #340 => #341 .(s_in))
+             (#345 wire #342 => #341 .(v))
+             (#346 wire #341 .(s_out) => #343)
+         #pragma diagram {"xy":"h0;v23150","wh":"97000;16000"} #end
+         }
+       else
+         {
+           diagram
+             (#370 expr !prev_stack
+             #pragma diagram {"xy":"h-39500;v0","wh":"14000;3200"} #end)
+             (#371 def stack
+             #pragma diagram {"xy":"h-18500;v0","wh":"10000;3200"} #end)
+             
+             (#372 wire #370 => #371)
+         #pragma diagram {"xy":"h0;v38450","wh":"97000;7200"} #end
+         }
+     #pragma diagram {"xy":"H-49500;V70000","wh":"97000;97600"} #end)
+}

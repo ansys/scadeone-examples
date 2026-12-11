@@ -1,0 +1,32 @@
+-- version swan: 2027.0 graph: 2.2
+use STACK::ModeStack::Value as V;
+
+const N: uint32 = 8;
+
+type value = V::t;
+
+type t = {sz:uint32, v: value^N};
+
+type push_status = StackFull {} | Pushed {};
+
+type poppeek_status = Value {value} | StackEmpty {};
+
+const empty = {sz: 0, v: V::d ^ N } : t;
+
+function is_empty (s: t;)
+  returns (e:bool;);
+
+function clear (s_in *: t;)
+  returns (s_out at s_in:t;);
+
+function push (s_in *: t delay0;
+               v : value delay0;)
+  returns (s_out at s_in:t;
+           status: push_status;);
+
+function pop (s_in *: t delay0;)
+  returns (s_out at s_in:t;
+           status: poppeek_status;);
+
+function peek (s_in: t delay0;)
+  returns (status: poppeek_status;);
