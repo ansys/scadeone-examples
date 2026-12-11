@@ -1,0 +1,250 @@
+-- version swan: 2027.0 graph: 2.1 swant: 1.1
+use AirportSearch;
+
+use Airport;
+
+use Airports;
+
+use Str32;
+
+function db_real ()
+  returns (base: Airports::t;)
+{
+  diagram
+    (let
+         name_lhr = Str32::mk<<15>>(['L','O','N','D','O','N',' ','H','E','A','T','H','R','O','W']);
+         name_lys = Str32::mk<<18>>(['L','Y','O','N',' ','S','A','I','N','T',' ','E','X','U','P','E','R','Y']);
+         name_mrs = Str32::mk<<18>>(['M','A','R','S','E','I','L','L','E',' ','P','R','O','V','E','N','C','E']);
+         name_nce = Str32::mk<<16>>(['N','I','C','E',' ','C','O','T','E',' ','D',' ','A','Z','U','R']);
+         name_cdg = Str32::mk<<23>>(['P','A','R','I','S',' ','C','H','A','R','L','E','S',' ','D','E',' ','G','A','U','L','L','E']);
+         name_ory = Str32::mk<<10>>(['P','A','R','I','S',' ','O','R','L','Y']);
+         ap_lhr = {icao: ['E','G','L','L'], name: name_lhr, lat: 0.0, lon: 0.0, elev_ft: 0}: Airport::t;
+         ap_lys = {icao: ['L','F','L','L'], name: name_lys, lat: 0.0, lon: 0.0, elev_ft: 0}: Airport::t;
+         ap_mrs = {icao: ['L','F','M','L'], name: name_mrs, lat: 0.0, lon: 0.0, elev_ft: 0}: Airport::t;
+         ap_nce = {icao: ['L','F','M','N'], name: name_nce, lat: 0.0, lon: 0.0, elev_ft: 0}: Airport::t;
+         ap_cdg = {icao: ['L','F','P','G'], name: name_cdg, lat: 0.0, lon: 0.0, elev_ft: 0}: Airport::t;
+         ap_ory = {icao: ['L','F','P','O'], name: name_ory, lat: 0.0, lon: 0.0, elev_ft: 0}: Airport::t;
+         -- Insertion order is deliberately unsorted; Airports::add re-sorts by
+         -- ICAO key, so the final base.v order is the sorted one documented above.
+         pairs = [ {k: ['L','F','P','G'], v: ap_cdg}: Airports::pair,
+                   {k: ['E','G','L','L'], v: ap_lhr}: Airports::pair,
+                   {k: ['L','F','P','O'], v: ap_ory}: Airports::pair,
+                   {k: ['L','F','M','N'], v: ap_nce}: Airports::pair,
+                   {k: ['L','F','L','L'], v: ap_lys}: Airports::pair,
+                   {k: ['L','F','M','L'], v: ap_mrs}: Airports::pair ];
+         -- Fold Airports::add over the pairs, carrying the dict as `last 'apts`
+         -- (same sequential pattern as FMS DB::load). This is schedulable,
+         -- unlike a combinational cascade of the stateful `add`.
+         base = (forward <<6>> with [P] = pairs;
+                    let apts, _ = Airports::add(last 'apts, P.k, P.v);
+                    returns (apts: last = Airports::empty));
+    #pragma diagram {"xy":"H-200000;V-40000","wh":"180000;60000"} #end)
+    
+    (var
+        name_lhr;
+        name_lys;
+        name_mrs;
+        name_nce;
+        name_cdg;
+        name_ory;
+        ap_lhr;
+        ap_lys;
+        ap_mrs;
+        ap_nce;
+        ap_cdg;
+        ap_ory;
+        pairs;)
+}
+
+_harness search_db_functional
+{
+  diagram
+    (#0 def _stop_condition
+    #pragma diagram {"xy":"H120000;V0","wh":"20000;3200"} #end)
+    (#1 expr _current_cycle >= 3
+    #pragma diagram {"xy":"H90000;V0","wh":"20000;3200"} #end)
+    (let base = db_real();
+    #pragma diagram {"xy":"H-300000;V-60000","wh":"50000;3200"} #end)
+    (let
+         pat_paris  = Str32::mk<<5>>(['P','A','R','I','S']);
+         pat_london = Str32::mk<<6>>(['L','O','N','D','O','N']);
+         pat_zzz    = Str32::mk<<3>>(['Z','Z','Z']);
+    #pragma diagram {"xy":"H-300000;V-42000","wh":"60000;15000"} #end)
+    (let
+         pat = if _current_cycle = 1 then pat_paris
+               else if _current_cycle = 2 then pat_london
+               else pat_zzz;
+    #pragma diagram {"xy":"H-300000;V-16000","wh":"54000;15000"} #end)
+    (let
+         exp_count = if _current_cycle = 1 then 2_ui32
+                     else if _current_cycle = 2 then 1_ui32
+                     else 0_ui32;
+         exp_items = if _current_cycle = 1 then [4_ui32, 5_ui32, 0_ui32, 0_ui32]
+                     else [0_ui32, 0_ui32, 0_ui32, 0_ui32];
+    #pragma diagram {"xy":"H-300000;V13000","wh":"80000;26000"} #end)
+    (#2 block AirportSearch::search_db
+    #pragma swt under_test #end
+    #pragma diagram {"xy":"H-180000;V-20000","wh":"40000;24000"} #end)
+    (#3 expr base
+    #pragma diagram {"xy":"H-225000;V-14000","wh":"16000;3200"} #end)
+    (#4 expr pat
+    #pragma diagram {"xy":"H-225000;V-26000","wh":"16000;3200"} #end)
+    (#5 def res
+    #pragma diagram {"xy":"H-136000;V-20000","wh":"16000;3200"} #end)
+    (let
+         ok_count = res.count = exp_count;
+         ok_items = res.items = exp_items;
+    #pragma diagram {"xy":"H-300000;V40000","wh":"60000;12000"} #end)
+    (#7 expr ok_count
+    #pragma diagram {"xy":"H-180000;V20000","wh":"16000;3200"} #end)
+    (assert $count_matches: #8 ; 
+      where
+        (#8 group)
+    #pragma diagram {"xy":"H-150000;V20000"} #end)
+    (#9 expr ok_items
+    #pragma diagram {"xy":"H-180000;V30000","wh":"16000;3200"} #end)
+    (assert $items_match: #10 ; 
+      where
+        (#10 group)
+    #pragma diagram {"xy":"H-150000;V30000"} #end)
+    
+    (#11 wire #1 => #0)
+    (#12 wire #3 => #2 .(base))
+    (#13 wire #4 => #2 .(pat))
+    (#14 wire #2 => #5
+    #pragma diagram {"wp":"v0|#2 #5"} #end)
+    (#15 wire #7 => #8)
+    (#16 wire #9 => #10)
+    
+    (var
+        base;
+        pat_paris;
+        pat_london;
+        pat_zzz;
+        pat;
+        exp_count;
+        exp_items;
+        res;
+        ok_count;
+        ok_items;)
+}
+
+_harness search_db_timing_small
+{
+  diagram
+    (#0 def _stop_condition
+    #pragma diagram {"xy":"H120000;V0","wh":"20000;3200"} #end)
+    (#1 expr _current_cycle >= 2
+    #pragma diagram {"xy":"H90000;V0","wh":"20000;3200"} #end)
+    (let base = db_real();
+    #pragma diagram {"xy":"H-300000;V-60000","wh":"50000;3200"} #end)
+    (let pat = Str32::mk<<5>>(['P','A','R','I','S']);
+    #pragma diagram {"xy":"H-300000;V-42000","wh":"60000;3200"} #end)
+    (#2 block AirportSearch::search_db
+    #pragma swt under_test #end
+    #pragma diagram {"xy":"H-180000;V-20000","wh":"40000;24000"} #end)
+    (#3 expr base
+    #pragma diagram {"xy":"H-225000;V-14000","wh":"16000;3200"} #end)
+    (#4 expr pat
+    #pragma diagram {"xy":"H-225000;V-26000","wh":"16000;3200"} #end)
+    (#5 def res
+    #pragma diagram {"xy":"H-136000;V-20000","wh":"16000;3200"} #end)
+    (#6 expr res.count = 2_ui32
+    #pragma diagram {"xy":"H-180000;V20000","wh":"16000;3200"} #end)
+    (assert $paris_count: #7 ; 
+      where
+        (#7 group)
+    #pragma diagram {"xy":"H-150000;V20000"} #end)
+    
+    (#11 wire #1 => #0)
+    (#12 wire #3 => #2 .(base))
+    (#13 wire #4 => #2 .(pat))
+    (#14 wire #2 => #5
+    #pragma diagram {"wp":"v0|#2 #5"} #end)
+    (#15 wire #6 => #7)
+    
+    (var
+        base;
+        pat;
+        res;)
+}
+
+_harness search_db_timing_bulk
+{
+  diagram
+    (#0 def _stop_condition
+    #pragma diagram {"xy":"H120000;V0","wh":"20000;3200"} #end)
+    (#1 expr _current_cycle >= 2000
+    #pragma diagram {"xy":"H90000;V0","wh":"20000;3200"} #end)
+    (let base = db_real();
+    #pragma diagram {"xy":"H-300000;V-60000","wh":"50000;3200"} #end)
+    (let pat = Str32::mk<<5>>(['P','A','R','I','S']);
+    #pragma diagram {"xy":"H-300000;V-42000","wh":"60000;3200"} #end)
+    (#2 block AirportSearch::search_db
+    #pragma swt under_test #end
+    #pragma diagram {"xy":"H-180000;V-20000","wh":"40000;24000"} #end)
+    (#3 expr base
+    #pragma diagram {"xy":"H-225000;V-14000","wh":"16000;3200"} #end)
+    (#4 expr pat
+    #pragma diagram {"xy":"H-225000;V-26000","wh":"16000;3200"} #end)
+    (#5 def res
+    #pragma diagram {"xy":"H-136000;V-20000","wh":"16000;3200"} #end)
+    (#6 expr res.count = 2_ui32
+    #pragma diagram {"xy":"H-180000;V20000","wh":"16000;3200"} #end)
+    (assert $paris_count: #7 ; 
+      where
+        (#7 group)
+    #pragma diagram {"xy":"H-150000;V20000"} #end)
+    
+    (#11 wire #1 => #0)
+    (#12 wire #3 => #2 .(base))
+    (#13 wire #4 => #2 .(pat))
+    (#14 wire #2 => #5
+    #pragma diagram {"wp":"v0|#2 #5"} #end)
+    (#15 wire #6 => #7)
+    
+    (var
+        base;
+        pat;
+        res;)
+}
+
+_harness search_db_timing_big
+{
+  diagram
+    (#0 def _stop_condition
+    #pragma diagram {"xy":"H120000;V0","wh":"20000;3200"} #end)
+    (#1 expr _current_cycle >= 22
+    #pragma diagram {"xy":"H90000;V0","wh":"20000;3200"} #end)
+    (let base = db_real();
+    #pragma diagram {"xy":"H-300000;V-60000","wh":"50000;3200"} #end)
+    (let pat = Str32::mk<<5>>(['P','A','R','I','S']);
+    #pragma diagram {"xy":"H-300000;V-42000","wh":"60000;3200"} #end)
+    (#2 block AirportSearch::search_db
+    #pragma swt under_test #end
+    #pragma diagram {"xy":"H-180000;V-20000","wh":"40000;24000"} #end)
+    (#3 expr base
+    #pragma diagram {"xy":"H-225000;V-14000","wh":"16000;3200"} #end)
+    (#4 expr pat
+    #pragma diagram {"xy":"H-225000;V-26000","wh":"16000;3200"} #end)
+    (#5 def res
+    #pragma diagram {"xy":"H-136000;V-20000","wh":"16000;3200"} #end)
+    (#6 expr res.count = 2_ui32
+    #pragma diagram {"xy":"H-180000;V20000","wh":"16000;3200"} #end)
+    (assert $paris_count: #7 ; 
+      where
+        (#7 group)
+    #pragma diagram {"xy":"H-150000;V20000"} #end)
+    
+    (#11 wire #1 => #0)
+    (#12 wire #3 => #2 .(base))
+    (#13 wire #4 => #2 .(pat))
+    (#14 wire #2 => #5
+    #pragma diagram {"wp":"v0|#2 #5"} #end)
+    (#15 wire #6 => #7)
+    
+    (var
+        base;
+        pat;
+        res;)
+}

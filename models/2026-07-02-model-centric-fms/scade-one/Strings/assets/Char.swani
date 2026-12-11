@@ -10,3 +10,7 @@ function of_u8 (u : uint8;)
 function to_digit (c:t;)
   returns (digit: uint8;
            is_digit: bool;);
+
+-- ASCII upper-casing: 'a'..'z' -> 'A'..'Z', any other character unchanged.
+function to_upper (c: t;)
+  returns (u: t;);

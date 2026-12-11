@@ -22,3 +22,11 @@ function append_char (s_in: t;
 
 function mk <<N>> (c: Char::t^N;)
   returns (s: t;);
+
+-- ASCII upper-casing of every character (the length is unchanged).
+function to_upper (s_in: t;)
+  returns (s_out: t;);
+
+-- The string up to (excluding) its first NUL character; unchanged if it has none.
+function until_nul (s_in: t;)
+  returns (s_out: t;);

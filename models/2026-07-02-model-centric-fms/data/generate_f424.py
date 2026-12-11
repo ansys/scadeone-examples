@@ -30,9 +30,52 @@ def download_data() -> None:
     print("All files downloaded")
 
 
+# Characters that NFD does not decompose into an ASCII base letter + accent
+# (typographic punctuation, ligatures, stroked letters, ...).
+_ASCII_MAP = str.maketrans(
+    {
+        "\u2010": "-",  # hyphen
+        "\u2011": "-",  # non-breaking hyphen
+        "\u2012": "-",  # figure dash
+        "\u2013": "-",  # en dash
+        "\u2014": "-",  # em dash
+        "\u2212": "-",  # minus sign
+        "\u2018": "'",  # left single quotation mark
+        "\u2019": "'",  # right single quotation mark
+        "\u201a": "'",  # single low-9 quotation mark
+        "\u201c": '"',  # left double quotation mark
+        "\u201d": '"',  # right double quotation mark
+        "\u201e": '"',  # double low-9 quotation mark
+        "\u00ab": '"',  # left-pointing double angle quotation mark
+        "\u00bb": '"',  # right-pointing double angle quotation mark
+        "\u00a0": " ",  # no-break space
+        "\u00df": "SS",  # sharp s
+        "\u00c6": "AE",
+        "\u00e6": "AE",
+        "\u0152": "OE",
+        "\u0153": "OE",
+        "\u00d8": "O",
+        "\u00f8": "O",
+        "\u0141": "L",
+        "\u0142": "L",
+        "\u0110": "D",
+        "\u0111": "D",
+        "\u00d0": "D",  # eth
+        "\u00f0": "D",
+        "\u00de": "TH",  # thorn
+        "\u00fe": "TH",
+        "\u018f": "E",  # schwa
+        "\u0259": "E",
+        "\u00ba": "O",  # masculine ordinal indicator
+        "\u00aa": "A",  # feminine ordinal indicator
+        "\u00b4": "'",  # acute accent (spacing)
+    }
+)
+
+
 def remove_accents(text: str) -> str:
     """Remove accents from text and convert to ASCII."""
-    normalized = unicodedata.normalize("NFD", text)
+    normalized = unicodedata.normalize("NFD", text.translate(_ASCII_MAP))
     ascii_text = "".join(
         char for char in normalized if unicodedata.category(char) != "Mn"
     )

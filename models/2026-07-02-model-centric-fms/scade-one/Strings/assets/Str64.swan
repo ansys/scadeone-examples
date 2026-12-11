@@ -101,3 +101,30 @@ function mk <<N>> (c: Char::t^N;)
     (#6 wire #3 => #2 .(sz))
     (#7 wire #4 => #2 .(cd))
 }
+
+function of_str32 (s: Str32::t;)
+  returns (o: t;)
+{
+  diagram
+    (let o = {sz: s.sz, cd: s.cd @ ('\x00'^(M - Str32::M))} : t;
+    #pragma diagram {"xy":"H-40000;V0"} #end)
+}
+
+function append (s_in: t;
+                 tail: Str32::t;)
+  returns (s_out: t;)
+{
+  diagram
+    (#0 expr forward
+      <<Str32::M>> with <<ii>> [c] = tail.cd;
+      unless ii >= tail.sz
+      diagram
+        (let s = if last 's.sz >= M then last 's else append_char(last 's, c);
+        #pragma diagram {"xy":"h0;v0"} #end)
+      returns (s: last = s_in)
+    #pragma diagram {"xy":"H-40000;V0"} #end)
+    (#1 def s_out
+    #pragma diagram {"xy":"H10000;V0"} #end)
+
+    (#2 wire #0 .(2) => #1)
+}

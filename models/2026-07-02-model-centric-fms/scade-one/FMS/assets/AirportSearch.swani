@@ -1,0 +1,52 @@
+-- version swan: 2027.0 graph: 2.1
+use Str32;
+
+use Airport;
+
+use Airports;
+
+const DB_SIZE: uint32 = 8;
+
+const MAX_RESULTS: uint32 = 4;
+
+const PAT_MAX: uint16 = 32;
+
+const CHUNK: uint32 = 512;
+
+type db = {sz: uint32, airports: Airport::t^DB_SIZE};
+
+type result = {count: uint32, items: uint32^MAX_RESULTS};
+
+function kmp_failure (pat: Str32::t;)
+  returns (fail: uint16^Str32::M;);
+
+function contains (text: Str32::t;
+                   pat: Str32::t;
+                   fail: uint16^Str32::M;)
+  returns (found: bool;);
+
+function search (base: db;
+                 pat: Str32::t;)
+  returns (res: result;);
+
+function search_db (base: Airports::t;
+                    pat: Str32::t;)
+  returns (res: result;);
+
+function scan_chunk (base: Airports::t;
+                     pat: Str32::t;
+                     fail: uint16^Str32::M;
+                     cursorIn: uint32;
+                     countIn: uint32;
+                     itemsIn: uint32^MAX_RESULTS;
+                     nCollectedIn: uint32;)
+  returns (countOut: uint32;
+           itemsOut: uint32^MAX_RESULTS;
+           nCollectedOut: uint32;);
+
+node search_db_incremental (base: Airports::t;
+                            pat: Str32::t;
+                            patChanged: bool;)
+  returns (res: result;
+           busy: bool;
+           done: bool;);

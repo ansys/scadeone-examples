@@ -29,6 +29,12 @@ use Link;
 
 use DbState;
 
+use ICAO;
+
+use AirportSearch;
+
+use Search;
+
 node UA (link_status: Link::status;
          airports *: Airports::t;
          runways *: AirportRunways::t;
@@ -68,10 +74,13 @@ node UA (link_status: Link::status;
                     RT::mk_sp <<2>> (ID::Progress_Bar, [RT::FillIndex {bar_color}, RT::ColorIndex {bar_color}])
                     ]);
                enable_icao = RT::mk_sp <<1>> (ID::ICAO_EditBox, [RT::Enable {T::True}]);
+               enable_search = RT::mk_sp <<1>> (ID::Search_EditBox, [RT::Enable {T::True}]);
                start_spinner = RT::mk_sp <<1>> (ID::Link_Spinner_Anim, [RT::AnimationState {T::Anim_Play}]);
                init = if true -> false 
-                        then Cmds::write <<2>> (!status_cmds, [enable_icao, start_spinner]) 
+                        then Cmds::write <<3>> (!status_cmds, [enable_icao, enable_search, start_spinner]) 
                         else status_cmds;
+               search_cmds, search_refresh, search_icaos = Search::search_panel(airports, search_pattern, search_changed);
+               ua_cmds = if search_refresh then Cmds::write <<2>> (!ua_cmds_base, search_cmds) else ua_cmds_base;
                 link_command = Link::Send {layer_id: 0x01_ui8, context_nb: ctx, nb_cmds: ua_cmds.sz, cmds: ua_cmds.values};
            #pragma diagram {"xy":"h-353958;v-194475","wh":"112000;19095"} #end)
            
@@ -84,9 +93,16 @@ node UA (link_status: Link::status;
                bar_color;
                status_cmds;
                enable_icao;
+               enable_search;
                start_spinner;
                init;
-               ua_cmds;)
+               ua_cmds;
+               ua_cmds_base;
+               search_pattern last = Str::empty;
+               search_changed default = false;
+               search_cmds;
+               search_refresh;
+               search_icaos last = ICAO::empty ^ AirportSearch::MAX_RESULTS;)
            (activate #10 when link_status match
               | Link::Received {blk} :
                 {
@@ -102,11 +118,28 @@ node UA (link_status: Link::status;
                                  (activate #13 when we.event match
                                     | RT::Selection {} :
                                       {
-                                      #pragma diagram {"xy":"h0;v-92557","wh":"118000;6400"} #end
+                                      #pragma diagram {"xy":"h0;v-147820","wh":"212000;6400"} #end
                                       }
                                     | RT::StringChange {s} :
                                       {
-                                      #pragma diagram {"xy":"h0;v-81957","wh":"118000;6400"} #end
+                                        diagram
+                                          (activate #45
+                                             if we.wid = ID::Search_EditBox
+                                             then
+                                               {
+                                                 diagram
+                                                   (let
+                                                       pattern_from_command = s;
+                                                       changed_from_command = true;
+                                                   #pragma diagram {"xy":"h0;v0","wh":"34000;6078"} #end)
+                                               #pragma diagram {"xy":"h0;v-3120","wh":"38000;10078"} #end
+                                               }
+                                             else
+                                               {
+                                               #pragma diagram {"xy":"h0;v8819","wh":"38000;6400"} #end
+                                               }
+                                           #pragma diagram {"xy":"h-85000;v0","wh":"38000;24038"} #end)
+                                      #pragma diagram {"xy":"h0;v-126901","wh":"212000;28038"} #end
                                       }
                                     | RT::StringConfirmed {s} :
                                       {
@@ -121,7 +154,7 @@ node UA (link_status: Link::status;
                                                         {
                                                           diagram
                                                             (let set_name = RT::mk_sp <<1>> (ID::APT_Name_Label, [RT::String {Str::t group (apt.name)}]);
-                                                            #pragma diagram {"xy":"h-5000;v-26835","wh":"92000;3200"} #end)
+                                                            #pragma diagram {"xy":"h-5000;v-25800","wh":"92000;3200"} #end)
                                                             
                                                             (var
                                                                 set_name;)
@@ -139,17 +172,17 @@ node UA (link_status: Link::status;
                                                                      (var
                                                                          set_combo;
                                                                          set_bc;)
-                                                                 #pragma diagram {"xy":"h0;v-2170","wh":"106000;24954"} #end
+                                                                 #pragma diagram {"xy":"h0;v-2091","wh":"106000;24954"} #end
                                                                  }
                                                                | AirportRunways::None :
                                                                  {
                                                                    diagram
                                                                      (let cmd_buf = Cmds::write <<1>> (last 'cmd_buf, [set_name]);
-                                                                     #pragma diagram {"xy":"h0;v0","wh":"60000;3200"} #end)
-                                                                 #pragma diagram {"xy":"h0;v17766","wh":"106000;7200"} #end
+                                                                     #pragma diagram {"xy":"h-21000;v0","wh":"60000;3200"} #end)
+                                                                 #pragma diagram {"xy":"h0;v17686","wh":"106000;7200"} #end
                                                                  }
-                                                             #pragma diagram {"xy":"h0;v5078","wh":"106000;42733"} #end)
-                                                        #pragma diagram {"xy":"h0;v-5469","wh":"110000;61572"} #end
+                                                             #pragma diagram {"xy":"h0;v6113","wh":"106000;42575"} #end)
+                                                        #pragma diagram {"xy":"h0;v-5389","wh":"110000;58800"} #end
                                                         }
                                                       | Airports::None {} :
                                                         {
@@ -157,47 +190,46 @@ node UA (link_status: Link::status;
                                                             (let
                                                                 reset_icao = RT::mk_sp <<1>> (ID::ICAO_EditBox, [RT::LabelString {Str::t group (Str::mk <<4>> (last 'current_runways.d[0].icao))}]);
                                                                 cmd_buf = Cmds::write <<1>> (last 'cmd_buf, [reset_icao]);
-                                                            #pragma diagram {"xy":"h-5000;v0","wh":"86000;9797"} #end)
+                                                            #pragma diagram {"xy":"h-10000;v0","wh":"86000;9797"} #end)
                                                             
                                                             (var
                                                                 reset_icao;)
-                                                        #pragma diagram {"xy":"h0;v36075","wh":"110000;13797"} #end
+                                                        #pragma diagram {"xy":"h0;v34609","wh":"110000;13797"} #end
                                                         }
-                                                    #pragma diagram {"xy":"h0;v-3270","wh":"110000;85948"} #end)
-                                               #pragma diagram {"xy":"h0;v-3370","wh":"114000;96488"} #end
+                                                    #pragma diagram {"xy":"h0;v0","wh":"110000;83017"} #end)
+                                               #pragma diagram {"xy":"h0;v-3120","wh":"114000;87017"} #end
                                                }
                                              else
                                                {
-                                               #pragma diagram {"xy":"h0;v52274","wh":"114000;6400"} #end
+                                               #pragma diagram {"xy":"h0;v47288","wh":"114000;6400"} #end
                                                }
-                                           #pragma diagram {"xy":"h0;v0","wh":"114000;110947"} #end)
-                                      #pragma diagram {"xy":"h0;v-17084","wh":"118000;114947"} #end
+                                           #pragma diagram {"xy":"h-47000;v0","wh":"114000;100976"} #end)
+                                      #pragma diagram {"xy":"h0;v-56694","wh":"212000;104976"} #end
                                       }
                                     | RT::StateChange {toggle_state} :
                                       {
-                                      #pragma diagram {"xy":"h0;v47790","wh":"118000;6400"} #end
+                                      #pragma diagram {"xy":"h0;v2694","wh":"212000;6400"} #end
                                       }
                                     | RT::SelEntryChange {rw_idx} :
                                       {
                                         diagram
-                                          (activate #31
-                                             if we.wid = ID::RWY_ComboBox
-                                             then
+                                          (activate #31 when sel_target(we.wid) match
+                                             | SelRunway :
                                                {
                                                  diagram
                                                    (let cmd_buf = Cmds::write <<6>> (last 'cmd_buf, runway_info(rw));
-                                                   #pragma diagram {"xy":"h-23143;v-10813","wh":"72000;3200"} #end)
+                                                   #pragma diagram {"xy":"h-66000;v-6342","wh":"72000;3200"} #end)
                                                    (#33 def rw
-                                                   #pragma diagram {"xy":"h47143;v8913"} #end)
+                                                   #pragma diagram {"xy":"h7000;v4442"} #end)
                                                    (#34 expr last 'current_runways.d
-                                                   #pragma diagram {"xy":"h-37857;v7013","wh":"26000;3200"} #end)
+                                                   #pragma diagram {"xy":"h-89000;v2542","wh":"26000;3200"} #end)
                                                    (#35 expr #36 .[#37] default last 'current_runways.d[0]
                                                      where
                                                        (#36 group)
                                                        (#37 group)
-                                                   #pragma diagram {"xy":"h10143;v8913","wh":"46000;7000"} #end)
+                                                   #pragma diagram {"xy":"h-36500;v4442","wh":"46000;7000"} #end)
                                                    (#38 expr rw_idx - 1
-                                                   #pragma diagram {"xy":"h-31857;v10813","wh":"14000;3200"} #end)
+                                                   #pragma diagram {"xy":"h-83000;v6342","wh":"14000;3200"} #end)
                                                    
                                                    (#39 wire #35 => #33)
                                                    (#40 wire #34 => #36)
@@ -205,88 +237,158 @@ node UA (link_status: Link::status;
                                                    
                                                    (var
                                                        rw;)
-                                               #pragma diagram {"xy":"h0;v-3371","wh":"106286;28826"} #end
+                                               #pragma diagram {"xy":"h0;v-40982","wh":"208000;19884"} #end
                                                }
-                                              else
-                                                {
-                                                #pragma diagram {"xy":"h0;v18442","wh":"106286;6400"} #end
-                                                }
-                                            #pragma diagram {"xy":"h0;v0","wh":"106286;43286"} #end)
-                                       #pragma diagram {"xy":"h0;v78833","wh":"118000;47286"} #end
-                                       }
-                                     | RT::AnimationStatusChange {st} :
-                                       {
-                                         diagram
-                                           (activate #42
-                                              if we.wid = ID::Link_Spinner_Anim and st = T::Anim_Completed
-                                              then
-                                                {
-                                                  diagram
-                                                    (let cmd_buf = Cmds::write <<1>> (last 'cmd_buf, [start_spinner]);
-                                                    #pragma diagram {"xy":"h0;v0"} #end)
-                                                }
-                                              else
-                                                {
-                                                }
-                                            #pragma diagram {"xy":"h0;v0"} #end)
-                                       #pragma diagram {"xy":"h0;v130000"} #end
-                                       }
-                                  #pragma diagram {"xy":"h0;v0","wh":"118000;204952"} #end)
-                             #pragma diagram {"xy":"h0;v-17841","wh":"122000;208952"} #end
+                                             | SelSearch :
+                                               {
+                                                 diagram
+                                                   (#46 expr last 'search_icaos
+                                                   #pragma diagram {"xy":"h-35107;v30042","wh":"22000;3200"} #end)
+                                                   (#47 expr #48 .[#49] default ICAO::empty
+                                                     where
+                                                       (#48 group)
+                                                       (#49 group)
+                                                   #pragma diagram {"xy":"h8393;v31942","wh":"32000;7000"} #end)
+                                                   (#50 expr rw_idx - 1
+                                                   #pragma diagram {"xy":"h-31107;v33842","wh":"14000;3200"} #end)
+                                                   (#51 def sel_icao
+                                                   #pragma diagram {"xy":"h46893;v31942","wh":"12000;3200"} #end)
+                                                   
+                                                   (#54 wire #46 => #48)
+                                                   (#55 wire #50 => #49)
+                                                   (#56 wire #47 => #51)
+                                                   
+                                                   (var
+                                                       sel_icao;)
+                                                   (activate #52 when Airports::find(airports, sel_icao) match
+                                                      | Airports::Value {apt} :
+                                                        {
+                                                          diagram
+                                                            (let
+                                                                sel_name = RT::mk_sp <<1>> (ID::APT_Name_Label, [RT::String {Str::t group (apt.name)}]);
+                                                                sel_icao_box = RT::mk_sp <<1>> (ID::ICAO_EditBox, [RT::LabelString {Str::t group (Str::mk <<4>> (apt.icao))}]);
+                                                            #pragma diagram {"xy":"h2400;v17134","wh":"112000;6078"} #end)
+                                                            
+                                                            (var
+                                                                sel_name;
+                                                                sel_icao_box;)
+                                                            (activate #53 when AirportRunways::find(runways, apt.icao) match
+                                                               | AirportRunways::Value {rw_set} :
+                                                                 {
+                                                                   diagram
+                                                                     (let
+                                                                         runways_from_command = rw_set;
+                                                                         sel_combo = RT::mk_sp <<4>> (ID::RWY_ComboBox, [RT::Enable {T::True}, RT::EntryList {StrArray::t group (Runways::ids_as_string_array(rw_set))}, RT::NumberOfEntries {rw_set.sz}, RT::SelectedEntry {0}]);
+                                                                         sel_bc = RT::mk_sp <<1>> (ID::RWY_Info_BasicContainer, [RT::Visible {true}]);
+                                                                         cmd_buf = Cmds::write <<10>> (last 'cmd_buf, [sel_icao_box, sel_name, sel_combo, sel_bc] @ runway_info(rw_set.d[0]));
+                                                                     #pragma diagram {"xy":"h0;v0","wh":"196000;9797"} #end)
+                                                                     
+                                                                     (var
+                                                                         sel_combo;
+                                                                         sel_bc;)
+                                                                 #pragma diagram {"xy":"h0;v-2091","wh":"200000;13797"} #end
+                                                                 }
+                                                               | AirportRunways::None :
+                                                                 {
+                                                                   diagram
+                                                                     (let cmd_buf = Cmds::write <<2>> (last 'cmd_buf, [sel_icao_box, sel_name]);
+                                                                     #pragma diagram {"xy":"h-61000;v0","wh":"74000;3200"} #end)
+                                                                 #pragma diagram {"xy":"h0;v12108","wh":"200000;7200"} #end
+                                                                 }
+                                                             #pragma diagram {"xy":"h0;v-4466","wh":"200000;31416"} #end)
+                                                        #pragma diagram {"xy":"h0;v-1691","wh":"204000;44347"} #end
+                                                        }
+                                                      | Airports::None {} :
+                                                        {
+                                                        #pragma diagram {"xy":"h0;v27383","wh":"204000;6400"} #end
+                                                        }
+                                                    #pragma diagram {"xy":"h0;v-4858","wh":"204000;61166"} #end)
+                                               #pragma diagram {"xy":"h0;v10101","wh":"208000;74883"} #end
+                                               }
+                                             | SelOther :
+                                               {
+                                               #pragma diagram {"xy":"h0;v54443","wh":"208000;6400"} #end
+                                               }
+                                           #pragma diagram {"xy":"h0;v0","wh":"208000;115286"} #end)
+                                      #pragma diagram {"xy":"h0;v69237","wh":"212000;119286"} #end
+                                      }
+                                    | RT::AnimationStatusChange {st} :
+                                      {
+                                        diagram
+                                          (activate #42
+                                             if we.wid = ID::Link_Spinner_Anim and st = T::Anim_Completed
+                                             then
+                                               {
+                                                 diagram
+                                                   (let cmd_buf = Cmds::write <<1>> (last 'cmd_buf, [start_spinner]);
+                                                   #pragma diagram {"xy":"h0;v0","wh":"66000;3200"} #end)
+                                               #pragma diagram {"xy":"h0;v-3120","wh":"70000;7200"} #end
+                                               }
+                                             else
+                                               {
+                                               #pragma diagram {"xy":"h0;v7380","wh":"70000;6400"} #end
+                                               }
+                                           #pragma diagram {"xy":"h-69000;v0","wh":"70000;21159"} #end)
+                                      #pragma diagram {"xy":"h0;v145159","wh":"212000;25159"} #end
+                                      }
+                                  #pragma diagram {"xy":"h0;v0","wh":"212000;315477"} #end)
+                             #pragma diagram {"xy":"h0;v-16841","wh":"216000;319477"} #end
                              }
                            | RT::CDSNotification :
                              {
-                             #pragma diagram {"xy":"h0;v94036","wh":"122000;6400"} #end
+                             #pragma diagram {"xy":"h0;v149798","wh":"216000;6400"} #end
                              }
                            | RT::ErrorNotification :
                              {
-                             #pragma diagram {"xy":"h0;v104636","wh":"122000;6400"} #end
+                             #pragma diagram {"xy":"h0;v159898","wh":"216000;6400"} #end
                              }
                            | RT::SetParameter :
                              {
-                             #pragma diagram {"xy":"h0;v115236","wh":"122000;6400"} #end
+                             #pragma diagram {"xy":"h0;v169998","wh":"216000;6400"} #end
                              }
                            | RT::UARequest :
                              {
-                             #pragma diagram {"xy":"h0;v125836","wh":"122000;6400"} #end
+                             #pragma diagram {"xy":"h0;v180098","wh":"216000;6400"} #end
                              }
-                         #pragma diagram {"xy":"h0;v0","wh":"122000;258071"} #end)
+                         #pragma diagram {"xy":"h0;v0","wh":"216000;366596"} #end)
                       returns (runways_from_command: last = last 'current_runways,
-                               cmd_buf: last = init)
-                    #pragma diagram {"xy":"h259442;v90859","wh":"130600;275771"} #end)
-                    (#15 def current_runways, ua_cmds
-                    #pragma diagram {"xy":"h357342;v90859","wh":"28000;3200"} #end)
+                               cmd_buf: last = init,
+                               pattern_from_command: last = last 'search_pattern,
+                               changed_from_command: last = false)
+                    #pragma diagram {"xy":"h254442;v108190","wh":"224600;384296"} #end)
+                    (#15 def current_runways, ua_cmds_base, search_pattern, search_changed
+                    #pragma diagram {"xy":"h397242;v108190","wh":"28000;3200"} #end)
                     
-                    (#16 wire #11 .(2, 3) => #15
-                    #pragma diagram {"wp":"v0|#11 #15"} #end)
+                    (#16 wire #11 .(2, 3, 4, 5) => #15
+                    #pragma diagram {"wp":"v-0|#11 #15"} #end)
                     
                     (var
                         current_runways last = Runways::empty;)
-                #pragma diagram {"xy":"h0;v-7541","wh":"28000;6400"} #end
+                #pragma diagram {"xy":"h0;v-13230","wh":"28000;6400"} #end
                 #pragma diagram detached #end
                 }
               | Link::Connected :
                 {
                   diagram
-                    (let ua_cmds = init;
+                    (let ua_cmds_base = init;
                     #pragma diagram {"xy":"h0;v0","wh":"22000;3200"} #end)
-                #pragma diagram {"xy":"h0;v2959","wh":"28000;7200"} #end
+                #pragma diagram {"xy":"h0;v-2570","wh":"28000;7200"} #end
                 }
               | Link::Disconnected :
                 {
                   diagram
-                    (let ua_cmds = init;
+                    (let ua_cmds_base = init;
                     #pragma diagram {"xy":"h0;v0","wh":"22000;3200"} #end)
-                #pragma diagram {"xy":"h0;v13859","wh":"28000;7200"} #end
+                #pragma diagram {"xy":"h0;v8489","wh":"28000;7200"} #end
                 }
               | Link::Error {e} :
                 {
                   diagram
-                    (let ua_cmds = init;
+                    (let ua_cmds_base = init;
                     #pragma diagram {"xy":"h0;v0","wh":"22000;3200"} #end)
-                #pragma diagram {"xy":"h0;v24759","wh":"28000;7200"} #end
+                #pragma diagram {"xy":"h0;v19549","wh":"28000;7200"} #end
                 }
-            #pragma diagram {"xy":"h-389760;v-161857","wh":"28000;45819"} #end)
+            #pragma diagram {"xy":"h-389760;v-156168","wh":"28000;46297"} #end)
        :1: #5 until if ((
                         case link_status of 
                         | Link::Connected {}: true 
@@ -365,3 +467,16 @@ function runway_info (rw: Runway::t;)
     (var
         color;)
 }
+
+type selection_target = enum {SelRunway, SelSearch, SelOther};
+
+{text%
+      -- Which list a SelEntryChange event comes from: the runway combo, the airport
+      -- search result list, or another widget.
+      function sel_target (wid: uint16;)
+        returns (target: selection_target;)
+      {
+        let target = if wid = ID::RWY_ComboBox then SelRunway
+                     else if wid = ID::Search_Results then SelSearch
+                     else SelOther;
+      }%text}

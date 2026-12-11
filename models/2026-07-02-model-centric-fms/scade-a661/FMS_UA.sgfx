@@ -448,20 +448,20 @@
                                 <intprop name="WidgetIdent">32</intprop>
                                 <enumprop name="Visible">A661_TRUE</enumprop>
                                 <enumprop name="MotionAllowed">A661_TRUE</enumprop>
-                                <intprop name="PosX">9120</intprop>
+                                <intprop name="PosX">8900</intprop>
                                 <intprop name="PosY">0</intprop>
-                                <intprop name="SizeX">2280</intprop>
+                                <intprop name="SizeX">2500</intprop>
                                 <intprop name="SizeY">840</intprop>
                                 <intprop name="RotationAngle">0</intprop>
                                 <intprop name="StyleSet">50</intprop>
-                                <enumprop name="Alignment">A661_LEFT</enumprop>
+                                <enumprop name="Alignment">A661_RIGHT</enumprop>
                                 <floatprop name="Value">0.0</floatprop>
-                                <intprop name="LegendAreaSizeX">800</intprop>
+                                <intprop name="LegendAreaSizeX">1000</intprop>
                                 <intprop name="MaxFormatStringLength">16</intprop>
                                 <intprop name="MaxLegendStringLength">16</intprop>
                                 <enumprop name="LegendPosition">A661_RIGHT</enumprop>
-                                <stringprop name="FormatString">___#</stringprop>
-                                <stringprop name="LegendString">APs</stringprop>
+                                <stringprop name="FormatString">____#</stringprop>
+                                <stringprop name="LegendString"> APs</stringprop>
                             </model>
                         </widget>
                         <widget name="RW_Count_NumericReadout" oid="f101d6ba-3858-4211-9953-6d8b2926a9c3" exclude="false" type="NumericReadout">
@@ -469,20 +469,20 @@
                                 <intprop name="WidgetIdent">33</intprop>
                                 <enumprop name="Visible">A661_TRUE</enumprop>
                                 <enumprop name="MotionAllowed">A661_TRUE</enumprop>
-                                <intprop name="PosX">11600</intprop>
+                                <intprop name="PosX">11500</intprop>
                                 <intprop name="PosY">0</intprop>
-                                <intprop name="SizeX">2280</intprop>
+                                <intprop name="SizeX">2500</intprop>
                                 <intprop name="SizeY">840</intprop>
                                 <intprop name="RotationAngle">0</intprop>
                                 <intprop name="StyleSet">50</intprop>
-                                <enumprop name="Alignment">A661_LEFT</enumprop>
+                                <enumprop name="Alignment">A661_RIGHT</enumprop>
                                 <floatprop name="Value">0.0</floatprop>
-                                <intprop name="LegendAreaSizeX">800</intprop>
+                                <intprop name="LegendAreaSizeX">1000</intprop>
                                 <intprop name="MaxFormatStringLength">16</intprop>
                                 <intprop name="MaxLegendStringLength">16</intprop>
                                 <enumprop name="LegendPosition">A661_RIGHT</enumprop>
                                 <stringprop name="FormatString">____#</stringprop>
-                                <stringprop name="LegendString">RWs</stringprop>
+                                <stringprop name="LegendString"> RWs</stringprop>
                             </model>
                         </widget>
                     </children>
@@ -534,9 +534,121 @@
                         <intprop name="AnimationRepetition">0</intprop>
                     </model>
                 </widget>
+                <widget name="Search_Label" oid="476607a2-54e3-4f58-a5cd-423660a0a143" exclude="false" type="Label">
+                    <model>
+                        <intprop name="WidgetIdent">50</intprop>
+                        <enumprop name="Anonymous">A661_TRUE</enumprop>
+                        <enumprop name="Visible">A661_TRUE</enumprop>
+                        <intprop name="PosX">600</intprop>
+                        <intprop name="PosY">1400</intprop>
+                        <intprop name="SizeX">3000</intprop>
+                        <intprop name="SizeY">800</intprop>
+                        <intprop name="RotationAngle">0</intprop>
+                        <intprop name="StyleSet">1</intprop>
+                        <intprop name="MaxStringLength">32</intprop>
+                        <enumprop name="MotionAllowed">A661_TRUE</enumprop>
+                        <intprop name="Font">0</intprop>
+                        <intprop name="ColorIndex">1</intprop>
+                        <enumprop name="Alignment">A661_LEFT</enumprop>
+                        <stringprop name="LabelString">Name search</stringprop>
+                    </model>
+                </widget>
+                <widget name="Search_EditBox" oid="989b3fa5-8bba-41a5-a5d4-b2f2f304e854" exclude="false" type="EditBoxText">
+                    <model>
+                        <intprop name="WidgetIdent">51</intprop>
+                        <enumprop name="Enable">A661_FALSE</enumprop>
+                        <enumprop name="Visible">A661_TRUE</enumprop>
+                        <intprop name="PosX">4000</intprop>
+                        <intprop name="PosY">1400</intprop>
+                        <intprop name="SizeX">6400</intprop>
+                        <intprop name="SizeY">800</intprop>
+                        <intprop name="StyleSet">110</intprop>
+                        <intprop name="NextFocusedWidget">53</intprop>
+                        <intprop name="StartCursorPos">0</intprop>
+                        <intprop name="MaxStringLength">20</intprop>
+                        <enumprop name="AutomaticFocusMotion">A661_FALSE</enumprop>
+                        <enumprop name="ReportAllChanges">A661_EDB_ALL_CHANGE</enumprop>
+                        <enumprop name="Alignment">A661_LEFT</enumprop>
+                        <stringprop name="LabelString"/>
+                    </model>
+                </widget>
+                <widget name="Search_Count_Label" oid="4d3a3521-d6da-4c7f-a1f4-44fa0b40c428" exclude="false" type="NumericReadout">
+                    <model>
+                        <intprop name="WidgetIdent">52</intprop>
+                        <enumprop name="Visible">A661_FALSE</enumprop>
+                        <enumprop name="MotionAllowed">A661_TRUE</enumprop>
+                        <intprop name="PosX">10600</intprop>
+                        <intprop name="PosY">1400</intprop>
+                        <intprop name="SizeX">4400</intprop>
+                        <intprop name="SizeY">800</intprop>
+                        <intprop name="RotationAngle">0</intprop>
+                        <intprop name="StyleSet">50</intprop>
+                        <enumprop name="Alignment">A661_RIGHT</enumprop>
+                        <floatprop name="Value">0.0</floatprop>
+                        <intprop name="LegendAreaSizeX">1600</intprop>
+                        <intprop name="MaxFormatStringLength">16</intprop>
+                        <intprop name="MaxLegendStringLength">16</intprop>
+                        <enumprop name="LegendPosition">A661_RIGHT</enumprop>
+                        <stringprop name="FormatString">____#</stringprop>
+                        <stringprop name="LegendString"> found</stringprop>
+                    </model>
+                </widget>
+                <widget name="Search_Frame" oid="04b41d25-9f12-4f54-a7c7-f4e48dd5fdb9" exclude="false" type="GpLine">
+                    <model>
+                        <intprop name="WidgetIdent">54</intprop>
+                        <enumprop name="Anonymous">A661_TRUE</enumprop>
+                        <enumprop name="Visible">A661_TRUE</enumprop>
+                        <intprop name="PosXStart">600</intprop>
+                        <intprop name="PosYStart">5300</intprop>
+                        <intprop name="PosXEnd">15000</intprop>
+                        <intprop name="PosYEnd">5300</intprop>
+                        <intprop name="StyleSet">4</intprop>
+                        <intprop name="ColorIndex">9</intprop>
+                        <enumprop name="Halo">A661_FALSE</enumprop>
+                    </model>
+                </widget>
+                <widget name="Search_Results" oid="b0984a0b-e720-4e09-a8b5-cc47e68e49db" exclude="false" type="ScrollList">
+                    <model>
+                        <intprop name="WidgetIdent">53</intprop>
+                        <enumprop name="Enable">A661_TRUE</enumprop>
+                        <enumprop name="Visible">A661_FALSE</enumprop>
+                        <intprop name="PosX">600</intprop>
+                        <intprop name="PosY">2400</intprop>
+                        <intprop name="SizeX">14400</intprop>
+                        <intprop name="SizeY">3200</intprop>
+                        <intprop name="StyleSet">110</intprop>
+                        <intprop name="NextFocusedWidget">2</intprop>
+                        <intprop name="MaxNumberOfEntries">4</intprop>
+                        <intprop name="NumberOfEntries">0</intprop>
+                        <intprop name="SelectedEntry">0</intprop>
+                        <intprop name="MaxStringLength">48</intprop>
+                        <intprop name="FirstAccessibleEntry">1</intprop>
+                        <intprop name="FirstVisibleEntry">1</intprop>
+                        <enumprop name="VerticalScroll">A661_RIGHT</enumprop>
+                        <enumprop name="Alignment">A661_LEFT</enumprop>
+                        <enumprop name="FlagReportVisibleEntry">A661_FALSE</enumprop>
+                        <enumprop name="AutomaticFocusMotion">A661_FALSE</enumprop>
+                        <arrayprop name="DefaultStyleText">
+                            <intprop name="1">27</intprop>
+                            <intprop name="2">65</intprop>
+                            <intprop name="3">1</intprop>
+                            <intprop name="4">0</intprop>
+                            <intprop name="5">0</intprop>
+                            <intprop name="6">0</intprop>
+                            <intprop name="7">0</intprop>
+                            <intprop name="8">0</intprop>
+                            <intprop name="9">0</intprop>
+                            <intprop name="10">0</intprop>
+                            <intprop name="11">0</intprop>
+                            <intprop name="12">0</intprop>
+                        </arrayprop>
+                        <arrayprop name="EnableArray"/>
+                        <arrayprop name="LabelStringArray"/>
+                    </model>
+                </widget>
             </children>
         </A661Layer>
     </children>
 </specification>
 
-<!-- crc32 : 1851058050 -->
+<!-- crc32 : 1723814434 -->

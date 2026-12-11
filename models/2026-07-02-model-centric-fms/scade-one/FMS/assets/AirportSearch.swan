@@ -1,0 +1,311 @@
+-- version swan: 2027.0 graph: 2.1
+use Char;
+
+use Str32;
+
+use Airport;
+
+use Airports;
+
+function kmp_back (jIn: uint16;
+                   cu: uint8;
+                   pat: Str32::t;
+                   fail: uint16^Str32::M;)
+  returns (jOut: uint16;)
+{
+  diagram
+    (#0 expr forward
+      <<Str32::M>>
+      diagram
+        (let
+            j = if last 'j > 0 and Char::to_u8((pat.cd.[last 'j] default '\x00')) <> cu
+                then (fail.[last 'j - 1] default 0)
+                else last 'j;
+        #pragma diagram {"xy":"h0;v0","wh":"78000;7938"} #end)
+      until last 'j = 0 or Char::to_u8((pat.cd.[last 'j] default '\x00')) = cu
+      returns (j: last = jIn)
+    #pragma diagram {"xy":"H0;V0","wh":"86600;23938"} #end)
+    (#1 def jOut
+    #pragma diagram {"xy":"H63800;V0"} #end)
+    
+    (#2 wire #0 .(2) => #1
+    #pragma diagram {"wp":"v0|#0 #1"} #end)
+}
+
+function kmp_failure (pat: Str32::t;)
+  returns (fail: uint16^Str32::M;)
+{
+  diagram
+    (#0 expr forward
+      <<2 * Str32::M>>
+      diagram
+        (let
+            -- Compared character codes this step (meaningful only for ii < pat.sz).
+            eq = Char::to_u8((pat.cd.[last 'ii] default '\x00'))
+                 = Char::to_u8((pat.cd.[last 'll] default '\x00'));
+            -- Next len: advance on match; else back off via fail[len-1]; else 0.
+            ll = if last 'ii >= pat.sz then last 'll
+                 else if eq then last 'll + 1
+                 else if last 'll <> 0 then ((last 'fl).[last 'll - 1] default 0)
+                 else 0;
+            -- i advances on a match or on the zero-len mismatch branch.
+            ii = if last 'ii >= pat.sz then last 'ii
+                 else if eq then last 'ii + 1
+                 else if last 'll <> 0 then last 'ii
+                 else last 'ii + 1;
+            -- fail[i] is final when i advances; otherwise kept.
+            fl = if last 'ii >= pat.sz then last 'fl
+                 else if eq then ((last 'fl) with [last 'ii] = last 'll + 1)
+                 else if last 'll <> 0 then last 'fl
+                 else ((last 'fl) with [last 'ii] = 0);
+        #pragma diagram {"xy":"h0;v0","wh":"76000;35830"} #end)
+        
+        (var
+            eq;)
+      returns (ii: last = 1,
+               ll: last = 0,
+               fl: last = 0 ^ Str32::M)
+    #pragma diagram {"xy":"H0;V0","wh":"84600;51830"} #end)
+    (#1 def fail
+    #pragma diagram {"xy":"H62800;V0"} #end)
+    
+    (#2 wire #0 .(3) => #1
+    #pragma diagram {"wp":"v0|#0 #1"} #end)
+}
+
+function contains (text: Str32::t;
+                   pat: Str32::t;
+                   fail: uint16^Str32::M;)
+  returns (found: bool;)
+{
+  diagram
+    (#0 expr forward
+      <<Str32::M>> with <<tt>>
+      diagram
+        (let
+            -- Current text character code (guarded for tt >= text.sz).
+            cu = Char::to_u8((text.cd.[tt] default '\x00'));
+            -- Backtrack, then advance j if the character matches pat.cd[jb].
+            jb = kmp_back(last 'j, cu, pat, fail);
+            j = if tt >= text.sz then last 'j
+                else if Char::to_u8((pat.cd.[jb] default '\x00')) = cu then jb + 1
+                else jb;
+            f = if tt >= text.sz then last 'f else last 'f or (j = pat.sz);
+        #pragma diagram {"xy":"h0;v0","wh":"74000;17235"} #end)
+        
+        (var
+            cu;
+            jb;)
+      until tt >= text.sz - 1 or last 'f
+      returns (j: last = 0,
+               f: last = false)
+    #pragma diagram {"xy":"H0;V0","wh":"82600;33235"} #end)
+    (#1 def scan_found
+    #pragma diagram {"xy":"H64800;V0","wh":"14000;3200"} #end)
+    (let found = if pat.sz = 0 then true else scan_found;
+    #pragma diagram {"xy":"H16550;V19500","wh":"54000;3200"} #end)
+    
+    (#2 wire #0 .(3) => #1
+    #pragma diagram {"wp":"v0|#0 #1"} #end)
+    
+    (var
+        scan_found;)
+}
+
+function search (base: db;
+                 pat: Str32::t;)
+  returns (res: result;)
+{
+  diagram
+    (let fail_tab = kmp_failure(pat);
+    #pragma diagram {"xy":"H0;V0","wh":"36000;3200"} #end)
+    (#0 expr forward
+      <<DB_SIZE>> with <<ii>>
+      diagram
+        (let
+            -- Does this airport's name contain the pattern? (padding = false)
+            is_match = ii < base.sz
+                       and contains((base.airports.[ii] default Airport::d).name, pat, fail_tab);
+            count = if is_match then last 'count + 1 else last 'count;
+            items = if is_match and last 'n_collected < MAX_RESULTS
+                    then ((last 'items) with [last 'n_collected] = ii)
+                    else last 'items;
+            n_collected = if is_match and last 'n_collected < MAX_RESULTS
+                          then last 'n_collected + 1
+                          else last 'n_collected;
+        #pragma diagram {"xy":"h0;v0","wh":"88000;20954"} #end)
+        
+        (var
+            is_match;)
+      returns (count: last = 0,
+               items: last = 0 ^ MAX_RESULTS,
+               n_collected: last = 0)
+    #pragma diagram {"xy":"H-18350;V20900","wh":"96600;36954"} #end)
+    (#1 def cnt, idx_items
+    #pragma diagram {"xy":"H55450;V20900","wh":"18000;3200"} #end)
+    (let res = {count: cnt, items: idx_items}: result;
+    #pragma diagram {"xy":"H100;V42500","wh":"50000;3200"} #end)
+    
+    (#2 wire #0 .(1, 2) => #1
+    #pragma diagram {"wp":"v0|#0 #1"} #end)
+    
+    (var
+        fail_tab;
+        cnt;
+        idx_items;)
+}
+
+function search_db (base: Airports::t;
+                    pat: Str32::t;)
+  returns (res: result;)
+{
+  diagram
+    (let fail_tab = kmp_failure(pat);
+    #pragma diagram {"xy":"H0;V0","wh":"36000;3200"} #end)
+    (#0 expr forward
+      <<Airports::N>> with <<ii>>
+      diagram
+        (let
+            -- Does this airport's name contain the pattern? (padding = false)
+            is_match = ii < base.sz
+                       and contains((base.v.[ii] default Airport::d).name, pat, fail_tab);
+            count = if is_match then last 'count + 1 else last 'count;
+            items = if is_match and last 'n_collected < MAX_RESULTS
+                    then ((last 'items) with [last 'n_collected] = ii)
+                    else last 'items;
+            n_collected = if is_match and last 'n_collected < MAX_RESULTS
+                          then last 'n_collected + 1
+                          else last 'n_collected;
+        #pragma diagram {"xy":"h0;v0","wh":"80000;20954"} #end)
+        
+        (var
+            is_match;)
+      returns (count: last = 0,
+               items: last = 0 ^ MAX_RESULTS,
+               n_collected: last = 0)
+    #pragma diagram {"xy":"H-18350;V20900","wh":"88600;36954"} #end)
+    (#1 def cnt, idx_items
+    #pragma diagram {"xy":"H51450;V20900","wh":"18000;3200"} #end)
+    (let res = {count: cnt, items: idx_items}: result;
+    #pragma diagram {"xy":"H100;V42500","wh":"50000;3200"} #end)
+    
+    (#2 wire #0 .(1, 2) => #1
+    #pragma diagram {"wp":"v0|#0 #1"} #end)
+    
+    (var
+        fail_tab;
+        cnt;
+        idx_items;)
+}
+
+function scan_chunk (base: Airports::t;
+                     pat: Str32::t;
+                     fail: uint16^Str32::M;
+                     cursorIn: uint32;
+                     countIn: uint32;
+                     itemsIn: uint32^MAX_RESULTS;
+                     nCollectedIn: uint32;)
+  returns (countOut: uint32;
+           itemsOut: uint32^MAX_RESULTS;
+           nCollectedOut: uint32;)
+{
+  diagram
+    (#0 expr forward
+      <<CHUNK>> with <<jj>>
+      diagram
+        (let
+            idx = cursorIn + jj;
+            is_match = idx < base.sz
+                       and contains((base.v.[idx] default Airport::d).name, pat, fail);
+            count = if is_match then last 'count + 1 else last 'count;
+            items = if is_match and last 'n_collected < MAX_RESULTS
+                    then ((last 'items) with [last 'n_collected] = idx)
+                    else last 'items;
+            n_collected = if is_match and last 'n_collected < MAX_RESULTS
+                          then last 'n_collected + 1
+                          else last 'n_collected;
+        #pragma diagram {"xy":"h0;v0","wh":"78000;20954"} #end)
+        
+        (var
+            idx;
+            is_match;)
+      returns (count: last = countIn,
+               items: last = itemsIn,
+               n_collected: last = nCollectedIn)
+    #pragma diagram {"xy":"H0;V0","wh":"86600;36954"} #end)
+    (#1 def countOut, itemsOut, nCollectedOut
+    #pragma diagram {"xy":"H77800;V0","wh":"36000;3200"} #end)
+    
+    (#2 wire #0 .(1, 2, 3) => #1
+    #pragma diagram {"wp":"v0|#0 #1"} #end)
+}
+
+node search_db_incremental (base: Airports::t;
+                            pat: Str32::t;
+                            patChanged: bool;)
+  returns (res: result;
+           busy: bool;
+           done: bool;)
+{
+  diagram
+    (var
+        cursor: uint32 last = 0;
+        count: uint32 last = 0;
+        items: uint32^MAX_RESULTS last = 0 ^ MAX_RESULTS;
+        n_collected: uint32 last = 0;
+        fail: uint16^Str32::M last = 0 ^ Str32::M;
+        finished: bool;)
+    (automaton #0 $search
+       initial state #1 Idle
+       #pragma diagram {"xy":"h-51500;v8222","wh":"74000;28954"} #end :
+         diagram
+           (let
+               -- No scanning: hold the scan state, publish the last result.
+               cursor = last 'cursor;
+               count = last 'count;
+               items = last 'items;
+               n_collected = last 'n_collected;
+               fail = last 'fail;
+               finished = false;
+               busy = false;
+               done = false;
+               res = {count: last 'count, items: last 'items}: result;
+           #pragma diagram {"xy":"h0;v0","wh":"66000;20954"} #end)
+       state #2 Searching
+       #pragma diagram {"xy":"h45500;v8222","wh":"86000;40111"} #end :
+         diagram
+           (let
+               -- Reset on the restart cycle (patChanged), else carry the state.
+               cursor_in = if patChanged then 0 else last 'cursor;
+               count_in = if patChanged then 0 else last 'count;
+               items_in = if patChanged then 0 ^ MAX_RESULTS else last 'items;
+               n_collected_in = if patChanged then 0 else last 'n_collected;
+               -- Fail table computed once, on the restart cycle.
+               fail = if patChanged then kmp_failure(pat) else last 'fail;
+               -- Bounded work: CHUNK airports from cursor_in.
+               count, items, n_collected = scan_chunk(base, pat, fail, cursor_in,
+                                                      count_in, items_in, n_collected_in);
+               cursor = cursor_in + CHUNK;
+               -- Done once the advanced cursor covers the whole database.
+               finished = cursor_in + CHUNK >= base.sz;
+               busy = true;
+               done = finished;
+               res = {count: count, items: items}: result;
+           #pragma diagram {"xy":"h0;v0","wh":"78000;32111"} #end)
+           
+           (var
+               cursor_in;
+               count_in;
+               items_in;
+               n_collected_in;)
+       :1: #1 unless if (patChanged)
+       restart #2
+       #pragma diagram {"tp":"h37000;v0|#1 h-43000;v0|#2"} #end;
+       :1: #2 unless if (patChanged)
+       restart #2
+       #pragma diagram {"tp":"h-22025;v-20055|#2 v-2000 h44025 h22000;v-20055|#2"} #end;
+       :2: #2 until if (finished)
+       restart #1
+       #pragma diagram {"tp":"h0;v-20055|#2 v-16445 h-97000 h0;v-14477|#1"} #end;
+     #pragma diagram {"xy":"H0;V0","wh":"185000;64555"} #end)
+}

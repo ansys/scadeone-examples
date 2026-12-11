@@ -101,3 +101,35 @@ function mk <<N>> (c: Char::t^N;)
     (#6 wire #3 => #2 .(sz))
     (#7 wire #4 => #2 .(cd))
 }
+
+function to_upper (s_in: t;)
+  returns (s_out: t;)
+{
+  diagram
+    (let s_out = (s_in with .cd = (map Char::to_upper) <<M>> (s_in.cd));
+    #pragma diagram {"xy":"H-40000;V0"} #end)
+}
+
+{text%
+function until_nul (s_in: t;)
+  returns (s_out: t;)
+{
+    -- Length = index of the first NUL within the used part (sz if none).
+    var len: uint16;
+    let _, len = forward <<M>> with <<ii>> [c] = s_in.cd;
+                let found = last 'found or (ii < s_in.sz and Char::to_u8(c) = 0);
+                let n = if found then last 'n else (if ii < s_in.sz then ii + 1 else last 'n);
+                returns (found: last = false, n: last = 0);
+    -- Characters beyond the new length are cleared, so the result is a
+    -- normalised string (equal to the same text built with mk).
+    let s_out = {sz: len,
+                 cd: (mapi clear_from) <<M>> (s_in.cd, len ^ M)} : t;
+}%text}
+
+{text%
+-- Character ii of a string kept if ii < len, NUL otherwise.
+function clear_from (ii: uint16; c: Char::t; len: uint16;)
+  returns (o: Char::t;)
+{
+    let o = if ii < len then c else Char::of_u8(0);
+}%text}

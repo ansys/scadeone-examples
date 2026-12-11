@@ -3,6 +3,8 @@ use Str32 as Str;
 
 use Str32Array as StrArray;
 
+use Str64Array;
+
 use A661::Types as T;
 
 function mk_block <<NB_CMDS>> (layer_id: uint8;
@@ -46,6 +48,12 @@ type rt_param =
   | LegendString {Str::t}
 
   | EntryList {StrArray::t}
+  -- Same A661_STRING_ARRAY parameter with longer (64-char) entries, for rich-text
+  -- ScrollList lines (escape sequences + text).
+  | RichEntryList {Str64Array::t}
+  -- A661_ENABLE_ENTRY_ARRAY with entries 1..n all enabled: list entries the
+  -- crew can select (a ScrollList entry is not selectable otherwise).
+  | EnableEntries {uint16}
 
   | PosX {int32}
   | PosY {int32}

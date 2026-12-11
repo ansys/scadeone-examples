@@ -14,3 +14,7 @@ const DARKEST_AMBER = 37_ui8;
 const DARKEST_CYAN = 67_ui8;
 
 const DARKER_RED = 26_ui8;
+
+const WHITE = 1_ui8;
+
+const CYAN = 61_ui8;

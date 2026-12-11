@@ -1,0 +1,12 @@
+-- version swan: 2027.0 graph: 2.1
+use Str64 as Str;
+
+-- Short array of long strings: the rich-text entries of a ScrollList (one line
+-- per entry). Kept small (4 = AirportSearch::MAX_RESULTS) so that a SetParameter
+-- carrying it stays well within an A661 block.
+const M: uint16 = 4;
+
+type t = {sz:uint16, idx: uint16 ^ M, a: Str::t ^ M};
+
+function mk <<N>> (strs: Str::t^N;)
+  returns (o: t;);

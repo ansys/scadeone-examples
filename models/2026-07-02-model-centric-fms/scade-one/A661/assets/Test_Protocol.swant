@@ -13,6 +13,12 @@ use A661::Types as T;
 
 use Str32Array as StrArray;
 
+use Str32;
+
+use Str64;
+
+use Str64Array;
+
 type decode_status = Got { RT::Block_Structure } | NoBlock {};
 
 function B (u: 'U;
@@ -109,45 +115,145 @@ _harness harness_encode_rt_param
     #pragma diagram {"wp":"#27 h15600 v4524 #0"} #end)
 }
 
--- Encoding of the parameters added for the progress bar and the link spinner.
--- Expected bytes are the TAF (SCADE A661 test framework) encoding of the same
--- SetParameter items: EndValue 1550.0 = b5 03 00 00 44 c1 c0 00,
--- AnimationState PLAY = b7 06 01 00, StartAngle 90 deg (fr180) = b4 80 00 00 40 00 00 00.
 _harness encode_progress_and_animation_params
 {
   diagram
     (#0 def _stop_condition
-    #pragma diagram {"xy":"H40000;V0"} #end)
+    #pragma diagram {"xy":"H40000;V0","wh":"20000;3200"} #end)
     (#1 expr _current_cycle >= 3
-    #pragma diagram {"xy":"H8000;V0"} #end)
+    #pragma diagram {"xy":"H2500;V0","wh":"22000;3200"} #end)
     (#6 block Encode::rt_param
     #pragma swt under_test #end
-    #pragma diagram {"xy":"H-30000;V-12000"} #end)
+    #pragma diagram {"xy":"H-19600;V-16770","wh":"20000;14000"} #end)
     (#7 expr RT::EndValue {1550.0}
              pre RT::AnimationState {T::Anim_Play}
              pre RT::StartAngle {0x40000000}
-    #pragma diagram {"xy":"H-80000;V-14000"} #end)
+    #pragma diagram {"xy":"H-114100;V-13270","wh":"40000;6078"} #end)
     (#8 expr !Buf::empty
-    #pragma diagram {"xy":"H-80000;V-8000"} #end)
+    #pragma diagram {"xy":"H-102100;V-20270","wh":"16000;3200"} #end)
     (#9 expr Buf::mk <<8>> ([0xb5, 0x03, 0x00, 0x00, 0x44, 0xc1, 0xc0, 0x00])
              pre Buf::mk <<4>> ([0xb7, 0x06, 0x01, 0x00])
              pre Buf::mk <<8>> ([0xb4, 0x80, 0x00, 0x00, 0x40, 0x00, 0x00, 0x00])
-    #pragma diagram {"xy":"H-80000;V4000"} #end)
+    #pragma diagram {"xy":"H-43600;V-4230","wh":"68000;6078"} #end)
     (#2 expr #10 = #11
       where
         (#10 group)
         (#11 group)
-    #pragma diagram {"xy":"H0;V-4000"} #end)
-    (assert $new_params_encoding: #3 ;
+    #pragma diagram {"xy":"H11900;V-6130"} #end)
+    (assert $new_params_encoding: #3 ; 
       where
         (#3 group)
-    #pragma diagram {"xy":"H30000;V-4000"} #end)
-
+    #pragma diagram {"xy":"H39400;V-6130"} #end)
+    
     (#4 wire #1 => #0)
     (#5 wire #2 => #3)
     (#12 wire #7 => #6 .(msg))
     (#13 wire #8 => #6 .(buf_in))
-    (#14 wire #6 => #10)
+    (#14 wire #6 => #10
+    #pragma diagram {"wp":"v0|#6 h8250 v8740 #10"} #end)
+    (#15 wire #9 => #11)
+}
+
+_harness encode_rich_entry_list
+{
+  diagram
+    (#0 def _stop_condition
+    #pragma diagram {"xy":"H40000;V0","wh":"20000;3200"} #end)
+    (#1 expr _current_cycle >= 1
+    #pragma diagram {"xy":"H2500;V0","wh":"22000;3200"} #end)
+    (let
+        cyan = Str32::mk <<3>> (['\x1B', 'A', '=']);
+        white = Str32::mk <<5>> (['\x1B', 'A', '\x01', ' ', ' ']);
+        line1 = Str64::append(Str64::append(Str64::append(Str64::of_str32(cyan),
+                    Str32::mk <<4>> (['L', 'F', 'B', 'O'])), white),
+                    Str32::mk <<24>> (['T', 'O', 'U', 'L', 'O', 'U', 'S', 'E', '-', 'B', 'L', 'A',
+                                       'G', 'N', 'A', 'C', ' ', 'A', 'I', 'R', 'P', 'O', 'R', 'T']));
+        line2 = Str64::append(Str64::append(Str64::append(Str64::of_str32(cyan),
+                    Str32::mk <<4>> (['L', 'F', 'T', 'H'])), white),
+                    Str32::mk <<21>> (['T', 'O', 'U', 'L', 'O', 'N', '-', 'H', 'Y', 'E', 'R', 'E',
+                                       'S', ' ', 'A', 'I', 'R', 'P', 'O', 'R', 'T']));
+    #pragma diagram {"xy":"H-120000;V-9600","wh":"96000;20954"} #end)
+    (#7 expr RT::RichEntryList {Str64Array::t group (Str64Array::mk <<2>> ([line1, line2]))}
+    #pragma diagram {"xy":"H-102050;V13926","wh":"80000;3200"} #end)
+    (#6 block Encode::rt_param
+    #pragma swt under_test #end
+    #pragma diagram {"xy":"H22450;V10426","wh":"20000;14000"} #end)
+    (#8 expr !Buf::empty
+    #pragma diagram {"xy":"H-70050;V6926","wh":"16000;3200"} #end)
+    (#9 expr Buf::mk <<88>> ([
+                  0xB4, 0xA0, 0x00, 0x02,
+                  0x00, 0x00, 0x00, 0x25,
+                  0x1B, 0x41, 0x3D, 0x4C, 0x46, 0x42, 0x4F, 0x1B, 0x41, 0x01, 0x20, 0x20,
+                  0x54, 0x4F, 0x55, 0x4C, 0x4F, 0x55, 0x53, 0x45, 0x2D, 0x42, 0x4C, 0x41,
+                  0x47, 0x4E, 0x41, 0x43, 0x20, 0x41, 0x49, 0x52, 0x50, 0x4F, 0x52, 0x54,
+                  0x00, 0x00, 0x00, 0x00,
+                  0x00, 0x01, 0x00, 0x22,
+                  0x1B, 0x41, 0x3D, 0x4C, 0x46, 0x54, 0x48, 0x1B, 0x41, 0x01, 0x20, 0x20,
+                  0x54, 0x4F, 0x55, 0x4C, 0x4F, 0x4E, 0x2D, 0x48, 0x59, 0x45, 0x52, 0x45,
+                  0x53, 0x20, 0x41, 0x49, 0x52, 0x50, 0x4F, 0x52, 0x54, 0x00, 0x00, 0x00])
+    #pragma diagram {"xy":"H-6550;V30404","wh":"78000;20954"} #end)
+    (#2 expr #10 = #11
+      where
+        (#10 group)
+        (#11 group)
+    #pragma diagram {"xy":"H53950;V28504"} #end)
+    (assert $rich_entry_list_encoding: #3 ; 
+      where
+        (#3 group)
+    #pragma diagram {"xy":"H81450;V28504"} #end)
+    
+    (#4 wire #1 => #0)
+    (#5 wire #2 => #3)
+    (#12 wire #7 => #6 .(msg))
+    (#13 wire #8 => #6 .(buf_in))
+    (#14 wire #6 => #10
+    #pragma diagram {"wp":"v-0|#6 h8250 v16178 #10"} #end)
+    (#15 wire #9 => #11)
+    
+    (var
+        cyan;
+        white;
+        line1;
+        line2;)
+}
+
+_harness encode_enable_entries
+{
+  diagram
+    (#0 def _stop_condition
+    #pragma diagram {"xy":"H40000;V0","wh":"20000;3200"} #end)
+    (#1 expr _current_cycle >= 1
+    #pragma diagram {"xy":"H2500;V0","wh":"22000;3200"} #end)
+    (#7 expr RT::EnableEntries {4}
+    #pragma diagram {"xy":"H-60000;V-12000","wh":"24000;3200"} #end)
+    (#6 block Encode::rt_param
+    #pragma swt under_test #end
+    #pragma diagram {"xy":"H-19600;V-16770","wh":"20000;14000"} #end)
+    (#8 expr !Buf::empty
+    #pragma diagram {"xy":"H-60000;V-6000","wh":"16000;3200"} #end)
+    (#9 expr Buf::mk <<20>> ([
+                  0xB1, 0xA8, 0x00, 0x04,
+                  0x00, 0x01, 0x01, 0x00,
+                  0x00, 0x02, 0x01, 0x00,
+                  0x00, 0x03, 0x01, 0x00,
+                  0x00, 0x04, 0x01, 0x00])
+    #pragma diagram {"xy":"H-60000;V6000","wh":"32000;11657"} #end)
+    (#2 expr #10 = #11
+      where
+        (#10 group)
+        (#11 group)
+    #pragma diagram {"xy":"H11900;V-6130"} #end)
+    (assert $enable_entries_encoding: #3 ; 
+      where
+        (#3 group)
+    #pragma diagram {"xy":"H39400;V-6130"} #end)
+    
+    (#4 wire #1 => #0)
+    (#5 wire #2 => #3)
+    (#12 wire #7 => #6 .(msg))
+    (#13 wire #8 => #6 .(buf_in))
+    (#14 wire #6 => #10
+    #pragma diagram {"wp":"v0|#6 h18000 #10"} #end)
     (#15 wire #9 => #11)
 }
 
@@ -169,8 +275,7 @@ _harness harness_encode_runtime_command
                   B(widget_id, 8), B(widget_id, 0), 0x00, 0x00, 
                   0xb5, 0x30, 0x01, 0x00, -- VISIBLE TRUE
                   0xb4, 0x90, 0x00, 0x06, 0x48, 0x65, 0x6C, 0x6C, 0x6f, 0x00, 0x00, 0x00, -- STRING HELLO
-                  0xb1, 0x60, 0x0C, 0x00]) -- COLOR INDEX 12
-                  
+                  0xb1, 0x60, 0x0C, 0x00])
     #pragma diagram {"xy":"H-55725;V44204","wh":"90000;11657"} #end)
     (#17 expr #18 = #19
       where
@@ -493,7 +598,7 @@ _harness test_decode
                                    we.event = RT::Selection {} 
                                    and 
                                    we.wid = 0x0004;
-                              #pragma diagram {"xy":"h0;v-0","wh":"36000;7938"} #end)
+                              #pragma diagram {"xy":"h0;v0","wh":"36000;7938"} #end)
                           #pragma diagram {"xy":"h0;v-17159","wh":"40000;11938"} #end
                           }
                         | RT::CDSNotification :
@@ -563,9 +668,6 @@ _harness test_decode
         buf_sz;)
 }
 
--- AnimationStatusChange(COMPLETED) raised by the spinner AnimationRotation
--- (widget 43 = 0x002B) at the end of its single turn. Bytes as emitted by the
--- SCADE A661 server: event 0xE509, 1-byte status (1 = COMPLETED) + 1 pad byte.
 _harness test_decode_animation_completed
 {
   diagram
@@ -575,15 +677,16 @@ _harness test_decode_animation_completed
       diagram
         (#1 block Decode::frame
         #pragma swt under_test #end
-        #pragma diagram {"xy":"h0;v0"} #end)
+        #pragma diagram {"xy":"h-27062;v-53647","wh":"20000;14000"} #end)
         (#2 expr b
-        #pragma diagram {"xy":"h-20000;v0"} #end)
+        #pragma diagram {"xy":"h-57562;v-53647"} #end)
         (#3 def br
-        #pragma diagram {"xy":"h20000;v0"} #end)
-
+        #pragma diagram {"xy":"h3438;v-53647"} #end)
+        
         (#4 wire #2 => #1)
-        (#5 wire #1 => #3)
-
+        (#5 wire #1 => #3
+        #pragma diagram {"wp":"v0|#1 #3"} #end)
+        
         (var
             br;)
         (activate #7 when br match
@@ -600,37 +703,46 @@ _harness test_decode_animation_completed
                             diagram
                               (let found = we.wid = 0x002B
                                            and we.event = RT::AnimationStatusChange {T::Anim_Completed};
-                              #pragma diagram {"xy":"h0;v0"} #end)
+                              #pragma diagram {"xy":"h0;v0","wh":"74000;4219"} #end)
+                          #pragma diagram {"xy":"h0;v-16841","wh":"78000;8219"} #end
                           }
                         | RT::CDSNotification :
                           {
+                          #pragma diagram {"xy":"h0;v-5831","wh":"78000;6400"} #end
                           }
                         | RT::ErrorNotification :
                           {
+                          #pragma diagram {"xy":"h0;v4269","wh":"78000;6400"} #end
                           }
                         | RT::SetParameter :
                           {
+                          #pragma diagram {"xy":"h0;v14369","wh":"78000;6400"} #end
                           }
                         | RT::UARequest :
                           {
+                          #pragma diagram {"xy":"h0;v24469","wh":"78000;6400"} #end
                           }
-                      #pragma diagram {"xy":"h0;v0"} #end)
+                      #pragma diagram {"xy":"h0;v0","wh":"78000;55338"} #end)
                    returns (found: last = false)
-                 #pragma diagram {"xy":"h0;v0"} #end)
+                 #pragma diagram {"xy":"h-15250;v0","wh":"86600;73038"} #end)
                  (#8 def completed
-                 #pragma diagram {"xy":"h30000;v0"} #end)
-
-                 (#9 wire #6 .(2) => #8)
+                 #pragma diagram {"xy":"h51550;v0","wh":"14000;3200"} #end)
+                 
+                 (#9 wire #6 .(2) => #8
+                 #pragma diagram {"wp":"v0|#6 #8"} #end)
+             #pragma diagram {"xy":"h0;v-6741","wh":"121100;77038"} #end
              }
            | RT::Reading :
              {
+             #pragma diagram {"xy":"h0;v38678","wh":"121100;6400"} #end
              }
            | RT::Error :
              {
+             #pragma diagram {"xy":"h0;v48778","wh":"121100;6400"} #end
              }
-         #pragma diagram {"xy":"h0;v0"} #end)
+         #pragma diagram {"xy":"h1012;v8669","wh":"121100;103957"} #end)
       returns (completed: last = false)
-    #pragma diagram {"xy":"H50000;V0"} #end)
+    #pragma diagram {"xy":"H51938;V5022","wh":"131725;138994"} #end)
     (#10 expr [
                   0xB0, 0x01, 0x00, 0x00,
                   0x00, 0x00, 0x00, 0x18,
@@ -639,22 +751,130 @@ _harness test_decode_animation_completed
                   0xE5, 0x09, 0x01, 0x00,
                   0xD0, 0x00, 0x00, 0x00
               ] @ (0^(1036 - 24))
-    #pragma diagram {"xy":"H-60000;V0"} #end)
+    #pragma diagram {"xy":"H-59212;V-51087","wh":"30000;15376"} #end)
     (#11 def buffer
-    #pragma diagram {"xy":"H-10000;V0"} #end)
+    #pragma diagram {"xy":"H-22712;V-51087","wh":"10000;3200"} #end)
     (#12 def buf_sz
-    #pragma diagram {"xy":"H-10000;V10000"} #end)
+    #pragma diagram {"xy":"H-21212;V-39887","wh":"10000;3200"} #end)
     (#15 expr 24
-    #pragma diagram {"xy":"H-60000;V10000"} #end)
-    (assert $AnimationCompletedDecoded: #14 ;
+    #pragma diagram {"xy":"H-46712;V-39887"} #end)
+    (assert $AnimationCompletedDecoded: #14 ; 
       where
         (#14 group)
-    #pragma diagram {"xy":"H120000;V0"} #end)
-
-    (#16 wire #0 .(2) => #14)
+    #pragma diagram {"xy":"H140300;V5022"} #end)
+    
+    (#16 wire #0 .(2) => #14
+    #pragma diagram {"wp":"v0|#0 #14"} #end)
     (#17 wire #10 => #11)
     (#18 wire #15 => #12)
+    
+    (var
+        buffer;
+        buf_sz;)
+}
 
+_harness test_decode_string_change_nul
+{
+  diagram
+    (#0 expr forward resume
+      <<1036>> with <<ii>> [b] = buffer;
+      unless ii >= buf_sz
+      diagram
+        (#1 block Decode::frame
+        #pragma swt under_test #end
+        #pragma diagram {"xy":"h-27062;v-53647","wh":"20000;14000"} #end)
+        (#2 expr b
+        #pragma diagram {"xy":"h-57562;v-53647"} #end)
+        (#3 def br
+        #pragma diagram {"xy":"h3438;v-53647"} #end)
+        
+        (#4 wire #2 => #1)
+        (#5 wire #1 => #3
+        #pragma diagram {"wp":"v0|#1 #3"} #end)
+        
+        (var
+            br;)
+        (activate #7 when br match
+           | RT::Done {blk} :
+             {
+               diagram
+                 (#6 expr forward
+                   <<RT::MAX_NB_CMDS>> with <<jj>> [cmd] = blk.cmds;
+                   unless jj >= blk.nb_cmds
+                   diagram
+                     (activate #13 when cmd match
+                        | RT::WidgetEvent {we} :
+                          {
+                            diagram
+                              (let found = we.wid = 0x0033
+                                           and we.event = RT::StringChange {Str::t group (Str::mk <<4>> (['T', 'O', 'U', 'L']))};
+                              #pragma diagram {"xy":"h0;v0","wh":"74000;4219"} #end)
+                          #pragma diagram {"xy":"h0;v-16841","wh":"78000;8219"} #end
+                          }
+                        | RT::CDSNotification :
+                          {
+                          #pragma diagram {"xy":"h0;v-5831","wh":"78000;6400"} #end
+                          }
+                        | RT::ErrorNotification :
+                          {
+                          #pragma diagram {"xy":"h0;v4269","wh":"78000;6400"} #end
+                          }
+                        | RT::SetParameter :
+                          {
+                          #pragma diagram {"xy":"h0;v14369","wh":"78000;6400"} #end
+                          }
+                        | RT::UARequest :
+                          {
+                          #pragma diagram {"xy":"h0;v24469","wh":"78000;6400"} #end
+                          }
+                      #pragma diagram {"xy":"h0;v0","wh":"78000;55338"} #end)
+                   returns (found: last = false)
+                 #pragma diagram {"xy":"h-15250;v0","wh":"86600;73038"} #end)
+                 (#8 def completed
+                 #pragma diagram {"xy":"h51550;v0","wh":"14000;3200"} #end)
+                 
+                 (#9 wire #6 .(2) => #8
+                 #pragma diagram {"wp":"v0|#6 #8"} #end)
+             #pragma diagram {"xy":"h0;v-6741","wh":"121100;77038"} #end
+             }
+           | RT::Reading :
+             {
+             #pragma diagram {"xy":"h0;v38678","wh":"121100;6400"} #end
+             }
+           | RT::Error :
+             {
+             #pragma diagram {"xy":"h0;v48778","wh":"121100;6400"} #end
+             }
+         #pragma diagram {"xy":"h1012;v8669","wh":"121100;103957"} #end)
+      returns (completed: last = false)
+    #pragma diagram {"xy":"H51938;V5022","wh":"131725;138994"} #end)
+    (#10 expr [
+                  0xB0, 0x01, 0x20, 0x34,
+                  0x00, 0x00, 0x00, 0x20,
+                  0xCC, 0x01, 0x00, 0x14,
+                  0x00, 0x33, 0x00, 0x00,
+                  0xE0, 0x80, 0x00, 0x05,
+                  0x54, 0x4F, 0x55, 0x4C,
+                  0x00, 0x00, 0x00, 0x00,
+                  0xD0, 0x00, 0x00, 0x00
+              ] @ (0^(1036 - 32))
+    #pragma diagram {"xy":"H-59212;V-51087","wh":"30000;15376"} #end)
+    (#11 def buffer
+    #pragma diagram {"xy":"H-22712;V-51087","wh":"10000;3200"} #end)
+    (#12 def buf_sz
+    #pragma diagram {"xy":"H-21212;V-39887","wh":"10000;3200"} #end)
+    (#15 expr 32
+    #pragma diagram {"xy":"H-46712;V-39887"} #end)
+    (assert $StringChangeWithoutNul: #14 ; 
+      where
+        (#14 group)
+    #pragma diagram {"xy":"H140300;V5022"} #end)
+    
+    (#16 wire #0 .(2) => #14
+    #pragma diagram {"wp":"v0|#0 #14"} #end)
+    (#17 wire #10 => #11)
+    (#18 wire #15 => #12)
+    
     (var
         buffer;
         buf_sz;)

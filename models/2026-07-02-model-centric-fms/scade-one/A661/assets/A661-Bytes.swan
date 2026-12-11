@@ -172,6 +172,68 @@ function ps_StringArray (buf_in * : Buf::t;
     #pragma diagram {"wp":"v850|#1 #2"} #end)
 }
 
+function of_str64 (in: Str64::t;)
+  returns (o: uint8^Str64::M;)
+{
+  diagram
+    (#0 def o
+    #pragma diagram {"xy":"H33350;V8700"} #end)
+    (#5 expr in.cd
+    #pragma diagram {"xy":"H-65450;V8700"} #end)
+    (#6 block (mapi ({op_expr%function ii, c => if ii >= in.sz then 0_ui8 else Char::to_u8(c)%op_expr})) <<Str64::M>>
+    #pragma diagram {"xy":"H-22800;V6700"} #end)
+
+    (#1 wire #6 => #0)
+    (#11 wire #5 => #6 .(c))
+}
+
+function ps_String64 (buf_in * : Buf::t;
+                      ident: uint16;
+                      s: Str64::t;)
+  returns (buf_out at buf_in: Buf::t;)
+{
+  diagram
+    (let buf_out = Buf::write_n <<4 + Str64::M + 4>> (
+                     buf_in: buf_in,
+                     bytes: of_uint16(ident) @ of_uint16(s.sz + 1) @ of_str64(s) @ (0x00^4),
+                     n: 4 + s.sz + 1 + nb_bytes_to_word(s.sz + 1));
+    #pragma diagram {"xy":"H-39100;V-31121"} #end)
+}
+
+function ps_StringArray64 (buf_in * : Buf::t;
+                           ident: uint16;
+                           sa: Str64Array::t;)
+  returns (buf_out at buf_in: Buf::t;)
+{
+  diagram
+    (#1 expr forward
+      <<Str64Array::M>> with <<ii>> [idx] = sa.idx; [s] = sa.a;
+      unless ii >= sa.sz
+      diagram
+        (let buf = ps_String64(last 'buf, idx, s);
+        #pragma diagram {"xy":"h0;v0"} #end)
+      returns (buf: last = Buf::write <<4>> (buf_in, of_uint16(ident) @ of_uint16(sa.sz)))
+    #pragma diagram {"xy":"H-70230;V-21870"} #end)
+    (#2 def buf_out
+    #pragma diagram {"xy":"H-21375;V-21020"} #end)
+
+    (#3 wire #1 .(2) => #2)
+}
+
+{text%
+function ps_TrueArray (buf_in *: Buf::t;
+                       ident: uint16;
+                       n: uint16;)
+  returns (buf_out at buf_in: Buf::t;)
+{
+    -- Header: ident, entry count; then per entry: index (from 1), A661_TRUE, pad.
+    -- A partial forward also returns its stop flag (first output), unused here.
+    let _, buf_out = forward <<StrArray::M>> with <<ii>>
+                       unless ii >= n
+                       let buf = Buf::write <<4>> (last 'buf, of_uint16(ii + 1) @ [of_bool(true), 0_ui8]);
+                     returns (buf: last = Buf::write <<4>> (buf_in, of_uint16(ident) @ of_uint16(n)));
+}%text}
+
 function write_to_buffer <<N, BUF_MAX_SZ>> (to_write: uint8^N;
                                             sz_to_write: 'SZ;
                                             buf_in: uint8^BUF_MAX_SZ;
@@ -523,21 +585,19 @@ node to_str (b: uint8;)
        state #3 Data
        #pragma diagram {"xy":"h24350;v-13950","wh":"55200;29600"} #end :
          diagram
-           (#2 block Str::append_char
-           #pragma diagram {"xy":"h5900;v50","wh":"16000;11100"} #end)
-           (#4 expr Char::of_u8(b)
-           #pragma diagram {"xy":"h-12800;v-3100","wh":"18000;3200"} #end)
-           (#5 expr last's
-           #pragma diagram {"xy":"h-18600;v2350","wh":"10000;3200"} #end)
-           (#6 def s
-           #pragma diagram {"xy":"h19600;v-900"} #end)
-           (let complete = s.sz = sz;
-           #pragma diagram {"xy":"h-2950;v9200","wh":"28000;3200"} #end)
-           
-           (#7 wire #4 => #2 .(c))
-           (#8 wire #5 => #2 .(s_in))
-           (#9 wire #2 => #6
-           #pragma diagram {"wp":"v-950|#2 #6"} #end)
+           (let
+               -- The announced length includes the terminating NUL (A661 strings
+               -- are NUL-terminated): every announced byte is read, but the
+               -- string stops at the first NUL.
+               ended = (b = 0) or (false -> pre ended);
+               s = if ended then last 's else Str::append_char(last 's, Char::of_u8(b));
+               n = 1 -> pre n + 1;
+               complete = n = sz;
+           #pragma diagram {"xy":"h0;v0"} #end)
+
+           (var
+               ended;
+               n;)
        state #10 Overflow
        #pragma diagram {"xy":"h28300;v11550","wh":"46000;14800"} #end :
          diagram

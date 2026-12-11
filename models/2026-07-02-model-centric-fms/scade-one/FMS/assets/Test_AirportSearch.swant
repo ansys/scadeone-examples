@@ -1,0 +1,147 @@
+-- version swan: 2027.0 graph: 2.1 swant: 1.1
+use AirportSearch;
+
+use Airport;
+
+use Str32;
+
+function db_const ()
+  returns (base: AirportSearch::db;)
+{
+  diagram
+    (let
+         name0 = Str32::mk<<23>>(['P','A','R','I','S',' ','C','H','A','R','L','E','S',' ','D','E',' ','G','A','U','L','L','E']);
+         name1 = Str32::mk<<10>>(['P','A','R','I','S',' ','O','R','L','Y']);
+         name2 = Str32::mk<<15>>(['L','O','N','D','O','N',' ','H','E','A','T','H','R','O','W']);
+         name3 = Str32::mk<<14>>(['L','O','N','D','O','N',' ','G','A','T','W','I','C','K']);
+         name4 = Str32::mk<<16>>(['N','I','C','E',' ','C','O','T','E',' ','D',' ','A','Z','U','R']);
+         name5 = Str32::mk<<18>>(['L','Y','O','N',' ','S','A','I','N','T',' ','E','X','U','P','E','R','Y']);
+         name6 = Str32::mk<<16>>(['T','O','U','L','O','U','S','E',' ','B','L','A','G','N','A','C']);
+         name7 = Str32::mk<<18>>(['M','A','R','S','E','I','L','L','E',' ','P','R','O','V','E','N','C','E']);
+         ap0 = {icao: ['P','A','R','1'], name: name0, lat: 0.0, lon: 0.0, elev_ft: 0}: Airport::t;
+         ap1 = {icao: ['P','A','R','2'], name: name1, lat: 0.0, lon: 0.0, elev_ft: 0}: Airport::t;
+         ap2 = {icao: ['L','O','N','1'], name: name2, lat: 0.0, lon: 0.0, elev_ft: 0}: Airport::t;
+         ap3 = {icao: ['L','O','N','2'], name: name3, lat: 0.0, lon: 0.0, elev_ft: 0}: Airport::t;
+         ap4 = {icao: ['N','I','C','E'], name: name4, lat: 0.0, lon: 0.0, elev_ft: 0}: Airport::t;
+         ap5 = {icao: ['L','Y','O','N'], name: name5, lat: 0.0, lon: 0.0, elev_ft: 0}: Airport::t;
+         ap6 = {icao: ['T','O','U','L'], name: name6, lat: 0.0, lon: 0.0, elev_ft: 0}: Airport::t;
+         ap7 = {icao: ['M','A','R','S'], name: name7, lat: 0.0, lon: 0.0, elev_ft: 0}: Airport::t;
+         base = {sz: 8_ui32, airports: [ap0, ap1, ap2, ap3, ap4, ap5, ap6, ap7]}: AirportSearch::db;
+    #pragma diagram {"xy":"H0;V-12085","wh":"120000;35830"} #end)
+    
+    (var
+        name0;
+        name1;
+        name2;
+        name3;
+        name4;
+        name5;
+        name6;
+        name7;
+        ap0;
+        ap1;
+        ap2;
+        ap3;
+        ap4;
+        ap5;
+        ap6;
+        ap7;)
+}
+
+_harness search_scenarios
+{
+  diagram
+    (let base = db_const();
+    #pragma diagram {"xy":"H-300000;V-60000","wh":"50000;3200"} #end)
+    (let
+         pat_paris  = Str32::mk<<5>>(['P','A','R','I','S']);
+         pat_london = Str32::mk<<6>>(['L','O','N','D','O','N']);
+         pat_gaulle = Str32::mk<<6>>(['G','A','U','L','L','E']);
+         pat_a      = Str32::mk<<1>>(['A']);
+         pat_xyz    = Str32::mk<<3>>(['X','Y','Z']);
+         pat_empty  = Str32::empty;
+    #pragma diagram {"xy":"H-330000;V-42312","wh":"60000;15376"} #end)
+    (let
+         pat = if _current_cycle = 1 then pat_paris
+               else if _current_cycle = 2 then pat_london
+               else if _current_cycle = 3 then pat_gaulle
+               else if _current_cycle = 4 then pat_a
+               else if _current_cycle = 5 then pat_xyz
+               else pat_empty;
+    #pragma diagram {"xy":"H-333000;V-16512","wh":"54000;15376"} #end)
+    (let
+         exp_count = if _current_cycle = 1 then 2_ui32
+                     else if _current_cycle = 2 then 2_ui32
+                     else if _current_cycle = 3 then 1_ui32
+                     else if _current_cycle = 4 then 8_ui32
+                     else if _current_cycle = 5 then 0_ui32
+                     else 8_ui32;
+         exp_items = if _current_cycle = 1 then [0_ui32, 1_ui32, 0_ui32, 0_ui32]
+                     else if _current_cycle = 2 then [2_ui32, 3_ui32, 0_ui32, 0_ui32]
+                     else if _current_cycle = 3 then [0_ui32, 0_ui32, 0_ui32, 0_ui32]
+                     else if _current_cycle = 4 then [0_ui32, 1_ui32, 2_ui32, 3_ui32]
+                     else if _current_cycle = 5 then [0_ui32, 0_ui32, 0_ui32, 0_ui32]
+                     else [0_ui32, 1_ui32, 2_ui32, 3_ui32];
+    #pragma diagram {"xy":"H-330000;V13266","wh":"80000;26533"} #end)
+    (#0 block AirportSearch::search
+    #pragma swt under_test #end
+    #pragma diagram {"xy":"H-210525;V-20824","wh":"40000;24000"} #end)
+    (#1 expr base
+    #pragma diagram {"xy":"H-255025;V-14824","wh":"16000;3200"} #end)
+    (#2 expr pat
+    #pragma diagram {"xy":"H-255025;V-26824","wh":"16000;3200"} #end)
+    (#3 def res
+    #pragma diagram {"xy":"H-166025;V-20824","wh":"16000;3200"} #end)
+    (let
+         _stop_condition = _current_cycle >= 6;
+         ok_count = res.count = exp_count;
+         ok_items = res.items = exp_items;
+         ok_cycle = ok_count and ok_items;
+         all_ok = ok_cycle and (true pre all_ok);
+         chk_all = (not _stop_condition) or all_ok;
+    #pragma diagram {"xy":"H-346000;V43912","wh":"48000;15376"} #end)
+    (#7 expr ok_count
+    #pragma diagram {"xy":"H-210775;V19176","wh":"16000;3200"} #end)
+    (assert $count_matches: #8 ; 
+      where
+        (#8 group)
+    #pragma diagram {"xy":"H-180275;V19176"} #end)
+    (#9 expr ok_items
+    #pragma diagram {"xy":"H-210775;V29176","wh":"16000;3200"} #end)
+    (assert $items_match: #10 ; 
+      where
+        (#10 group)
+    #pragma diagram {"xy":"H-180275;V29176"} #end)
+    (#11 expr chk_all
+    #pragma diagram {"xy":"H-210775;V39176","wh":"16000;3200"} #end)
+    (assert $all_scenarios_pass: #12 ; 
+      where
+        (#12 group)
+    #pragma diagram {"xy":"H-180275;V39176"} #end)
+    
+    (#4 wire #1 => #0 .(base))
+    (#5 wire #2 => #0 .(pat))
+    (#6 wire #0 => #3
+    #pragma diagram {"wp":"v0|#0 #3"} #end)
+    (#13 wire #7 => #8)
+    (#14 wire #9 => #10)
+    (#15 wire #11 => #12)
+    
+    (var
+        base;
+        pat_paris;
+        pat_london;
+        pat_gaulle;
+        pat_a;
+        pat_xyz;
+        pat_empty;
+        pat;
+        exp_count;
+        exp_items;
+        res;
+        ok_count;
+        ok_items;
+        ok_cycle;
+        all_ok;
+        chk_all;)
+}

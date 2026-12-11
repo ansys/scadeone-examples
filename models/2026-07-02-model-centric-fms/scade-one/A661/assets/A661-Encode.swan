@@ -165,371 +165,385 @@ function rt_param (msg: RT::rt_param;
            diagram
              (let buf_out = Bytes::ps_1Byte(buf_in, P::VISIBLE, Bytes::of_bool(x));
              #pragma diagram {"xy":"h-12000;v0","wh":"72000;3200"} #end)
-         #pragma diagram {"xy":"h0;v-280041","wh":"100000;7200"} #end
+         #pragma diagram {"xy":"h0;v-308046","wh":"100000;7200"} #end
          }
        | RT::Enable {x} :
          {
            diagram
              (let buf_out = Bytes::ps_1Byte(buf_in, P::ENABLE, Bytes::of_enable(x));
              #pragma diagram {"xy":"h-12000;v0","wh":"72000;3200"} #end)
-         #pragma diagram {"xy":"h0;v-269141","wh":"100000;7200"} #end
+         #pragma diagram {"xy":"h0;v-296987","wh":"100000;7200"} #end
          }
        | RT::PosX {x} :
          {
            diagram
              (let buf_out = Bytes::ps_4Bytes(buf_in, P::POS_X, (x :> uint32));
              #pragma diagram {"xy":"h-15000;v0","wh":"66000;3200"} #end)
-         #pragma diagram {"xy":"h0;v-258241","wh":"100000;7200"} #end
+         #pragma diagram {"xy":"h0;v-285927","wh":"100000;7200"} #end
          }
        | RT::PosY {y} :
          {
            diagram
              (let buf_out = Bytes::ps_4Bytes(buf_in, P::POS_Y, (y :> uint32));
              #pragma diagram {"xy":"h-15000;v0","wh":"66000;3200"} #end)
-         #pragma diagram {"xy":"h0;v-247341","wh":"100000;7200"} #end
+         #pragma diagram {"xy":"h0;v-274868","wh":"100000;7200"} #end
          }
        | RT::PosXY {xy} :
          {
            diagram
              (let buf_out = Bytes::ps_8Bytes(buf_in, P::POS_XY, (xy[0] :> uint32), (xy[1] :> uint32));
              #pragma diagram {"xy":"h-4000;v0","wh":"88000;3200"} #end)
-         #pragma diagram {"xy":"h0;v-236441","wh":"100000;7200"} #end
+         #pragma diagram {"xy":"h0;v-263808","wh":"100000;7200"} #end
          }
        | RT::SizeX {x} :
          {
            diagram
              (let buf_out = Bytes::ps_4Bytes(buf_in, P::SIZE_X, x);
              #pragma diagram {"xy":"h-20000;v0","wh":"56000;3200"} #end)
-         #pragma diagram {"xy":"h0;v-225541","wh":"100000;7200"} #end
+         #pragma diagram {"xy":"h0;v-252749","wh":"100000;7200"} #end
          }
        | RT::SizeY {y} :
          {
            diagram
              (let buf_out = Bytes::ps_4Bytes(buf_in, P::SIZE_Y, y);
              #pragma diagram {"xy":"h-20000;v0","wh":"56000;3200"} #end)
-         #pragma diagram {"xy":"h0;v-214641","wh":"100000;7200"} #end
+         #pragma diagram {"xy":"h0;v-241689","wh":"100000;7200"} #end
          }
        | RT::SizeXY {xy} :
          {
            diagram
              (let buf_out = Bytes::ps_8Bytes(buf_in, P::SIZE_XY, xy[0], xy[1]);
              #pragma diagram {"xy":"h-15000;v0","wh":"66000;3200"} #end)
-         #pragma diagram {"xy":"h0;v-203741","wh":"100000;7200"} #end
+         #pragma diagram {"xy":"h0;v-230630","wh":"100000;7200"} #end
          }
        | RT::SelectingAreaWidth {x} :
          {
            diagram
              (let buf_out = Bytes::ps_4Bytes(buf_in, P::SELECTING_WIDTH, x);
              #pragma diagram {"xy":"h-16000;v0","wh":"64000;3200"} #end)
-         #pragma diagram {"xy":"h0;v-192841","wh":"100000;7200"} #end
+         #pragma diagram {"xy":"h0;v-219570","wh":"100000;7200"} #end
          }
        | RT::SelectingAreaHeight {y} :
          {
            diagram
              (let buf_out = Bytes::ps_4Bytes(buf_in, P::SELECTING_HEIGHT, y);
              #pragma diagram {"xy":"h-15000;v0","wh":"66000;3200"} #end)
-         #pragma diagram {"xy":"h0;v-181941","wh":"100000;7200"} #end
+         #pragma diagram {"xy":"h0;v-208511","wh":"100000;7200"} #end
          }
        | RT::StyleSet {x} :
          {
            diagram
              (let buf_out = Bytes::ps_2Bytes(buf_in, P::STYLE_SET, x);
              #pragma diagram {"xy":"h-19000;v0","wh":"58000;3200"} #end)
-         #pragma diagram {"xy":"h0;v-171041","wh":"100000;7200"} #end
+         #pragma diagram {"xy":"h0;v-197451","wh":"100000;7200"} #end
          }
        | RT::NextFocusedWidget {x} :
          {
            diagram
              (let buf_out = Bytes::ps_2Bytes(buf_in, P::NEXT_FOCUSED_WIDGET, x);
              #pragma diagram {"xy":"h-14000;v0","wh":"68000;3200"} #end)
-         #pragma diagram {"xy":"h0;v-160141","wh":"100000;7200"} #end
+         #pragma diagram {"xy":"h0;v-186392","wh":"100000;7200"} #end
          }
        | RT::NumberOfEntries {x} :
          {
            diagram
              (let buf_out = Bytes::ps_2Bytes(buf_in, P::NUMBER_OF_ENTRIES, x);
              #pragma diagram {"xy":"h-15000;v0","wh":"66000;3200"} #end)
-         #pragma diagram {"xy":"h0;v-149241","wh":"100000;7200"} #end
+         #pragma diagram {"xy":"h0;v-175333","wh":"100000;7200"} #end
          }
        | RT::SelectedEntry {x} :
          {
            diagram
              (let buf_out = Bytes::ps_2Bytes(buf_in, P::SELECTED_ENTRY, x);
              #pragma diagram {"xy":"h-16000;v0","wh":"64000;3200"} #end)
-         #pragma diagram {"xy":"h0;v-138341","wh":"100000;7200"} #end
+         #pragma diagram {"xy":"h0;v-164273","wh":"100000;7200"} #end
          }
        | RT::OpeningEntry {x} :
          {
            diagram
              (let buf_out = Bytes::ps_2Bytes(buf_in, P::OPENING_ENTRY, x);
              #pragma diagram {"xy":"h-17000;v0","wh":"62000;3200"} #end)
-         #pragma diagram {"xy":"h0;v-127441","wh":"100000;7200"} #end
+         #pragma diagram {"xy":"h0;v-153214","wh":"100000;7200"} #end
          }
        | RT::Alignment {x} :
          {
            diagram
              (let buf_out = Bytes::ps_1Byte(buf_in, P::ALIGNMENT, Bytes::of_alignment_lcr(x));
              #pragma diagram {"xy":"h-7000;v0","wh":"82000;3200"} #end)
-         #pragma diagram {"xy":"h0;v-116541","wh":"100000;7200"} #end
+         #pragma diagram {"xy":"h0;v-142154","wh":"100000;7200"} #end
          }
        | RT::OpeningMode {x} :
          {
            diagram
              (let buf_out = Bytes::ps_1Byte(buf_in, P::OPENING_MODE, Bytes::of_opening_mode(x));
              #pragma diagram {"xy":"h-6000;v0","wh":"84000;3200"} #end)
-         #pragma diagram {"xy":"h0;v-105641","wh":"100000;7200"} #end
+         #pragma diagram {"xy":"h0;v-131095","wh":"100000;7200"} #end
          }
        | RT::AutomaticFocusMotion {x} :
          {
            diagram
              (let buf_out = Bytes::ps_1Byte(buf_in, P::AUTO_FOCUS_MOTION, Bytes::of_bool(x));
              #pragma diagram {"xy":"h-8000;v0","wh":"80000;3200"} #end)
-         #pragma diagram {"xy":"h0;v-94741","wh":"100000;7200"} #end
+         #pragma diagram {"xy":"h0;v-120035","wh":"100000;7200"} #end
          }
        | RT::EntryList {x} :
          {
            diagram
              (let buf_out = Bytes::ps_StringArray(buf_in, P::STRING_ARRAY, x);
              #pragma diagram {"xy":"h-15000;v0","wh":"66000;3200"} #end)
-         #pragma diagram {"xy":"h0;v-83841","wh":"100000;7200"} #end
+         #pragma diagram {"xy":"h0;v-108976","wh":"100000;7200"} #end
+         }
+       | RT::RichEntryList {x} :
+         {
+           diagram
+             (let buf_out = Bytes::ps_StringArray64(buf_in, P::STRING_ARRAY, x);
+             #pragma diagram {"xy":"h-15000;v0","wh":"66000;3200"} #end)
+         #pragma diagram {"xy":"h0;v-91516","wh":"100000;20000"} #end
+         }
+       | RT::EnableEntries {n} :
+         {
+           diagram
+             (let buf_out = Bytes::ps_TrueArray(buf_in, P::ENABLE_ENTRY_ARRAY, n);
+             #pragma diagram {"xy":"h-15000;v0","wh":"68000;3200"} #end)
+         #pragma diagram {"xy":"h0;v-67657","wh":"100000;20000"} #end
          }
        | RT::EntryValidation {x} :
          {
            diagram
              (let buf_out = Bytes::ps_1Byte(buf_in, P::ENTRY_VALID, Bytes::of_bool(x));
              #pragma diagram {"xy":"h-10000;v0","wh":"76000;3200"} #end)
-         #pragma diagram {"xy":"h0;v-72941","wh":"100000;7200"} #end
+         #pragma diagram {"xy":"h0;v-50197","wh":"100000;7200"} #end
          }
        | RT::String {x} :
          {
            diagram
              (let buf_out = Bytes::ps_String(buf_in, P::STRING, x);
              #pragma diagram {"xy":"h-20000;v0","wh":"56000;3200"} #end)
-         #pragma diagram {"xy":"h0;v-62041","wh":"100000;7200"} #end
+         #pragma diagram {"xy":"h0;v-39138","wh":"100000;7200"} #end
          }
        | RT::ColorIndex {x} :
          {
            diagram
              (let buf_out = Bytes::ps_1Byte(buf_in, P::COLOR_INDEX, x);
              #pragma diagram {"xy":"h-18000;v0","wh":"60000;3200"} #end)
-         #pragma diagram {"xy":"h0;v-51141","wh":"100000;7200"} #end
+         #pragma diagram {"xy":"h0;v-28078","wh":"100000;7200"} #end
          }
        | RT::Font {x} :
          {
            diagram
              (let buf_out = Bytes::ps_1Byte(buf_in, P::FONT, x);
              #pragma diagram {"xy":"h-22000;v0","wh":"52000;3200"} #end)
-         #pragma diagram {"xy":"h0;v-40241","wh":"100000;7200"} #end
+         #pragma diagram {"xy":"h0;v-17019","wh":"100000;7200"} #end
          }
        | RT::StartCursorPos {x} :
          {
            diagram
              (let buf_out = Bytes::ps_2Bytes(buf_in, P::CURSOR_POS, x);
              #pragma diagram {"xy":"h-18000;v0","wh":"60000;3200"} #end)
-         #pragma diagram {"xy":"h0;v-29341","wh":"100000;7200"} #end
+         #pragma diagram {"xy":"h0;v-5959","wh":"100000;7200"} #end
          }
        | RT::LabelString {x} :
          {
            diagram
              (let buf_out = Bytes::ps_String(buf_in, P::STRING, x);
              #pragma diagram {"xy":"h-20000;v0","wh":"56000;3200"} #end)
-         #pragma diagram {"xy":"h0;v-18441","wh":"100000;7200"} #end
+         #pragma diagram {"xy":"h0;v5100","wh":"100000;7200"} #end
          }
        | RT::InnerStateEdit {x} :
          {
            diagram
              (let buf_out = Bytes::ps_1Byte(buf_in, P::INNER_STATE_EDIT, Bytes::of_editbox_inner_state(x));
              #pragma diagram {"xy":"h-1000;v0","wh":"94000;3200"} #end)
-         #pragma diagram {"xy":"h0;v-7541","wh":"100000;7200"} #end
+         #pragma diagram {"xy":"h0;v16159","wh":"100000;7200"} #end
          }
        | RT::Filled {x} :
          {
            diagram
              (let buf_out = Bytes::ps_1Byte(buf_in, P::FILLED, Bytes::of_bool(x));
              #pragma diagram {"xy":"h-13000;v0","wh":"70000;3200"} #end)
-         #pragma diagram {"xy":"h0;v3359","wh":"100000;7200"} #end
+         #pragma diagram {"xy":"h0;v27219","wh":"100000;7200"} #end
          }
        | RT::FillIndex {x} :
          {
            diagram
              (let buf_out = Bytes::ps_1Byte(buf_in, P::FILL_INDEX, x);
              #pragma diagram {"xy":"h-19000;v0","wh":"58000;3200"} #end)
-         #pragma diagram {"xy":"h0;v14259","wh":"100000;7200"} #end
+         #pragma diagram {"xy":"h0;v38278","wh":"100000;7200"} #end
          }
        | RT::Halo {h} :
          {
            diagram
              (let buf_out = Bytes::ps_1Byte(buf_in, P::HALO, Bytes::of_halo(h));
              #pragma diagram {"xy":"h-14000;v0","wh":"68000;3200"} #end)
-         #pragma diagram {"xy":"h0;v25159","wh":"100000;7200"} #end
+         #pragma diagram {"xy":"h0;v49338","wh":"100000;7200"} #end
          }
        | RT::Prp_Sceen_X {x} :
          {
            diagram
              (let buf_out = Bytes::ps_4Bytes(buf_in, P::PRP_SCREEN_X, (x :> uint32));
              #pragma diagram {"xy":"h-12000;v0","wh":"72000;3200"} #end)
-         #pragma diagram {"xy":"h0;v36059","wh":"100000;7200"} #end
+         #pragma diagram {"xy":"h0;v60397","wh":"100000;7200"} #end
          }
        | RT::Prp_Sceen_Y {x} :
          {
            diagram
              (let buf_out = Bytes::ps_4Bytes(buf_in, P::PRP_SCREEN_Y, (x :> uint32));
              #pragma diagram {"xy":"h-12000;v0","wh":"72000;3200"} #end)
-         #pragma diagram {"xy":"h0;v46959","wh":"100000;7200"} #end
+         #pragma diagram {"xy":"h0;v71457","wh":"100000;7200"} #end
          }
        | RT::Prp_Sceen_XY {xy} :
          {
            diagram
              (let buf_out = Bytes::ps_8Bytes(buf_in, P::PRP_SCREEN_XY, (xy[0] :> uint32), (xy[1] :> uint32));
              #pragma diagram {"xy":"h0;v0","wh":"96000;3200"} #end)
-         #pragma diagram {"xy":"h0;v57859","wh":"100000;7200"} #end
+         #pragma diagram {"xy":"h0;v82516","wh":"100000;7200"} #end
          }
        | RT::Range {r} :
          {
            diagram
              (let buf_out = Bytes::ps_4Bytes(buf_in, P::RANGE, r);
              #pragma diagram {"xy":"h-21000;v0","wh":"54000;3200"} #end)
-         #pragma diagram {"xy":"h0;v68759","wh":"100000;7200"} #end
+         #pragma diagram {"xy":"h0;v93576","wh":"100000;7200"} #end
          }
        | RT::ScreenRange {sr} :
          {
            diagram
              (let buf_out = Bytes::ps_4Bytes(buf_in, P::SCREEN_RANGE, sr);
              #pragma diagram {"xy":"h-17000;v0","wh":"62000;3200"} #end)
-         #pragma diagram {"xy":"h0;v79659","wh":"100000;7200"} #end
+         #pragma diagram {"xy":"h0;v104635","wh":"100000;7200"} #end
          }
        | RT::MapSynchronizationNumber {n} :
          {
            diagram
              (let buf_out = Bytes::ps_2Bytes(buf_in, P::MAP_SYNCHRONIZATION_NUMBER, n);
              #pragma diagram {"xy":"h-11000;v0","wh":"74000;3200"} #end)
-         #pragma diagram {"xy":"h0;v90559","wh":"100000;7200"} #end
+         #pragma diagram {"xy":"h0;v115695","wh":"100000;7200"} #end
          }
        | RT::Prp_Lat {lat} :
          {
            diagram
              (let buf_out = Bytes::ps_4Bytes(buf_in, P::PRP_LAT, lat);
              #pragma diagram {"xy":"h-19000;v0","wh":"58000;3200"} #end)
-         #pragma diagram {"xy":"h0;v101459","wh":"100000;7200"} #end
+         #pragma diagram {"xy":"h0;v126754","wh":"100000;7200"} #end
          }
        | RT::Prp_Long {long} :
          {
            diagram
              (let buf_out = Bytes::ps_4Bytes(buf_in, P::PRP_LONG, long);
              #pragma diagram {"xy":"h-18000;v0","wh":"60000;3200"} #end)
-         #pragma diagram {"xy":"h0;v112359","wh":"100000;7200"} #end
+         #pragma diagram {"xy":"h0;v137814","wh":"100000;7200"} #end
          }
        | RT::Prp_Lat_Long {ll} :
          {
            diagram
              (let buf_out = Bytes::ps_8Bytes(buf_in, P::PRP_LAT_LONG, ll[0], ll[1]);
              #pragma diagram {"xy":"h-12000;v0","wh":"72000;3200"} #end)
-         #pragma diagram {"xy":"h0;v123259","wh":"100000;7200"} #end
+         #pragma diagram {"xy":"h0;v148873","wh":"100000;7200"} #end
          }
        | RT::Orientation {o} :
          {
            diagram
              (let buf_out = Bytes::ps_4Bytes(buf_in, P::ORIENTATION, o);
              #pragma diagram {"xy":"h-18000;v0","wh":"60000;3200"} #end)
-         #pragma diagram {"xy":"h0;v134159","wh":"100000;7200"} #end
+         #pragma diagram {"xy":"h0;v159933","wh":"100000;7200"} #end
          }
        | RT::AC_Lat {lat} :
          {
            diagram
              (let buf_out = Bytes::ps_4Bytes(buf_in, P::AC_LAT, lat);
              #pragma diagram {"xy":"h-19000;v0","wh":"58000;3200"} #end)
-         #pragma diagram {"xy":"h0;v145059","wh":"100000;7200"} #end
+         #pragma diagram {"xy":"h0;v170992","wh":"100000;7200"} #end
          }
        | RT::AC_Long {long} :
          {
            diagram
              (let buf_out = Bytes::ps_4Bytes(buf_in, P::AC_LONG, long);
              #pragma diagram {"xy":"h-18000;v0","wh":"60000;3200"} #end)
-         #pragma diagram {"xy":"h0;v155959","wh":"100000;7200"} #end
+         #pragma diagram {"xy":"h0;v182051","wh":"100000;7200"} #end
          }
        | RT::AC_Lat_Long {ll} :
          {
            diagram
              (let buf_out = Bytes::ps_8Bytes(buf_in, P::AC_LAT_LONG, ll[0], ll[1]);
              #pragma diagram {"xy":"h-13000;v0","wh":"70000;3200"} #end)
-         #pragma diagram {"xy":"h0;v166859","wh":"100000;7200"} #end
+         #pragma diagram {"xy":"h0;v193111","wh":"100000;7200"} #end
          }
        | RT::AC_Orientation {o} :
          {
            diagram
              (let buf_out = Bytes::ps_4Bytes(buf_in, P::AC_ORIENTATION, o);
              #pragma diagram {"xy":"h-16000;v0","wh":"64000;3200"} #end)
-         #pragma diagram {"xy":"h0;v177759","wh":"100000;7200"} #end
+         #pragma diagram {"xy":"h0;v204170","wh":"100000;7200"} #end
          }
        | RT::RotationAngle {x} :
          {
            diagram
              (let buf_out = Bytes::ps_4Bytes(buf_in, P::ORIENTATION, x);
              #pragma diagram {"xy":"h-18000;v0","wh":"60000;3200"} #end)
-         #pragma diagram {"xy":"h0;v188659","wh":"100000;7200"} #end
+         #pragma diagram {"xy":"h0;v215230","wh":"100000;7200"} #end
          }
        | RT::Value {f} :
          {
            diagram
              (let buf_out = Bytes::ps_4Bytes(buf_in, P::VALUE, Float::to_u32(f));
              #pragma diagram {"xy":"h-14000;v0","wh":"68000;3200"} #end)
-         #pragma diagram {"xy":"h0;v199559","wh":"100000;7200"} #end
+         #pragma diagram {"xy":"h0;v226289","wh":"100000;7200"} #end
          }
        | RT::LegendAreaSizeX {x} :
          {
            diagram
              (let buf_out = Bytes::ps_4Bytes(buf_in, P::LEGEND_AREA_SIZE_X, x);
              #pragma diagram {"xy":"h-15000;v0","wh":"66000;3200"} #end)
-         #pragma diagram {"xy":"h0;v210459","wh":"100000;7200"} #end
+         #pragma diagram {"xy":"h0;v237349","wh":"100000;7200"} #end
          }
        | RT::LegendPosition {x} :
          {
            diagram
              (let buf_out = Bytes::ps_1Byte(buf_in, P::LEGEND_POSITION, Bytes::of_alignment_lrtb(x));
              #pragma diagram {"xy":"h-4000;v0","wh":"88000;3200"} #end)
-         #pragma diagram {"xy":"h0;v221359","wh":"100000;7200"} #end
+         #pragma diagram {"xy":"h0;v248408","wh":"100000;7200"} #end
          }
        | RT::FormatString {x} :
          {
            diagram
              (let buf_out = Bytes::ps_String(buf_in, P::FORMAT_STRING, x);
              #pragma diagram {"xy":"h-17000;v0","wh":"62000;3200"} #end)
-         #pragma diagram {"xy":"h0;v232259","wh":"100000;7200"} #end
+         #pragma diagram {"xy":"h0;v259468","wh":"100000;7200"} #end
          }
        | RT::LegendString {x} :
          {
            diagram
              (let buf_out = Bytes::ps_String(buf_in, P::STRING, x);
              #pragma diagram {"xy":"h-20000;v0","wh":"56000;3200"} #end)
-         #pragma diagram {"xy":"h0;v243159","wh":"100000;7200"} #end
+         #pragma diagram {"xy":"h0;v270527","wh":"100000;7200"} #end
          }
        | RT::StartAngle {x} :
          {
            diagram
              (let buf_out = Bytes::ps_4Bytes(buf_in, P::START_ANGLE, x);
              #pragma diagram {"xy":"h-18000;v0","wh":"60000;3200"} #end)
-         #pragma diagram {"xy":"h0;v254059","wh":"100000;7200"} #end
+         #pragma diagram {"xy":"h0;v281587","wh":"100000;7200"} #end
          }
        | RT::EndAngle {x} :
          {
            diagram
              (let buf_out = Bytes::ps_4Bytes(buf_in, P::END_ANGLE, x);
              #pragma diagram {"xy":"h-19000;v0","wh":"58000;3200"} #end)
-         #pragma diagram {"xy":"h0;v264959","wh":"100000;7200"} #end
+         #pragma diagram {"xy":"h0;v292646","wh":"100000;7200"} #end
          }
        | RT::EndValue {f} :
          {
            diagram
              (let buf_out = Bytes::ps_4Bytes(buf_in, P::END_VALUE, Float::to_u32(f));
-             #pragma diagram {"xy":"h-12000;v0","wh":"72000;3200"} #end)
-         #pragma diagram {"xy":"h0;v275859","wh":"100000;7200"} #end
+             #pragma diagram {"xy":"h-10875;v0","wh":"72000;3200"} #end)
+         #pragma diagram {"xy":"h0;v303706","wh":"100000;7200"} #end
          }
        | RT::AnimationState {s} :
          {
            diagram
              (let buf_out = Bytes::ps_1Byte(buf_in, P::ANIMATION_STATE, Bytes::of_animation_state(s));
              #pragma diagram {"xy":"h-4000;v0","wh":"88000;3200"} #end)
-         #pragma diagram {"xy":"h0;v286759","wh":"100000;7200"} #end
+         #pragma diagram {"xy":"h0;v314765","wh":"100000;7200"} #end
          }
-     #pragma diagram {"xy":"H50000;V325579","wh":"100000;580719"} #end)
+     #pragma diagram {"xy":"H50000;V353584","wh":"100000;636730"} #end)
 }

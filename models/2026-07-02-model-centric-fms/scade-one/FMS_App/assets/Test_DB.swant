@@ -126,7 +126,7 @@ _harness load_f424_tail_with_seek_accumulates_chunks
     (#1 expr db_loaded or _current_cycle >= 20
     #pragma diagram {"xy":"H-151900;V-18016","wh":"34000;3200"} #end)
     (#8 expr not db_loaded or (airports.sz = 0
-                               and runways.sz = 351
+                               and runways.sz = 352
                                and AirportRunways::total_runways(runways) = 1129)
     #pragma diagram {"xy":"H-125914;V117842","wh":"56000;3200"} #end)
     (assert $loaded_tail: #11 ; 

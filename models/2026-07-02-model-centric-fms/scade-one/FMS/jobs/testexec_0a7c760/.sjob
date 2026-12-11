@@ -7,10 +7,12 @@
     ],
     "Name": "AutoTests-FMS",
     "CustomArguments": "",
-    "TestHarness": "",
     "TestResultFile": "out/testResults.json"
   },
   "InputPaths": [
-    "assets/Test_FMS.swant"
+    "assets/Test_FMS.swant",
+    "assets/Test_AirportSearch.swant",
+    "assets/Test_SearchDB.swant",
+    "assets/Test_SearchIncremental.swant"
   ]
 }

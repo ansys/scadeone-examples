@@ -7,7 +7,6 @@
     ],
     "Name": "AutoTests-UA",
     "CustomArguments": "",
-    "TestHarness": "",
     "TestResultFile": "out/testResults.json"
   },
   "InputPaths": [

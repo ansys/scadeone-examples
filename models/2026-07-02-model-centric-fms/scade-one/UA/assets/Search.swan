@@ -1,0 +1,98 @@
+-- version swan: 2027.0 graph: 2.1
+use Char;
+
+use Color;
+
+use A661::RT;
+
+use ID;
+
+use Str64Array;
+
+{text%
+function result_line (apt: Airport::t;)
+  returns (line: Str64::t;)
+{
+    -- ESC 0x41 <color> sets the fore color (rich text): ICAO in cyan, then the
+    -- name in white after two spaces.
+    var cyan: Str32::t;
+    var white: Str32::t;
+    let cyan = Str32::mk <<3>> (['\x1B', 'A', Char::of_u8(Color::CYAN)]);
+    let white = Str32::mk <<5>> (['\x1B', 'A', Char::of_u8(Color::WHITE), ' ', ' ']);
+    let line = Str64::append(Str64::append(Str64::append(Str64::of_str32(cyan),
+                   Str32::mk <<4>> (apt.icao)), white), apt.name);
+}%text}
+
+{text%
+-- Airport at index i of the database (default airport if out of range).
+function airport_at (base: Airports::t; i: uint32;)
+  returns (apt: Airport::t;)
+{
+    let apt = (base.v.[i] default Airport::d);
+}%text}
+
+{text%
+function icao_of (apt: Airport::t;)
+  returns (icao: ICAO::t;)
+{
+    let icao = apt.icao;
+}%text}
+
+{text%
+function search_display (base: Airports::t;
+                         res: Search::result;
+                         searched: bool;)
+  returns (cmds: Cmd::t^2;
+           icaos: ICAO::t^Search::MAX_RESULTS;)
+{
+    var shown: uint16;
+    var apts: Airport::t^Search::MAX_RESULTS;
+    var lines: Str64::t^Search::MAX_RESULTS;
+    -- Number of list lines: the match count, capped by the list size.
+    let shown = ((if res.count < Search::MAX_RESULTS then res.count else Search::MAX_RESULTS) :> uint16);
+    let apts = (map airport_at) <<Search::MAX_RESULTS>> (base ^ Search::MAX_RESULTS, res.items);
+    let lines = (map result_line) <<Search::MAX_RESULTS>> (apts);
+    let icaos = (map icao_of) <<Search::MAX_RESULTS>> (apts);
+    -- ScrollList entries are indexed from 1 (an index 0 entry is ignored).
+    -- The server rejects NumberOfEntries = 0 on a ScrollList (PARAM_OUT_OF_RANGE):
+    -- with no match the list is only hidden, its entries are left untouched.
+    -- The entries are made selectable (EnableEntries) after NumberOfEntries:
+    -- the enable array is sized by the number of entries.
+    let cmds = [
+        RT::mk_sp <<2>> (ID::Search_Count_Label,
+                         [RT::Visible {searched}, RT::Value {(res.count :> float32)}]),
+        if searched and shown > 0
+        then RT::mk_sp <<5>> (ID::Search_Results,
+                              [RT::Visible {true},
+                               RT::RichEntryList {Str64Array::t group ({sz: shown, idx: [1, 2, 3, 4], a: lines} : Str64Array::t)},
+                               RT::NumberOfEntries {shown},
+                               RT::EnableEntries {shown},
+                               RT::SelectedEntry {0}])
+        else RT::mk_sp <<1>> (ID::Search_Results, [RT::Visible {false}])
+    ];
+}%text}
+
+{text%
+node search_panel (base: Airports::t;
+                   pattern: Str32::t;
+                   changed: bool;)
+  returns (cmds: Cmd::t^2;
+           refresh: bool;
+           icaos: ICAO::t^Search::MAX_RESULTS;)
+{
+    var pat: Str32::t;
+    var empty: bool;
+    var res: Search::result;
+    var done: bool;
+    -- Case-insensitive, and the pattern stops at its first NUL (a string from the
+    -- CDS may carry its terminator); the database names are upper case.
+    let pat = Str32::to_upper(Str32::until_nul(pattern));
+    -- An empty pattern matches every airport: nothing useful to show. Count and
+    -- list are hidden, both before any typing and after the field is erased.
+    let empty = pat.sz = 0;
+    let res, _, done = Search::search_db_incremental(base, pat, changed);
+    -- Refresh when a scan completes (results are final then), or at once when
+    -- the field becomes empty (hide without waiting for a useless full scan).
+    let refresh = (done and not empty) or (changed and empty);
+    let cmds, icaos = search_display(base, res, not empty);
+}%text}

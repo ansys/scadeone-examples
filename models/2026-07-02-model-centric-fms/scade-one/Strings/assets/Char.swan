@@ -16,3 +16,23 @@ function to_digit (c:t;)
 const code_0 = 0x30_ui8;
 
 const code_9 = 0x39_ui8;
+
+const code_a = 0x61_ui8;
+
+const code_z = 0x7A_ui8;
+
+-- ASCII distance between a lower-case letter and its upper-case form.
+const case_offset = 0x20_ui8;
+
+function to_upper (c: t;)
+  returns (u: t;)
+{
+  diagram
+    (let
+     code = to_u8(c);
+     u = if code >= code_a and code <= code_z then of_u8(code - case_offset) else c;
+    #pragma diagram {"xy":"H-16020;V-14181"} #end)
+
+    (var
+        code;)
+}

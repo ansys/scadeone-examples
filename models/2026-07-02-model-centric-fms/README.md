@@ -30,11 +30,11 @@ The Swan model is organized as small, single-responsibility projects under
 | Folder | Content |
 |---|---|
 | `scade-one/FMS_App` | Top-level application: wires the database loader, the User Application, the ARINC 661 codec and the transport; exposes an overall `status` output. Simulation root; test harnesses `TestApp::test_app` and the `Test_DB` database tests. |
-| `scade-one/UA` | User Application logic (ICAO entry, runway selection, display commands) and display helpers (`ID`, `Color`, `ToString`). |
+| `scade-one/UA` | User Application logic (ICAO entry, airport name search, runway selection, display commands) and display helpers (`ID`, `Color`, `ToString`). |
 | `scade-one/Codec` | `CdsChannel`: framing/deframing between the application Link and the raw channel. |
 | `scade-one/A661` | ARINC 661 runtime protocol: encoding and decoding, with tests. |
 | `scade-one/A661Interface` | ARINC 661 parameter/event types shared by the protocol and the application. |
-| `scade-one/FMS` | Airport and runway database (dictionaries with an O(1) runway counter). |
+| `scade-one/FMS` | Airport and runway database (dictionaries with an O(1) runway counter) and incremental airport name search (`AirportSearch`). |
 | `scade-one/A424` | ARINC 424-like record decoder. |
 | `scade-one/File` | File reading as a state machine (open/seek/read), imported C operators. |
 | `scade-one/Transport` | UDP sockets (imported operators, WinSock2), with a loopback test. |
@@ -108,10 +108,23 @@ node App (file_id; client; server) returns (status)
    - Run job `RunWithServer`.
    - **Expect about 1-2 minutes before anything happens on the display.** Scade One
      first generates the code and compiles the simulator; during that time the User
-     Application is not running yet, and the server window keeps showing `cycle 0`.
+     Application is not running yet, and the server display stays static.
      You can follow the progress in the job output in Scade One.
-   - The model then loads the navigation database, and connects to the ARINC 661 server.
+   - The model then connects to the ARINC 661 server and loads the navigation
+     database. The status bar at the bottom of the display shows:
+     - a **progress bar** behind the `APs` / `RWs` counts, filling up while the
+       database is read (red and full if the database could not be loaded);
+     - a **spinner** on the left, which turns as long as the User Application is
+       alive. It does one turn per request of the User Application, which renews the
+       request each time the server reports the end of a turn; if the application
+       stops, the spinner freezes within a second.
      Enter an ICAO airport code (for example `LFBO`) in the display, and select a runway.
+   - Or search an airport by name: type part of its name (for example `TOUL`) in the
+     **Name search** field at the bottom. The number of matching airports and a list
+     of the first four (ICAO code and name) update as you type. Press **Enter** to
+     leave the field (the server blocks the rest of the display while a field is
+     being edited), then click a line of the list: its ICAO code is entered as if
+     you had typed it.
 
 ### Troubleshooting
 
@@ -133,7 +146,9 @@ Each project ships its own test job (Swan test harnesses):
 - `FMS_App` — `AutoTests-DB`: database loading, including a multi-chunk `f-424` load
   that seeks near end-of-file and resyncs on a record boundary.
 - `Transport` — `AutoTests-Transport`: a UDP loopback round-trip.
-- `A424`, `FMS`, `File`, `Strings`, `UA`, `Codec` each have an `AutoTests-*` job.
+- `FMS` — `AutoTests-FMS`: airport dictionary and airport name search (functional,
+  incremental and timing scenarios).
+- `A424`, `File`, `Strings`, `UA`, `Codec` each have an `AutoTests-*` job.
 
 The database tests read `data/f-212` (a tiny fixture) and `data/f-424`, so set
 `FMS_DATA_DIR` (see step 3) before running them.
